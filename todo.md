@@ -192,5 +192,5 @@ Berdasarkan spesifikasi pada `DESIGN.md` dan `prd/PRD.md`.
   - Uji tampilan pada Mobile (< 768px), Tablet (768px–1023px), dan Desktop (>= 1024px).
   - Pastikan tidak ada tombol terlalu kecil (min touch target 44x44px).
 - [ ] **7.4 Production Build & Sanity Check**
-  - Jalankan `npm run typecheck`, `npm run build`, `npm run check`.
+  - Jalankan `bun run typecheck`, `bun run build`, `bun run check`.
   - Pastikan bundle bersih dari dependencies yang tidak diperlukan.
