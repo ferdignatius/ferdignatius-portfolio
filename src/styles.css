@@ -1,0 +1,199 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/manrope";
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/500.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/cormorant-garamond/700.css";
+@import "@fontsource/cormorant-garamond/400-italic.css";
+@import "@fontsource/cormorant-garamond/500-italic.css";
+@import "@fontsource/geist-mono/400.css";
+@import "@fontsource/geist-mono/500.css";
+@import "@fontsource/geist-mono/600.css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Nusantara Core Palette */
+  --forest-ink: #263A32;
+  --warm-parchment: #EEE7D8;
+  --terracotta: #A96548;
+  --moss-green: #74816C;
+  --sage-mist: #89947A;
+  --antique-gold: #C4A875;
+  --ocean-slate: #667985;
+  --deep-charcoal: #242824;
+  --soft-ivory: #F7F3EA;
+
+  /* Semantic UI Mapping (Light / Nusantara Default) */
+  --background: var(--warm-parchment);
+  --foreground: var(--forest-ink);
+  --card: var(--soft-ivory);
+  --card-foreground: var(--forest-ink);
+  --popover: var(--soft-ivory);
+  --popover-foreground: var(--forest-ink);
+  --primary: var(--forest-ink);
+  --primary-foreground: var(--soft-ivory);
+  --secondary: var(--moss-green);
+  --secondary-foreground: var(--soft-ivory);
+  --muted: #E2DAC7;
+  --muted-foreground: var(--ocean-slate);
+  --accent: var(--terracotta);
+  --accent-foreground: var(--soft-ivory);
+  --destructive: #A13D36;
+  --destructive-foreground: var(--soft-ivory);
+  --border: #D8CFB9;
+  --input: #D8CFB9;
+  --ring: var(--antique-gold);
+  --radius: 0.5rem;
+
+  --sidebar: var(--soft-ivory);
+  --sidebar-foreground: var(--forest-ink);
+  --sidebar-primary: var(--forest-ink);
+  --sidebar-primary-foreground: var(--soft-ivory);
+  --sidebar-accent: #E8E0CE;
+  --sidebar-accent-foreground: var(--forest-ink);
+  --sidebar-border: #D8CFB9;
+  --sidebar-ring: var(--antique-gold);
+}
+
+.dark {
+  /* Semantic UI Mapping (Dark / Wayang Stage Mode) */
+  --background: var(--deep-charcoal);
+  --foreground: var(--warm-parchment);
+  --card: #1C201C;
+  --card-foreground: var(--warm-parchment);
+  --popover: #1C201C;
+  --popover-foreground: var(--warm-parchment);
+  --primary: var(--antique-gold);
+  --primary-foreground: var(--deep-charcoal);
+  --secondary: var(--sage-mist);
+  --secondary-foreground: var(--deep-charcoal);
+  --muted: #2E332E;
+  --muted-foreground: var(--sage-mist);
+  --accent: var(--terracotta);
+  --accent-foreground: var(--soft-ivory);
+  --destructive: #C4554D;
+  --destructive-foreground: var(--soft-ivory);
+  --border: #383F38;
+  --input: #383F38;
+  --ring: var(--antique-gold);
+
+  --sidebar: #1C201C;
+  --sidebar-foreground: var(--warm-parchment);
+  --sidebar-primary: var(--antique-gold);
+  --sidebar-primary-foreground: var(--deep-charcoal);
+  --sidebar-accent: #2E332E;
+  --sidebar-accent-foreground: var(--warm-parchment);
+  --sidebar-border: #383F38;
+  --sidebar-ring: var(--antique-gold);
+}
+
+@theme inline {
+  /* Typography Tokens */
+  --font-sans: 'Manrope Variable', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Nusantara Brand Color Utilities */
+  --color-forest-ink: var(--forest-ink);
+  --color-warm-parchment: var(--warm-parchment);
+  --color-terracotta: var(--terracotta);
+  --color-moss-green: var(--moss-green);
+  --color-sage-mist: var(--sage-mist);
+  --color-antique-gold: var(--antique-gold);
+  --color-ocean-slate: var(--ocean-slate);
+  --color-deep-charcoal: var(--deep-charcoal);
+  --color-soft-ivory: var(--soft-ivory);
+
+  /* Semantic UI Colors */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Radius Tokens */
+  --radius-sm: calc(var(--radius) * 0.75);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) * 1.5);
+  --radius-xl: calc(var(--radius) * 2);
+  --radius-2xl: calc(var(--radius) * 3);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-terracotta/20 selection:text-forest-ink;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-heading tracking-tight;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@keyframes mist-drift {
+  0% {
+    transform: translate3d(-8%, 0, 0);
+  }
+  50% {
+    transform: translate3d(4%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-8%, 0, 0);
+  }
+}
+
+.animate-mist-slow {
+  animation: mist-drift 26s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-mist-reverse {
+  animation: mist-drift 36s ease-in-out infinite reverse;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-mist-slow,
+  .animate-mist-reverse,
+  .animate-pulse {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
