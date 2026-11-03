@@ -41,7 +41,7 @@ export function ArtCollage({
         <img
           src={secondaryImage}
           alt={secondaryAlt}
-          className="h-full w-full object-cover object-center transition-transform duration-700 ease-out hover:scale-105"
+          className="h-full w-full object-cover object-left-bottom transition-transform duration-700 ease-out hover:scale-105"
           loading="lazy"
         />
         <div

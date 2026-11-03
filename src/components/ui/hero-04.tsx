@@ -17,6 +17,7 @@ function Balancer({ children }: { readonly children: React.ReactNode }) {
 }
 
 export interface Hero04Props {
+  id?: string
   title: string
   washImage?: string
   titleLine2?: string
@@ -34,10 +35,10 @@ export interface Hero04Props {
 
 const variantStyles = {
   standard: {
-    section: "py-20 sm:py-28",
-    title: "text-3xl sm:text-4xl md:text-5xl",
-    description: "max-w-md text-sm sm:text-base",
-    header: "gap-5",
+    section: "py-20 sm:py-28 lg:py-32",
+    title: "text-3xl sm:text-4xl md:text-5xl lg:text-6xl",
+    description: "max-w-md text-sm sm:text-base lg:text-lg",
+    header: "gap-5 sm:gap-6",
     grid: "gap-12 lg:gap-16",
   },
   compact: {
@@ -95,6 +96,7 @@ function Reveal({
 }
 
 export function Hero04({
+  id,
   title,
   titleLine2,
   description,
@@ -115,14 +117,18 @@ export function Hero04({
 
   const backgroundElement = washImage && (
     <div
-      aria-hidden
-      className="pointer-events-none absolute inset-0 z-0 aspect-2/3 mask-radial-[75%_100%] mask-radial-from-45% mask-radial-to-75% mask-radial-at-top opacity-75 blur-xl md:aspect-square lg:aspect-video dark:opacity-10"
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 z-0 h-full w-full overflow-hidden select-none"
     >
       <img
         src={washImage}
         alt=""
-        className="h-full w-full object-cover object-top"
+        className="h-full w-full object-cover object-center opacity-30 filter saturate-[0.9] contrast-[1.02] blur-md scale-105 dark:opacity-15"
       />
+      {/* Seamless blending gradients: darker on left for typography, smooth fade at boundaries */}
+      <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-background/60 to-background/45 dark:from-background/95 dark:via-background/80 dark:to-background/65" />
+      <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-t from-transparent to-background" />
+      <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-background" />
     </div>
   )
 
@@ -170,36 +176,42 @@ export function Hero04({
   )
 
   return (
-    <section className={cn("bg-background relative isolate w-full overflow-hidden", className)}>
-      {backgroundElement}
-
-      <motion.div
+      <section
+        id={id}
         className={cn(
-          "relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-center px-6 lg:grid-cols-2",
-          vs.section,
-          vs.grid
+          "bg-background relative isolate w-full min-h-[92vh] flex items-center justify-center overflow-hidden sm:min-h-screen",
+          className
         )}
-        variants={animate ? container : undefined}
-        initial={animate ? "hidden" : false}
-        whileInView={animate ? "visible" : undefined}
-        viewport={{ once: true, margin: "-80px" }}
       >
-        <Reveal
-          active={animate}
-          className={cn("flex flex-col items-start", vs.header)}
-        >
-          {titleElement}
-          {descriptionElement}
-          {ctasElement}
-        </Reveal>
+        {backgroundElement}
 
-        <Reveal active={animate} variants={mediaItem} className="w-full">
-          {mediaElement}
-        </Reveal>
-      </motion.div>
-    </section>
-  )
+        <motion.div
+          className={cn(
+            "relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-center px-6 lg:grid-cols-2",
+            vs.section,
+            vs.grid
+          )}
+          variants={animate ? container : undefined}
+          initial={animate ? "hidden" : false}
+          whileInView={animate ? "visible" : undefined}
+          viewport={{ once: true, margin: "-80px" }}
+        >
+          <Reveal
+            active={animate}
+            className={cn("flex flex-col items-start", vs.header)}
+          >
+            {titleElement}
+            {descriptionElement}
+            {ctasElement}
+          </Reveal>
+
+          <Reveal active={animate} variants={mediaItem} className="w-full">
+            {mediaElement}
+          </Reveal>
+        </motion.div>
+      </section>
+      )
 }
 
-export default Hero04
+      export default Hero04
 
