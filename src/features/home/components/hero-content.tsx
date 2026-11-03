@@ -75,7 +75,7 @@ export function HeroContent() {
         className="flex flex-wrap items-center justify-start gap-3 sm:gap-4"
       >
         <MagneticButton variant="default" size="lg" asChild>
-          <a href="#wisdom">
+          <a href="#about">
             {locale === "id" ? "Jelajahi Perjalanan" : "Explore Journey"}
             <ArrowDown className="size-4" aria-hidden="true" />
           </a>
@@ -88,3 +88,4 @@ export function HeroContent() {
     </motion.div>
   )
 }
+

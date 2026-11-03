@@ -1,7 +1,7 @@
 # AGENTS.md — Aturan Eksekusi Berbasis Agent-Skills
 
 > **HUKUM UTAMA (GOLDEN RULE):**
-> **DILARANG** langsung mengeksekusi instruksi, mengedit file, atau menulis kode sebelum membaca dan mematuhi panduan skill yang relevan di `agent-skills/skills/<skill-name>/SKILL.md`.
+> **DILARANG** langsung mengeksekusi instruksi, mengedit file, atau menulis kode sebelum membaca dan mematuhi panduan skill yang relevan di `agent-skills/skills/<skill-name>/SKILL.md` atau `agent-skills/.agents/plugins/skills/<plugin-name>/SKILL.md`.
 >
 > Setiap agen AI yang bekerja di repositori ini **WAJIB** menerapkan **Skill-Driven Execution Model**.
 
@@ -22,6 +22,9 @@
    - Interaksi Apple-grade: respon tactile instan (`active:scale-[0.98]`), target sentuh minimal 44×44px, feedback visual jelas.
    - Aksesibilitas WCAG AA: kontras teks teruji, dukungan pembaca layar, keyboard navigation, dan wajib patuh pada `prefers-reduced-motion`.
    - Performa & Fluiditas: bebas layout shift (CLS), transisi halus 60fps, loading state cepat tanpa glitch.
+8. **Alur Komponen Dua Tahap (Two-Tier Component Pipeline):**
+   - **Tahap 1 (Base Primitives shadcn):** Setiap pembuatan atau penambahan komponen UI **WAJIB** merujuk pada skill `agent-skills/.agents/plugins/skills/shadcn/SKILL.md` (menggunakan CLI `npx shadcn@latest add <component>` atau registry/composition rules). Komponen mentah ini disimpan di `src/components/ui/`.
+   - **Tahap 2 (Refinement Nusantara & Apple HIG):** Komponen dasar dari `src/components/ui/` kemudian di-refine ke `src/components/refined/` atau fitur spesifik agar selaras dengan `DESIGN.md` (palet Nusantara Romanticism: Forest Ink, Soft Ivory, Terracotta, Antique Gold, Sage Mist, Warm Parchment; tipografi Cormorant Garamond, Geist Mono, Manrope; serta motion physics Apple HIG). Dilarang membuat custom HTML mentah/styled div jika primitive shadcn sudah tersedia.
 
 ---
 
@@ -33,7 +36,7 @@ Sebelum memulai tugas, cocokkan kebutuhan dengan alur skill berikut:
 |---|---|---|
 | **Spesifikasi & Scope** | Fitur baru, perubahan alur, kebutuhan belum jelas | `agent-skills/skills/spec-driven-development/SKILL.md`<br>`agent-skills/skills/interview-me/SKILL.md` |
 | **Perencanaan** | Breakdown fitur besar, checklist, roadmap | `agent-skills/skills/planning-and-task-breakdown/SKILL.md` |
-| **Frontend & UI** | Komponen React, Tailwind v4, Layout, Aksesibilitas, Motion | `agent-skills/skills/frontend-ui-engineering/SKILL.md` |
+| **Frontend & UI** | Komponen React, Tailwind v4, Layout, Aksesibilitas, Motion | `agent-skills/.agents/plugins/skills/shadcn/SKILL.md`<br>`agent-skills/skills/frontend-ui-engineering/SKILL.md` |
 | **Koding & Refactor** | Implementasi kode multi-file, slice bertahap | `agent-skills/skills/incremental-implementation/SKILL.md`<br>`agent-skills/skills/source-driven-development/SKILL.md` |
 | **Testing** | Menulis unit test, integrasi, browser check | `agent-skills/skills/test-driven-development/SKILL.md`<br>`agent-skills/skills/browser-testing-with-devtools/SKILL.md` |
 | **Investigasi / Bug** | Error, build gagal, unexpected behavior, regress | `agent-skills/skills/debugging-and-error-recovery/SKILL.md` |
@@ -50,7 +53,7 @@ Untuk pengerjaan fitur/fase pada proyek Nusantara Portfolio (merujuk ke `todo.md
 ```
 1. DEFINE   → spec-driven-development (pahami scope & acceptance criteria)
 2. PLAN     → planning-and-task-breakdown (breakdown per slice kecil di todo.md)
-3. BUILD    → frontend-ui-engineering + incremental-implementation (kerjakan slice per slice)
+3. BUILD    → shadcn (scaffold base di src/components/ui/) + frontend-ui-engineering (refine ke src/components/refined/ sesuai DESIGN.md) + incremental-implementation
 4. VERIFY   → test-driven-development / browser-testing-with-devtools (pastikan lulus test & build)
 5. SIMPLIFY → code-simplification (hapus kode redundan, utamakan native/stdlib)
 6. REVIEW   → code-review-and-quality (cek WCAG, linting, accessibility)
@@ -79,8 +82,8 @@ src/
 │   ├── __root.tsx           # Global shell & layout
 │   └── index.tsx            # Main portfolio page
 ├── components/
-│   ├── ui/                  # Base shadcn/ui components mentah (button, card, dialog, dsb)
-│   ├── refined/             # Custom design-system components Nusantara & Apple HIG
+│   ├── ui/                  # Base shadcn/ui components mentah (dikelola via skill shadcn)
+│   ├── refined/             # Custom design-system components Nusantara & Apple HIG (refine dari ui/)
 │   │   ├── typography.tsx
 │   │   ├── editorial-card.tsx
 │   │   ├── parchment-panel.tsx
@@ -94,13 +97,24 @@ src/
 │   ├── shared/              # Loading-state, custom-cursor, dsb
 │   └── providers/           # ThemeProvider, MotionSettingsProvider, AppProvider
 ├── features/                # Domain sections
-│   ├── home/components/
-│   ├── living-landscape/components/
-│   ├── wisdom-in-patterns/components/
-│   └── journey-of-creation/components/
+│   ├── home/components/     # Hero & Act I Lanskap Nusantara
+│   ├── about/components/    # About & Filosofi Rekayasa
+│   ├── wisdom/components/   # Wayang Theatre & Act II
+│   ├── works/components/    # Projects & Act III
+│   └── footer/components/   # Footer & Epilogue
 ├── hooks/                   # Custom reusable hooks
 ├── lib/                     # Utilities (cn, helpers)
 ├── services/                # API / external calls
 ├── stores/                  # State stores
 ├── types/                   # Type definitions
 ```
+
+### Panduan Komponen: `ui/` vs `refined/`
+
+1. **`src/components/ui/` (Primitive Layer):**
+   - Di-generate atau dimanage menggunakan `npx shadcn@latest add <component>` via panduan skill `agent-skills/.agents/plugins/skills/shadcn/SKILL.md`.
+   - Menjaga konvensi shadcn murni, semantic color tokens, dan accessibility primitive (Radix/Base UI).
+2. **`src/components/refined/` (Design System Layer):**
+   - Lapisan enkapsulasi yang mengadaptasi primitive `ui/` menjadi identitas visual Nusantara dan standar Apple HIG sesuai `DESIGN.md`.
+   - Menggabungkan palet warna Nusantara (*Forest Ink*, *Terracotta*, *Antique Gold*, *Sage Mist*, *Warm Parchment*), ornamen, efek tactile (`MagneticButton`), dan tipografi (*Cormorant Garamond* & *Geist Mono*).
+   - Fitur-fitur di `src/features/` wajib memprioritaskan konsumsi dari `src/components/refined/` daripada langsung memodifikasi ulang styling mentah di tingkat halaman.

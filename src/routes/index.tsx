@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { LivingLandscapeHero } from "@/features/living-landscape/components"
+import { Hero } from "@/features/home/components"
+import { AboutSection } from "@/features/about/components"
 import {
   Card,
   CardHeader,
@@ -19,7 +20,10 @@ function App() {
   return (
     <div className="space-y-24 pb-24">
       {/* Act I — Living Landscape Hero */}
-      <LivingLandscapeHero />
+      <Hero />
+
+      {/* About Section — Editorial Collage */}
+      <AboutSection />
 
       {/* Act II — Wisdom / Wayang */}
       <section id="wisdom" className="scroll-mt-24">

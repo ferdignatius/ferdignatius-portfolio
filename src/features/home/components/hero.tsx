@@ -1,11 +1,11 @@
-import { AtmosphericMist } from "./living-landscape-atmospheric-mist"
-import { HeroContent } from "./living-landscape-hero-content"
+import { AtmosphericMist } from "./hero-atmospheric-mist"
+import { HeroContent } from "./hero-content"
 import { PageContainer } from "@/components/layout"
 
 const ARTWORK_PATH =
   "/Raden_Sarief_Bustaman_Saleh_-_Javanese_Landscape_with_Gunung_Merapi_and_Horseman_(ca._1867).jpg"
 
-export function LivingLandscapeHero() {
+export function Hero() {
   return (
     <section
       id="landscape"
@@ -51,3 +51,7 @@ export function LivingLandscapeHero() {
     </section>
   )
 }
+
+// Backward compatibility alias
+export const LivingLandscapeHero = Hero
+

@@ -1,5 +1,5 @@
 import * as React from "react"
-import { Volume2, VolumeX, Moon, Sun, FileText, ArrowDownRight, Wind, Languages } from "lucide-react"
+import { Volume2, VolumeX, Moon, Sun, Wind, Languages } from "lucide-react"
 import { Button } from "@/components/refined/magnetic-button"
 import { useTheme } from "@/components/providers/theme-provider"
 import { useMotionSettings } from "@/components/providers/motion-provider"
@@ -7,8 +7,8 @@ import { useLocale } from "@/components/providers/locale-provider"
 import { cn } from "@/lib/utils"
 
 const NAV_ITEMS = [
-  { label: "Home", href: "#" },
-  { label: "About", href: "#wisdom" },
+  { label: "Home", href: "#landscape" },
+  { label: "About", href: "#about" },
   { label: "Works", href: "#projects" },
   { label: "Contact", href: "#contact" },
 ]
@@ -23,10 +23,9 @@ export function Navbar() {
   React.useEffect(() => {
     const handleScroll = () => {
       const scrollY = window.scrollY
-      const vh = window.innerHeight
       setIsVisible(scrollY > 0)
 
-      const sections = ["wisdom", "projects", "contact"]
+      const sections = ["about", "wisdom", "projects", "contact"]
       const scrollPos = scrollY + 120
 
       for (const section of sections) {

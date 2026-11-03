@@ -50,51 +50,49 @@ export function LandscapeLayers() {
       >
         <path
           fill="currentColor"
-          d="M0 600 L0 320 Q360 210 720 290 T1440 240 L1440 600 Z"
+          d="M0,450 Q360,280 720,380 T1440,320 L1440,600 L0,600 Z"
         />
       </motion.svg>
 
-      {/* Layer 2: Mid-ground Tropical Canopy & Mist Terraces */}
+      {/* Layer 2: Mountain Ridge & Midground Mist */}
       <motion.svg
         style={{ y: layer2Y }}
         viewBox="0 0 1440 600"
         preserveAspectRatio="none"
-        className="absolute inset-x-0 bottom-0 h-1/2 w-full text-moss-green/35"
+        className="absolute inset-x-0 bottom-0 h-1/2 w-full text-moss-green/30"
       >
         <path
           fill="currentColor"
-          d="M0 600 L0 380 Q320 300 680 370 T1440 330 L1440 600 Z"
+          d="M0,480 Q280,360 640,430 T1440,390 L1440,600 L0,600 Z"
         />
       </motion.svg>
 
-      {/* Layer 3: Civilization (Candi / Heritage Architecture Silhouette) */}
+      {/* Layer 3: Cultural Settlements & Candi Horizon (30% Civilization) */}
       <motion.svg
         style={{ y: layer3Y }}
-        viewBox="0 0 1440 500"
+        viewBox="0 0 1440 600"
         preserveAspectRatio="none"
-        className="absolute inset-x-0 bottom-0 h-2/5 w-full text-forest-ink/50"
+        className="absolute inset-x-0 bottom-0 h-2/5 w-full text-forest-ink/40"
       >
         <path
           fill="currentColor"
-          d="M0 500 L0 420 Q280 390 560 410 Q800 370 1080 430 T1440 400 L1440 500 Z"
+          d="M0,520 Q480,440 960,490 T1440,460 L1440,600 L0,600 Z"
         />
       </motion.svg>
 
-      {/* Layer 4: Foreground Organic Flora & Framing */}
+      {/* Layer 4: Tropical Foreground Flora & Fern Silhouettes */}
       <motion.svg
         style={{ y: layer4Y }}
-        viewBox="0 0 1440 400"
+        viewBox="0 0 1440 600"
         preserveAspectRatio="none"
-        className="absolute inset-x-0 bottom-0 h-1/3 w-full text-forest-ink/75"
+        className="absolute inset-x-0 bottom-0 h-1/4 w-full text-foreground/20"
       >
         <path
           fill="currentColor"
-          d="M0 400 L0 360 Q420 320 840 350 T1440 320 L1440 400 Z"
+          d="M0,560 Q320,510 720,540 T1440,510 L1440,600 L0,600 Z"
         />
       </motion.svg>
-
-      {/* Parchment bottom fade to seamlessly blend into Act II */}
-      <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-background to-transparent" />
     </div>
   )
 }
+
