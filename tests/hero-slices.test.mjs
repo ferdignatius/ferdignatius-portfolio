@@ -27,8 +27,8 @@ test("Slice 1 Validation: Lightweight Parallax Hook", () => {
 })
 
 test("Slice 2 Validation: Landscape SVG Layers with Framer Motion", () => {
-  const filePath = path.join(ROOT, "src", "features", "living-landscape", "components", "landscape-layers.tsx")
-  assert.ok(fs.existsSync(filePath), "landscape-layers.tsx should exist")
+  const filePath = path.join(ROOT, "src", "features", "living-landscape", "components", "living-landscape-layers.tsx")
+  assert.ok(fs.existsSync(filePath), "living-landscape-layers.tsx should exist")
 
   const content = fs.readFileSync(filePath, "utf8")
 
@@ -50,8 +50,8 @@ test("Slice 2 Validation: Landscape SVG Layers with Framer Motion", () => {
 })
 
 test("Slice 3 Validation: Atmospheric Mist with Framer Motion", () => {
-  const mistFilePath = path.join(ROOT, "src", "features", "living-landscape", "components", "atmospheric-mist.tsx")
-  assert.ok(fs.existsSync(mistFilePath), "atmospheric-mist.tsx should exist")
+  const mistFilePath = path.join(ROOT, "src", "features", "living-landscape", "components", "living-landscape-atmospheric-mist.tsx")
+  assert.ok(fs.existsSync(mistFilePath), "living-landscape-atmospheric-mist.tsx should exist")
 
   const mistContent = fs.readFileSync(mistFilePath, "utf8")
   assert.match(mistContent, /aria-hidden="true"/, "mist must be hidden from screen readers")
@@ -62,8 +62,8 @@ test("Slice 3 Validation: Atmospheric Mist with Framer Motion", () => {
 })
 
 test("Slice 4 Validation: Hero Content & Framer Motion Entrance", () => {
-  const contentFilePath = path.join(ROOT, "src", "features", "living-landscape", "components", "hero-content.tsx")
-  assert.ok(fs.existsSync(contentFilePath), "hero-content.tsx should exist")
+  const contentFilePath = path.join(ROOT, "src", "features", "living-landscape", "components", "living-landscape-hero-content.tsx")
+  assert.ok(fs.existsSync(contentFilePath), "living-landscape-hero-content.tsx should exist")
 
   const content = fs.readFileSync(contentFilePath, "utf8")
 

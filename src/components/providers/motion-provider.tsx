@@ -13,6 +13,7 @@ export function MotionSettingsProvider({ children }: { children: React.ReactNode
   const [reducedMotion, setReducedMotion] = React.useState(false)
   const [soundEnabled, setSoundEnabledState] = React.useState(false)
 
+  // Sync system reduced-motion preference
   React.useEffect(() => {
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
     setReducedMotion(mediaQuery.matches)

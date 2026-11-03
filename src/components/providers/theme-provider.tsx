@@ -14,16 +14,29 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = React.useState<Theme>("light")
 
   React.useEffect(() => {
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)")
     const saved = localStorage.getItem("nusantara-theme") as Theme | null
-    if (saved === "light" || saved === "dark") {
-      setThemeState(saved)
-      document.documentElement.classList.toggle("dark", saved === "dark")
-    } else {
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches
-      const initial = prefersDark ? "dark" : "light"
-      setThemeState(initial)
-      document.documentElement.classList.toggle("dark", initial === "dark")
+
+    const applyTheme = (t: Theme) => {
+      setThemeState(t)
+      document.documentElement.classList.toggle("dark", t === "dark")
     }
+
+    if (saved === "light" || saved === "dark") {
+      applyTheme(saved)
+    } else {
+      applyTheme(mediaQuery.matches ? "dark" : "light")
+    }
+
+    const handleSystemChange = (e: MediaQueryListEvent) => {
+      const currentSaved = localStorage.getItem("nusantara-theme")
+      if (!currentSaved) {
+        applyTheme(e.matches ? "dark" : "light")
+      }
+    }
+
+    mediaQuery.addEventListener("change", handleSystemChange)
+    return () => mediaQuery.removeEventListener("change", handleSystemChange)
   }, [])
 
   const setTheme = React.useCallback((t: Theme) => {

@@ -41,6 +41,20 @@ function RootDocument({ children }: { children: React.ReactNode }) {
     <html lang="id">
       <head>
         <HeadContent />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function() {
+  try {
+    var saved = localStorage.getItem('nusantara-theme');
+    if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  } catch (e) {}
+})();`,
+          }}
+        />
       </head>
       <body className="min-h-screen bg-background text-foreground flex flex-col font-sans antialiased">
         <AppProvider>

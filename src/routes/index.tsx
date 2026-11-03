@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router"
+import { LivingLandscapeHero } from "@/features/living-landscape/components"
 import {
   Card,
   CardHeader,
@@ -17,8 +18,8 @@ export const Route = createFileRoute("/")({ component: App })
 function App() {
   return (
     <div className="space-y-24 pb-24">
-      {/* Act I — Living Landscape Hero (Pending Master Artwork Pipeline) */}
-      <section id="landscape" className="scroll-mt-24" />
+      {/* Act I — Living Landscape Hero */}
+      <LivingLandscapeHero />
 
       {/* Act II — Wisdom / Wayang */}
       <section id="wisdom" className="scroll-mt-24">

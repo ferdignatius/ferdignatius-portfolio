@@ -10,7 +10,7 @@ Berdasarkan spesifikasi pada `DESIGN.md` dan `prd/PRD.md`.
 
 - [x] **Fase 1:** Fondasi, Design Tokens & Sistem Tema Nusantara (4/4)
 - [x] **Fase 2:** Global Shell, Navigasi & Recruiter Bypass (4/4)
-- [ ] **Fase 3:** ACT I — Living Landscape Hero (Pending Master Artwork Extraction Pipeline) (0/5)
+- [ ] **Fase 3:** ACT I — Living Landscape Hero (Layers & Parallax Ditunda) (3/5)
 - [ ] **Fase 4:** ACT II — Interactive Wayang Theatre & Alur Refleksi (0/5)
 - [ ] **Fase 5:** ACT III — Journey of Creation (Proyek & Arsip Rekayasa) (0/5)
 - [ ] **Fase 6:** EPILOGUE — Leave a Legacy & Kanal Kontak (0/4)
@@ -76,23 +76,23 @@ Berdasarkan spesifikasi pada `DESIGN.md` dan `prd/PRD.md`.
 
 > **Tujuan:** Menghadirkan identitas visual monumental Nusantara Romanticism (70% Alam, 30% Peradaban) dengan performa 60 FPS.
 
-- [x] **3.1 Visual Layers Lanskap Nusantara**
-  - Komponen `src/features/living-landscape/components/landscape-layers.tsx`:
+- [ ] **3.1 Visual Layers Lanskap Nusantara** *(ditunda)*
+  - Komponen `src/features/living-landscape/components/living-landscape-layers.tsx`:
     - Layer 1 (Background): Langit atmosferik & siluet pegunungan vulkanik jauh.
     - Layer 2 (Mid-ground): Lapisan kabut (_sage-mist_), hutan tropis lebat & terasering.
     - Layer 3 (Civilization): Candi terintegrasi & perahu pinisi di garis horizon (30% rasio).
     - Layer 4 (Foreground): Vegetasi organik pakis tropis & tekstur kanvas halus.
-- [x] **3.2 Parallax Depth Engine (Lightweight)**
+- [ ] **3.2 Parallax Depth Engine (Lightweight)** *(ditunda)*
   - Scroll-driven movement menggunakan hook `src/hooks/use-parallax.ts` berbasis RAF throttled transform `translate3d`.
   - No scroll-hijacking (tetap native scroll browser).
 - [x] **3.3 Hero Content & Typography Editorial**
-  - Komponen `src/features/living-landscape/components/hero-content.tsx`:
+  - Komponen `src/features/living-landscape/components/living-landscape-hero-content.tsx`:
     - Headline editorial: _Ferdinand Ignatius_ (`DisplayHeading`).
     - Subhead naratif: _Rooted in Wisdom, Shaped by Creation_.
     - Ringkasan profil: _Software Engineer & System Builder_.
     - CTA ganda: "Jelajahi Perjalanan" (`#wisdom`) & "Karya Rekayasa" (`#projects`).
 - [x] **3.4 Atmospheric Particle / Mist Effect**
-  - Komponen `src/features/living-landscape/components/atmospheric-mist.tsx`:
+  - Komponen `src/features/living-landscape/components/living-landscape-atmospheric-mist.tsx`:
     - Efek kabut bergerak lambat menggunakan pure CSS animation GPU-accelerated (`.animate-mist-slow` & `.animate-mist-reverse`).
 - [x] **3.5 Fallback Mode**
   - Integrasi dengan `useMotionSettings`: jika `prefers-reduced-motion` aktif, semua animasi mist dan scroll parallax dinonaktifkan otomatis.
