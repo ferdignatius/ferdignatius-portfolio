@@ -3,6 +3,7 @@ import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools"
 import { TanStackDevtools } from "@tanstack/react-devtools"
 import { AppProvider } from "@/components/providers"
 import { Navbar, Footer } from "@/components/layout"
+import { CompanionDock } from "@/features/chatbot"
 
 import appCss from "../styles.css?url"
 
@@ -63,6 +64,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             {children}
           </main>
           <Footer />
+          <CompanionDock />
         </AppProvider>
         <TanStackDevtools
           config={{

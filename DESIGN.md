@@ -421,6 +421,18 @@ Recommended radius direction:
 
 Avoid excessive rounded elements that make the experience feel generic.
 
+## 5.6 Floating Surfaces & Apple Liquid Glass
+
+Floating HUD and overlay surfaces—specifically the floating **Navbar**, **Wira Companion Bubble**, **Chat Panel**, and **Restore Pill**—use intentional **Apple-grade Liquid Glassmorphism** tuned to Nusantara tokens:
+
+- **Material & Blur:** High-clarity translucency (`backdrop-blur-2xl backdrop-saturate-[1.8]`, or SVG displacement refraction on supported Chromium browsers for the Navbar) so underlying artwork and landscape colors remain softly legible without muddy haze.
+- **Specular Rim & Elevation:** Crisp translucent outer border (`border-white/55` in light mode, `border-white/15` in dark mode), subtle top inner specular highlight (`inset 0 1px 1px`), and soft ambient shadow.
+- **Adaptive Tinting & Contrast:**
+  - *Light Mode:* Soft Ivory translucent frost (`bg-soft-ivory/68`) with Forest Ink (`#263A32`) typography to guarantee WCAG AA readability.
+  - *Wayang Dark Mode:* Deep Charcoal translucent frost (`bg-[#1C201C]/68`) with Warm Parchment (`#EEE7D8`) typography and Antique Gold accents.
+- **Clean Geometry:** Avoid jagged rotated border tails or overlapping double-blur layers; keep glass surfaces as clean, continuous floating capsules or rounded containers (`rounded-2xl` / `rounded-3xl` / `rounded-full`).
+- **Motion:** Tactile spring transitions (`type: "spring"`) for active pill slides and bubble reveals, strictly honoring `prefers-reduced-motion`.
+
 ---
 
 # 6. Core Website Experiences
@@ -735,7 +747,7 @@ Recruiters and visitors must be able to access professional information directly
 - Excessive paper textures.
 - Overly decorative typography.
 - Excessive parallax and scroll effects.
-- Generic glassmorphism.
+- Generic glassmorphism (flat blurry cards without specular rim, adaptive Nusantara tinting, or WCAG AA contrast discipline).
 - Unnecessary gradients.
 - Overly complex navigation.
 - Turning the portfolio into a game that hides professional information.

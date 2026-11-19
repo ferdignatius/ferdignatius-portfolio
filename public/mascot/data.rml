@@ -1,0 +1,36 @@
+<Rive version="1" kind="fragment">
+    <!-- ViewModel for Interactive Nusantara Mascot (Chatbot Companion)
+         mood:
+           0 = Happy
+           1 = Curious
+           2 = Thinking
+           3 = Surprised
+           4 = Confused
+           5 = Laughing
+           6 = Sleepy
+           7 = Concerned
+           8 = Greeting
+           9 = Speaking
+    -->
+    <ViewModel defaultInstanceId="0:45" name="MascotVM" id="0:40">
+        <ViewModelPropertyNumber name="mood" id="0:41"/>
+        <ViewModelPropertyBoolean name="isSpeaking" id="0:42"/>
+        <ViewModelPropertyBoolean name="isHovered" id="0:43"/>
+        <ViewModelInstance exports="true" name="Default" id="0:45">
+            <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:41"/>
+            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:42"/>
+            <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:43"/>
+        </ViewModelInstance>
+    </ViewModel>
+
+    <!-- Pure RML formula converter: (input + 1) % 10 so clicking cycles all 10 expressions -->
+    <DataConverterFormula name="NextMoodFormula" id="0:98">
+        <FormulaTokenParenthesisOpen/>
+        <FormulaTokenInput/>
+        <FormulaTokenOperation operationType="0"/>
+        <FormulaTokenValue operationValue="1"/>
+        <FormulaTokenParenthesisClose/>
+        <FormulaTokenOperation operationType="4"/>
+        <FormulaTokenValue operationValue="10"/>
+    </DataConverterFormula>
+</Rive>

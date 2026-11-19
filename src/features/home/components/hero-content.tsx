@@ -1,91 +1,131 @@
-import { motion, useReducedMotion, type Variants } from "motion/react"
+import * as React from "react"
 import {
-  DisplayHeading,
-  EditorialLabel,
-  BodyCopy,
-  MagneticButton,
-} from "@/components/refined"
+  motion,
+  useMotionValue,
+  useMotionValueEvent,
+  useReducedMotion,
+  type MotionValue,
+} from "motion/react"
+import { BodyCopy, MagneticButton } from "@/components/refined"
+import { ScrollFillHeadline } from "@/components/ui/scroll-fill"
 import { useLocale } from "@/components/providers/locale-provider"
-import { ArrowDown, Sparkles } from "lucide-react"
+import { ArrowDown } from "lucide-react"
 
-export function HeroContent() {
+interface HeroContentProps {
+  progress?: MotionValue<number>
+}
+
+const HEADLINE_FILL_END = 0.62
+
+export function HeroContent({ progress }: HeroContentProps) {
   const shouldReduceMotion = useReducedMotion()
   const { locale } = useLocale()
+  const fallbackProgress = useMotionValue(1)
+  const activeProgress = progress ?? fallbackProgress
 
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: shouldReduceMotion ? 0 : 0.15,
-        delayChildren: shouldReduceMotion ? 0 : 0.1,
-      },
-    },
-  }
+  const [isHeadlineComplete, setIsHeadlineComplete] = React.useState(
+    () => Boolean(shouldReduceMotion) || activeProgress.get() >= HEADLINE_FILL_END,
+  )
 
-  const itemVariants: Variants = {
-    hidden: { opacity: 0, y: shouldReduceMotion ? 0 : 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: shouldReduceMotion ? 0.01 : 0.8,
-        ease: [0.16, 1, 0.3, 1],
-      },
-    },
-  }
+  useMotionValueEvent(activeProgress, "change", (latest) => {
+    if (shouldReduceMotion) return
+    const complete = latest >= HEADLINE_FILL_END
+    setIsHeadlineComplete((prev) => (prev === complete ? prev : complete))
+  })
+
+  const showRest = Boolean(shouldReduceMotion) || isHeadlineComplete
+
+  React.useEffect(() => {
+    window.dispatchEvent(
+      new CustomEvent("hero:headline-complete", { detail: showRest }),
+    )
+  }, [showRest])
 
   return (
-    <motion.div
-      variants={containerVariants}
-      initial="hidden"
-      animate="visible"
-      className="relative z-10 flex max-w-2xl flex-col items-start text-left"
-    >
-      {/* Editorial Category Tag */}
-      <motion.div variants={itemVariants} className="mb-4">
-        <div className="inline-flex items-center gap-2 rounded-full border border-forest-ink/10 bg-soft-ivory/80 px-4 py-1.5 backdrop-blur-md dark:border-warm-parchment/15 dark:bg-deep-charcoal/80">
-          <Sparkles className="size-3.5 text-antique-gold" aria-hidden="true" />
-          <EditorialLabel accent="antique-gold" className="text-[11px] tracking-[0.2em]">
-            {locale === "id" ? "Babak I — Lanskap Nusantara" : "Act I — The Living Landscape"}
-          </EditorialLabel>
-        </div>
-      </motion.div>
+    <div className="relative z-10 flex w-full max-w-3xl flex-col items-start text-left">
+      {/* Monumental Scroll-Fill Headline */}
+      <div className="mb-4 sm:mb-6 w-full">
+        <ScrollFillHeadline
+          as="h1"
+          align="left"
+          lines={["Ferdinand", "Ignatius Surya"]}
+          progress={activeProgress}
+          progressRange={[0.02, HEADLINE_FILL_END]}
+        />
+      </div>
 
-      {/* Monumental Headline */}
-      <motion.div variants={itemVariants} className="mb-4 max-w-3xl">
-        <DisplayHeading as="h1" className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl">
-          Ferdinand Ignatius Surya
-        </DisplayHeading>
-      </motion.div>
-
-      {/* Brand Narrative & Professional Archetype */}
-      <motion.div variants={itemVariants} className="mb-6 max-w-2xl space-y-2">
-        <p className="font-display text-xl sm:text-2xl md:text-3xl italic text-antique-gold">
+      {/* Brand Narrative & Professional Archetype — revealed once headline is 100% filled */}
+      <motion.div
+        initial={false}
+        animate={
+          showRest
+            ? { opacity: 1, y: 0 }
+            : { opacity: 0, y: shouldReduceMotion ? 0 : 14 }
+        }
+        transition={
+          shouldReduceMotion
+            ? { duration: 0 }
+            : { duration: 0.45, ease: [0.16, 1, 0.3, 1] }
+        }
+        className="mb-8 sm:mb-10 max-w-2xl space-y-1.5 sm:space-y-2 will-change-[opacity,transform]"
+        style={{ pointerEvents: showRest ? "auto" : "none" }}
+        aria-hidden={!showRest}
+      >
+        <p className="font-display text-lg sm:text-2xl md:text-3xl italic text-antique-gold leading-snug">
           Rooted in Wisdom, Shaped by Creation
         </p>
-        <BodyCopy size="lg" className="text-foreground/80 font-medium">
-          Software Engineer & System Builder
+        <BodyCopy
+          size="lg"
+          className="text-sm sm:text-base md:text-lg text-foreground/85 font-medium"
+        >
+          Software Engineer &amp; System Builder
         </BodyCopy>
       </motion.div>
 
-      {/* Dual Action CTAs (Apple HIG tactile feedback via MagneticButton) */}
+      {/* Dual Action CTAs — revealed once headline is 100% filled */}
       <motion.div
-        variants={itemVariants}
-        className="flex flex-wrap items-center justify-start gap-3 sm:gap-4"
+        initial={false}
+        animate={
+          showRest
+            ? { opacity: 1, y: 0 }
+            : { opacity: 0, y: shouldReduceMotion ? 0 : 18 }
+        }
+        transition={
+          shouldReduceMotion
+            ? { duration: 0 }
+            : {
+                duration: 0.5,
+                delay: showRest ? 0.08 : 0,
+                ease: [0.16, 1, 0.3, 1],
+              }
+        }
+        className="flex flex-col sm:flex-row items-stretch sm:items-center justify-start gap-3 sm:gap-4 w-full sm:w-auto will-change-[opacity,transform]"
+        style={{ pointerEvents: showRest ? "auto" : "none" }}
+        aria-hidden={!showRest}
       >
-        <MagneticButton variant="default" size="lg" asChild>
-          <a href="#about">
+        <MagneticButton
+          variant="default"
+          size="lg"
+          className="w-full sm:w-auto justify-center"
+          asChild
+        >
+          <a href="#about" tabIndex={showRest ? 0 : -1}>
             {locale === "id" ? "Jelajahi Perjalanan" : "Explore Journey"}
             <ArrowDown className="size-4" aria-hidden="true" />
           </a>
         </MagneticButton>
 
-        <MagneticButton variant="outline" size="lg" asChild>
-          <a href="#projects">{locale === "id" ? "Karya Rekayasa" : "Engineering Works"}</a>
+        <MagneticButton
+          variant="outline"
+          size="lg"
+          className="w-full sm:w-auto justify-center"
+          asChild
+        >
+          <a href="#projects" tabIndex={showRest ? 0 : -1}>
+            {locale === "id" ? "Karya Rekayasa" : "Engineering Works"}
+          </a>
         </MagneticButton>
       </motion.div>
-    </motion.div>
+    </div>
   )
 }
-

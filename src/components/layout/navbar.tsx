@@ -4,14 +4,30 @@ import { Button } from "@/components/refined/magnetic-button"
 import { useTheme } from "@/components/providers/theme-provider"
 import { useMotionSettings } from "@/components/providers/motion-provider"
 import { useLocale } from "@/components/providers/locale-provider"
+import {
+  LiquidNavbar,
+  NIMBUS_GLASS_CSS,
+  NimbusIcons,
+  NimbusRefractFilter,
+  supportsNimbusRefraction,
+  type LiquidNavItem,
+} from "@/components/ui/liquid-navbar"
 import { cn } from "@/lib/utils"
 
-const NAV_ITEMS = [
-  { label: "Home", href: "#landscape" },
-  { label: "About", href: "#about" },
-  { label: "Works", href: "#projects" },
-  { label: "Contact", href: "#contact" },
+const NAV_ITEMS: LiquidNavItem[] = [
+  { label: "Home", href: "#landscape", icon: NimbusIcons.home, fx: "glow" },
+  { label: "About", href: "#about", icon: NimbusIcons.user, fx: "wave" },
+  { label: "Works", href: "#projects", icon: NimbusIcons.globe, fx: "spin" },
+  { label: "Contact", href: "#contact", icon: NimbusIcons.plane, fx: "plane" },
 ]
+
+const SECTION_TO_INDEX: Record<string, number> = {
+  landscape: 0,
+  about: 1,
+  wisdom: 2,
+  projects: 2,
+  contact: 3,
+}
 
 export function Navbar() {
   const { theme, toggleTheme } = useTheme()
@@ -19,13 +35,18 @@ export function Navbar() {
   const { locale, toggleLocale } = useLocale()
   const [activeSection, setActiveSection] = React.useState("")
   const [isVisible, setIsVisible] = React.useState(false)
+  const [refract, setRefract] = React.useState(false)
+
+  React.useEffect(() => {
+    setRefract(supportsNimbusRefraction())
+  }, [])
 
   React.useEffect(() => {
     const handleScroll = () => {
       const scrollY = window.scrollY
       setIsVisible(scrollY > 0)
 
-      const sections = ["about", "wisdom", "projects", "contact"]
+      const sections = ["landscape", "about", "wisdom", "projects", "contact"]
       const scrollPos = scrollY + 120
 
       for (const section of sections) {
@@ -45,129 +66,143 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
+  const tone = theme === "dark" ? "dark" : "light"
+  const activeIndex = SECTION_TO_INDEX[activeSection] ?? 0
+
   return (
-    <>
-      {/* 2.1 Floating Glassmorphism Navbar — appears after scrolling past hero */}
-      <header
-        className={cn(
-          "fixed top-6 left-1/2 -translate-x-1/2 z-40 transition-all duration-500",
-          isVisible
-            ? "translate-y-0 opacity-100"
-            : "-translate-y-full opacity-0 pointer-events-none",
-          "rounded-full",
-          "border border-white/30 dark:border-white/20",
-          "bg-white/70 dark:bg-black/50",
-          "backdrop-blur-xl backdrop-saturate-150",
-          "shadow-[0_8px_32px_rgba(0,0,0,0.16)]",
-          "w-[calc(100%-2rem)] max-w-6xl",
-          "mx-auto"
-        )}
-      >
-        <div className="flex h-12 items-center justify-between px-4 sm:px-6 lg:px-8">
-          {/* Brand Monogram */}
-          <a
-            href="#"
-            className="flex items-center gap-2 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-antique-gold rounded-sm"
+    <header
+      data-tone={tone}
+      data-refract={refract ? "on" : "off"}
+      className={cn(
+        "nimbus-glass-surface fixed top-3 sm:top-6 left-1/2 -translate-x-1/2 z-40 rounded-full transition-all duration-300",
+        isVisible
+          ? "translate-y-0 opacity-100"
+          : "-translate-y-full opacity-0 pointer-events-none",
+        "w-[calc(100%-1.5rem)] sm:w-[calc(100%-2rem)] max-w-6xl",
+        "mx-auto overflow-hidden",
+      )}
+    >
+      <style dangerouslySetInnerHTML={{ __html: NIMBUS_GLASS_CSS }} />
+      <NimbusRefractFilter />
+
+      <div className="flex h-14 items-center justify-between gap-2 px-2.5 sm:px-5 lg:px-7">
+        {/* Brand Monogram (shown from md up so mobile fits LiquidNavbar + controls cleanly) */}
+        <a
+          href="#"
+          className="hidden md:flex items-center gap-2 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-antique-gold rounded-sm shrink-0"
+        >
+          <span className="font-display text-2xl font-medium tracking-tight italic">
+            ferdignatius
+          </span>
+        </a>
+
+        {/* Responsive Liquid Navbar (Waterline) */}
+        <LiquidNavbar
+          items={NAV_ITEMS}
+          active={activeIndex}
+          onChange={(_index, item) => {
+            if (item.href?.startsWith("#")) {
+              setActiveSection(item.href.slice(1))
+            }
+          }}
+          tone={tone}
+          sound={soundEnabled}
+          glass={false}
+          className="p-0"
+        />
+
+        {/* System Controls */}
+        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+          {/* Language Switcher */}
+          <Button
+            variant="ghost"
+            size="sm"
+            className="gap-1 px-2 sm:px-2.5 h-8 min-w-[38px] sm:min-w-[40px]"
+            onClick={toggleLocale}
+            aria-label={locale === "id" ? "Switch to English" : "Ganti ke Bahasa Indonesia"}
+            title={locale === "id" ? "English" : "Bahasa Indonesia"}
           >
-            <span className="font-display text-xl sm:text-2xl font-medium tracking-tight italic">
-              ferdignatius
+            <Languages className="size-3.5 sm:size-4 text-foreground/80" />
+            <span className="font-mono text-[11px] font-semibold">
+              {locale === "id" ? "EN" : "ID"}
             </span>
-          </a>
+          </Button>
 
-          {/* Navigation Links */}
-          <nav className="hidden md:flex items-center gap-1" aria-label={locale === "id" ? "Navigasi Utama" : "Main Navigation"}>
-            {NAV_ITEMS.map((item) => {
-              const isActive = activeSection === item.href.slice(1)
-              return (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  className={cn(
-                    "px-3 py-1.5 text-sm font-sans font-medium transition-colors rounded-md",
-                    "hover:text-foreground hover:bg-foreground/5",
-                    "focus-visible:ring-2 focus-visible:ring-antique-gold outline-none",
-                    isActive
-                      ? "text-terracotta font-semibold"
-                      : "text-foreground/75"
-                  )}
-                >
-                  {item.label}
-                </a>
-              )
-            })}
-          </nav>
-
-          {/* Fast-Track & System Controls */}
-          <div className="flex items-center gap-2">
-            {/* 2.2 Recruiter Fast-Track Bypass */}
-
-
-
-            {/* Language Switcher */}
-            <Button
-              variant="ghost"
-              size="sm"
-              className="gap-1.5 px-2"
-              onClick={toggleLocale}
-              aria-label={locale === "id" ? "Switch to English" : "Ganti ke Bahasa Indonesia"}
-              title={locale === "id" ? "English" : "Bahasa Indonesia"}
-            >
-              <Languages className="size-4 text-foreground/80" />
-              <span className="font-mono text-[11px] font-semibold">{locale === "id" ? "EN" : "ID"}</span>
-            </Button>
-
-            {/* 2.3 Audio Switch */}
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              onClick={toggleSound}
-              aria-label={locale === "id"
-                ? (soundEnabled ? "Nonaktifkan audio alam" : "Aktifkan audio alam Nusantara")
-                : (soundEnabled ? "Disable ambient audio" : "Enable Nusantara ambient audio")}
-              title={locale === "id"
-                ? (soundEnabled ? "Audio Aktif" : "Audio Dimatikan")
-                : (soundEnabled ? "Audio On" : "Audio Off")}
-            >
-              {soundEnabled ? (
-                <Volume2 className="size-4 text-terracotta" />
-              ) : (
-                <VolumeX className="size-4 text-muted-foreground" />
-              )}
-            </Button>
-
-
-
-            {/* Theme Toggle */}
-            <Button
-              variant="ghost"
-              size="icon-sm"
-              onClick={toggleTheme}
-              aria-label={locale === "id"
-                ? (theme === "dark" ? "Ganti ke tema terang" : "Ganti ke mode panggung wayang")
-                : (theme === "dark" ? "Switch to light theme" : "Switch to wayang stage mode")}
-              title={locale === "id"
-                ? (theme === "dark" ? "Mode Terang" : "Mode Gelap")
-                : (theme === "dark" ? "Light Mode" : "Dark Mode")}
-            >
-              {theme === "dark" ? (
-                <Sun className="size-4 text-antique-gold" />
-              ) : (
-                <Moon className="size-4 text-foreground/80" />
-              )}
-            </Button>
-
-            {/* Reduced Motion Indicator (if active) */}
-            {reducedMotion && (
-              <span
-                className="hidden xl:inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-[11px] font-mono text-muted-foreground"
-                title="Sistem mendeteksi preferensi reduced motion"
-              >
-                <Wind className="size-3" /> Reduced Motion
-              </span>
+          {/* Audio Switch */}
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            className="size-8"
+            onClick={toggleSound}
+            aria-label={
+              locale === "id"
+                ? soundEnabled
+                  ? "Nonaktifkan audio alam"
+                  : "Aktifkan audio alam Nusantara"
+                : soundEnabled
+                  ? "Disable ambient audio"
+                  : "Enable Nusantara ambient audio"
+            }
+            title={
+              locale === "id"
+                ? soundEnabled
+                  ? "Audio Aktif"
+                  : "Audio Dimatikan"
+                : soundEnabled
+                  ? "Audio On"
+                  : "Audio Off"
+            }
+          >
+            {soundEnabled ? (
+              <Volume2 className="size-3.5 sm:size-4 text-terracotta" />
+            ) : (
+              <VolumeX className="size-3.5 sm:size-4 text-muted-foreground" />
             )}
-          </div>
+          </Button>
+
+          {/* Theme Toggle */}
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            className="size-8"
+            onClick={toggleTheme}
+            aria-label={
+              locale === "id"
+                ? theme === "dark"
+                  ? "Ganti ke tema terang"
+                  : "Ganti ke mode panggung wayang"
+                : theme === "dark"
+                  ? "Switch to light theme"
+                  : "Switch to wayang stage mode"
+            }
+            title={
+              locale === "id"
+                ? theme === "dark"
+                  ? "Mode Terang"
+                  : "Mode Gelap"
+                : theme === "dark"
+                  ? "Light Mode"
+                  : "Dark Mode"
+            }
+          >
+            {theme === "dark" ? (
+              <Sun className="size-3.5 sm:size-4 text-antique-gold" />
+            ) : (
+              <Moon className="size-3.5 sm:size-4 text-foreground/80" />
+            )}
+          </Button>
+
+          {/* Reduced Motion Indicator (Desktop only) */}
+          {reducedMotion && (
+            <span
+              className="hidden xl:inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-[11px] font-mono text-muted-foreground"
+              title="Sistem mendeteksi preferensi reduced motion"
+            >
+              <Wind className="size-3" /> Reduced Motion
+            </span>
+          )}
         </div>
-      </header>
-    </>
+      </div>
+    </header>
   )
 }

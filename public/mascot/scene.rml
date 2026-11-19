@@ -1,0 +1,38 @@
+<Rive version="1" kind="fragment">
+    <!-- ======================================================================
+         The Living Archipelago — Modern Nusantara Wayang Companion ("Mascot")
+         Hosts MascotCore (4:2) over the warm ivory studio background,
+         inheriting MascotVM (0:40) so host apps and interactive pointer
+         listeners drive the single reusable rig.
+         ====================================================================== -->
+    <Artboard defaultStateMachineId="1:7" viewModelId="0:40" clip="true" x="0" y="0" width="500" height="500" styleId="1:5" name="Mascot" id="1:2">
+        <LayoutComponentStyle name="Artboard Style" id="1:5"/>
+
+        <!-- 1. FRONTMOST: Reusable MascotCore component (inherits parent MascotVM) -->
+        <NestedArtboard artboardId="4:2" x="0" y="0" name="MascotInstance" id="1:10">
+            <NestedStateMachine animationId="4:7" name="SM"/>
+        </NestedArtboard>
+
+        <!-- 2. BACKMOST: Neutral Warm Ivory Studio Background -->
+        <Shape name="StudioBackground" id="1:19">
+            <Rectangle width="500" height="500" originX="0" originY="0" name="BgRect"/>
+            <Fill name="BgFill">
+                <RadialGradient startX="250" startY="210" endX="250" endY="520" name="StudioGrad">
+                    <GradientStop colorValue="FFF7F2EA" position="0"/>
+                    <GradientStop colorValue="FFEDE4D5" position="0.65"/>
+                    <GradientStop colorValue="FFDCD0BE" position="1"/>
+                </RadialGradient>
+            </Fill>
+        </Shape>
+
+        <StateMachine name="HostSM" id="1:7">
+            <StateMachineLayer name="Base" id="1:8">
+                <AnyState x="0" y="0" id="1:11"/>
+                <EntryState x="-140" y="100" id="1:12"><StateTransition stateToId="1:14"/></EntryState>
+                <ExitState x="180" y="100" id="1:13"/>
+                <AnimationState x="20" y="100" animationId="1:15" id="1:14"/>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation duration="60" loopValue="loop" name="HostIdle" id="1:15"/>
+    </Artboard>
+</Rive>

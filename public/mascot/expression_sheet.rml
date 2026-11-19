@@ -1,0 +1,125 @@
+<Rive version="1" kind="fragment">
+    <!-- ======================================================================
+         ExpressionSheet — 5x2 Strict-Consistency Character Expression Sheet
+         Uses 10 stateful NestedArtboard instances of MascotCore (4:2),
+         keeping exact character identity, ornamental headdress, materials,
+         colors, and proportions while varying ViewModel `mood` (0..9).
+         ====================================================================== -->
+    <Artboard defaultStateMachineId="3:7" x="650" y="0" clip="true" width="1600" height="760" styleId="3:5" name="ExpressionSheet" id="3:2">
+        <LayoutComponentStyle name="Expression Sheet Style" id="3:5"/>
+
+        <!-- ROW 1 (1-5): Happy, Curious, Thinking, Surprised, Confused -->
+        <NestedArtboard artboardId="4:2" isStateful="true" x="-5" y="-15" scaleX="0.82" scaleY="0.82" name="Expr1_Happy" id="3:20">
+            <NestedStateMachine animationId="4:7" name="SM"/>
+            <ViewModelInstance viewModelId="0:40" exports="true" name="Inst_Happy" id="3:40">
+                <ViewModelInstanceNumber propertyValue="0" viewModelPropertyId="0:41"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:42"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:43"/>
+            </ViewModelInstance>
+        </NestedArtboard>
+
+        <NestedArtboard artboardId="4:2" isStateful="true" x="295" y="-15" scaleX="0.82" scaleY="0.82" name="Expr2_Curious" id="3:21">
+            <NestedStateMachine animationId="4:7" name="SM"/>
+            <ViewModelInstance viewModelId="0:40" exports="true" name="Inst_Curious" id="3:41">
+                <ViewModelInstanceNumber propertyValue="1" viewModelPropertyId="0:41"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:42"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:43"/>
+            </ViewModelInstance>
+        </NestedArtboard>
+
+        <NestedArtboard artboardId="4:2" isStateful="true" x="595" y="-15" scaleX="0.82" scaleY="0.82" name="Expr3_Thinking" id="3:22">
+            <NestedStateMachine animationId="4:7" name="SM"/>
+            <ViewModelInstance viewModelId="0:40" exports="true" name="Inst_Thinking" id="3:42">
+                <ViewModelInstanceNumber propertyValue="2" viewModelPropertyId="0:41"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:42"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:43"/>
+            </ViewModelInstance>
+        </NestedArtboard>
+
+        <NestedArtboard artboardId="4:2" isStateful="true" x="895" y="-15" scaleX="0.82" scaleY="0.82" name="Expr4_Surprised" id="3:23">
+            <NestedStateMachine animationId="4:7" name="SM"/>
+            <ViewModelInstance viewModelId="0:40" exports="true" name="Inst_Surprised" id="3:43">
+                <ViewModelInstanceNumber propertyValue="3" viewModelPropertyId="0:41"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:42"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:43"/>
+            </ViewModelInstance>
+        </NestedArtboard>
+
+        <NestedArtboard artboardId="4:2" isStateful="true" x="1195" y="-15" scaleX="0.82" scaleY="0.82" name="Expr5_Confused" id="3:24">
+            <NestedStateMachine animationId="4:7" name="SM"/>
+            <ViewModelInstance viewModelId="0:40" exports="true" name="Inst_Confused" id="3:44">
+                <ViewModelInstanceNumber propertyValue="4" viewModelPropertyId="0:41"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:42"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:43"/>
+            </ViewModelInstance>
+        </NestedArtboard>
+
+        <!-- ROW 2 (6-10): Laughing, Sleepy, Concerned, Greeting, Speaking -->
+        <NestedArtboard artboardId="4:2" isStateful="true" x="-5" y="361" scaleX="0.82" scaleY="0.82" name="Expr6_Laughing" id="3:25">
+            <NestedStateMachine animationId="4:7" name="SM"/>
+            <ViewModelInstance viewModelId="0:40" exports="true" name="Inst_Laughing" id="3:45">
+                <ViewModelInstanceNumber propertyValue="5" viewModelPropertyId="0:41"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:42"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:43"/>
+            </ViewModelInstance>
+        </NestedArtboard>
+
+        <NestedArtboard artboardId="4:2" isStateful="true" x="295" y="361" scaleX="0.82" scaleY="0.82" name="Expr7_Sleepy" id="3:26">
+            <NestedStateMachine animationId="4:7" name="SM"/>
+            <ViewModelInstance viewModelId="0:40" exports="true" name="Inst_Sleepy" id="3:46">
+                <ViewModelInstanceNumber propertyValue="6" viewModelPropertyId="0:41"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:42"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:43"/>
+            </ViewModelInstance>
+        </NestedArtboard>
+
+        <NestedArtboard artboardId="4:2" isStateful="true" x="595" y="361" scaleX="0.82" scaleY="0.82" name="Expr8_Concerned" id="3:27">
+            <NestedStateMachine animationId="4:7" name="SM"/>
+            <ViewModelInstance viewModelId="0:40" exports="true" name="Inst_Concerned" id="3:47">
+                <ViewModelInstanceNumber propertyValue="7" viewModelPropertyId="0:41"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:42"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:43"/>
+            </ViewModelInstance>
+        </NestedArtboard>
+
+        <NestedArtboard artboardId="4:2" isStateful="true" x="895" y="361" scaleX="0.82" scaleY="0.82" name="Expr9_Greeting" id="3:28">
+            <NestedStateMachine animationId="4:7" name="SM"/>
+            <ViewModelInstance viewModelId="0:40" exports="true" name="Inst_Greeting" id="3:48">
+                <ViewModelInstanceNumber propertyValue="8" viewModelPropertyId="0:41"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:42"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:43"/>
+            </ViewModelInstance>
+        </NestedArtboard>
+
+        <NestedArtboard artboardId="4:2" isStateful="true" x="1195" y="361" scaleX="0.82" scaleY="0.82" name="Expr10_Speaking" id="3:29">
+            <NestedStateMachine animationId="4:7" name="SM"/>
+            <ViewModelInstance viewModelId="0:40" exports="true" name="Inst_Speaking" id="3:49">
+                <ViewModelInstanceNumber propertyValue="9" viewModelPropertyId="0:41"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:42"/>
+                <ViewModelInstanceBoolean propertyValue="false" viewModelPropertyId="0:43"/>
+            </ViewModelInstance>
+        </NestedArtboard>
+
+        <!-- BACKMOST: Neutral Warm Ivory Studio Background (No labels, no text, no logos) -->
+        <Shape name="StudioSheetBg" id="3:19">
+            <Rectangle width="1600" height="760" originX="0" originY="0"/>
+            <Fill>
+                <RadialGradient startX="800" startY="340" endX="1560" endY="780">
+                    <GradientStop position="0" colorValue="FFF7F2E9"/>
+                    <GradientStop position="0.58" colorValue="FFEFE6D7"/>
+                    <GradientStop position="1" colorValue="FFE4D9C7"/>
+                </RadialGradient>
+            </Fill>
+        </Shape>
+
+        <StateMachine name="SheetMachine" id="3:7">
+            <StateMachineLayer name="Base" id="3:8">
+                <AnyState x="0" y="0" id="3:9"/>
+                <EntryState x="-160" y="100" id="3:10"><StateTransition stateToId="3:12"/></EntryState>
+                <ExitState x="220" y="100" id="3:11"/>
+                <AnimationState x="40" y="100" animationId="3:15" id="3:12"/>
+            </StateMachineLayer>
+        </StateMachine>
+        <LinearAnimation duration="60" loopValue="loop" name="StaticHold" id="3:15"/>
+    </Artboard>
+</Rive>

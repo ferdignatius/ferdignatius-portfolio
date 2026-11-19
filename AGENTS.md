@@ -20,6 +20,7 @@
 6. **YAGNI (You Aren't Gonna Need It):** Jangan membuat abstraksi prematur atau fitur spekulatif. Utamakan native platform/stdlib sebelum menambah library/abstraksi baru. Diff tersingkat yang bekerja dengan benar selalu menang.
 7. **Prioritas Utama UX (User Experience First):**
    - Interaksi Apple-grade: respon tactile instan (`active:scale-[0.98]`), target sentuh minimal 44×44px, feedback visual jelas.
+   - **Standar Apple Liquid Glass (Floating UI & Companion):** Permukaan mengambang (`Navbar`, `CompanionPanelSurface`, `CompanionBubbleSurface`, `CompanionRestorePill`) wajib menggunakan material Apple Liquid Glass (`backdrop-blur-2xl backdrop-saturate-[1.8]` atau refraksi SVG Nimbus, specular inner rim `inset 0 1px 1px`, border translusen, serta tint adaptif `Soft Ivory` di mode terang / `Deep Charcoal` di mode gelap) tanpa seam/layer ganda yang buram.
    - Aksesibilitas WCAG AA: kontras teks teruji, dukungan pembaca layar, keyboard navigation, dan wajib patuh pada `prefers-reduced-motion`.
    - Performa & Fluiditas: bebas layout shift (CLS), transisi halus 60fps, loading state cepat tanpa glitch.
 8. **Alur Komponen Dua Tahap (Two-Tier Component Pipeline):**
@@ -82,8 +83,12 @@ src/
 │   ├── __root.tsx           # Global shell & layout
 │   └── index.tsx            # Main portfolio page
 ├── components/
-│   ├── ui/                  # Base shadcn/ui components mentah (dikelola via skill shadcn)
+│   ├── ui/                  # Base shadcn/ui & primitive UI components (dikelola via skill shadcn)
+│   │   ├── liquid-navbar.tsx
+│   │   ├── scroll-fill.tsx
+│   │   └── ...
 │   ├── refined/             # Custom design-system components Nusantara & Apple HIG (refine dari ui/)
+│   │   ├── companion-surface.tsx  # Apple Liquid Glass surfaces untuk Wira (Panel, Bubble, RestorePill)
 │   │   ├── typography.tsx
 │   │   ├── editorial-card.tsx
 │   │   ├── parchment-panel.tsx
@@ -101,6 +106,7 @@ src/
 │   ├── about/components/    # About & Filosofi Rekayasa
 │   ├── wisdom/components/   # Wayang Theatre & Act II
 │   ├── works/components/    # Projects & Act III
+│   ├── chatbot/             # Wira Wayang Companion & Apple Glass chat UI
 │   └── footer/components/   # Footer & Epilogue
 ├── hooks/                   # Custom reusable hooks
 ├── lib/                     # Utilities (cn, helpers)

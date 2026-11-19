@@ -23,11 +23,13 @@ function App() {
         <Hero />
 
         {/* About Section — Editorial Collage */}
-        <AboutSection />
+        <div data-guide="about">
+          <AboutSection />
+        </div>
 
           <div className="space-y-24 pt-24">
             {/* Act II — Wisdom / Wayang */}
-            <section id="wisdom" className="scroll-mt-24">
+            <section id="wisdom" data-guide="act-2" className="scroll-mt-24">
               <PageContainer>
                 <Card variant="glass" className="p-8 sm:p-12">
                   <div className="max-w-2xl space-y-4">
@@ -46,7 +48,7 @@ function App() {
             </section>
 
             {/* Act III — Projects Section */}
-            <section id="projects" className="scroll-mt-24">
+            <section id="projects" data-guide="act-3" className="scroll-mt-24">
               <PageContainer>
                 <div className="space-y-6">
                   <div className="flex items-center justify-between">
@@ -112,7 +114,7 @@ function App() {
             </section>
 
             {/* Epilogue / Contact */}
-            <section id="contact" className="scroll-mt-24">
+            <section id="contact" data-guide="epilogue" className="scroll-mt-24">
               <PageContainer>
                 <Card className="mx-auto max-w-2xl space-y-4 p-8 text-center sm:p-12">
                   <EditorialLabel accent="terracotta">
