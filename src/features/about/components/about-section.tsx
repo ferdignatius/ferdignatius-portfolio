@@ -19,8 +19,8 @@ export function AboutSection() {
       titleLine2={isId ? "dan Kebijaksanaan Nusantara." : "and Archipelago Wisdom."}
       description={
         isId
-          ? "Ferdinand Ignatius memadukan arsitektur sistem skala tinggi dengan kepekaan rasa Nusantara. Terinspirasi oleh hubungan abadi antara alam dan peradaban, setiap baris kode dibangun untuk keandalan jangka panjang, ketahanan sistem, dan estetika Apple-grade yang presisi."
-          : "Ferdinand Ignatius bridges high-throughput distributed architectures with mindful Indonesian craftsmanship. Rooted in the timeless balance between nature and human civilization, every technical decision is engineered for long-term sustainability and Apple-grade precision."
+          ? "Merancang arsitektur sistem skala tinggi dengan kepekaan rasa Nusantara. Kode dibangun untuk keandalan jangka panjang, sistem tangguh, dan antarmuka presisi."
+          : "Engineering high-throughput distributed systems anchored in Nusantara craftsmanship. Built for production resilience, maintainability, and tactile interfaces."
       }
       washImage={ARTWORK_PATH}
       primaryImage={ARTWORK_PATH}
@@ -31,15 +31,15 @@ export function AboutSection() {
       variant="standard"
       primaryCTA={{
         ctaEnabled: true,
-        text: isId ? "Jelajahi Arsip Karya" : "Explore Works",
-        link: "#projects",
+        text: isId ? "Selengkapnya" : "See More",
+        link: "/about",
         variant: "default",
         className: "bg-forest-ink text-soft-ivory hover:bg-forest-ink/90 dark:bg-soft-ivory dark:text-forest-ink dark:hover:bg-soft-ivory/90",
       }}
       secondaryCTA={{
         ctaEnabled: true,
-        text: isId ? "Teater Wayang & Nilai" : "Wisdom & Principles",
-        link: "#wisdom",
+        text: isId ? "Unduh CV Saya" : "Download My CV",
+        link: "/resume.pdf",
         variant: "outline",
       }}
     />

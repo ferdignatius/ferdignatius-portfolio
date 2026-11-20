@@ -1,4 +1,5 @@
 import * as React from "react"
+import { useRouterState } from "@tanstack/react-router"
 import { Volume2, VolumeX, Moon, Sun, Wind, Languages } from "lucide-react"
 import { Button } from "@/components/refined/magnetic-button"
 import { useTheme } from "@/components/providers/theme-provider"
@@ -15,10 +16,10 @@ import {
 import { cn } from "@/lib/utils"
 
 const NAV_ITEMS: LiquidNavItem[] = [
-  { label: "Home", href: "#landscape", icon: NimbusIcons.home, fx: "glow" },
-  { label: "About", href: "#about", icon: NimbusIcons.user, fx: "wave" },
-  { label: "Works", href: "#projects", icon: NimbusIcons.globe, fx: "spin" },
-  { label: "Contact", href: "#contact", icon: NimbusIcons.plane, fx: "plane" },
+  { label: "Home", href: "/#landscape", icon: NimbusIcons.home, fx: "glow" },
+  { label: "About", href: "/about", icon: NimbusIcons.user, fx: "wave" },
+  { label: "Works", href: "/#projects", icon: NimbusIcons.globe, fx: "spin" },
+  { label: "Contact", href: "/#contact", icon: NimbusIcons.plane, fx: "plane" },
 ]
 
 const SECTION_TO_INDEX: Record<string, number> = {
@@ -33,8 +34,10 @@ export function Navbar() {
   const { theme, toggleTheme } = useTheme()
   const { soundEnabled, toggleSound, reducedMotion } = useMotionSettings()
   const { locale, toggleLocale } = useLocale()
+  const pathname = useRouterState({ select: (s) => s.location.pathname })
+  const isAboutRoute = pathname === "/about"
   const [activeSection, setActiveSection] = React.useState("")
-  const [isVisible, setIsVisible] = React.useState(false)
+  const [isVisible, setIsVisible] = React.useState(isAboutRoute)
   const [refract, setRefract] = React.useState(false)
 
   React.useEffect(() => {
@@ -42,6 +45,11 @@ export function Navbar() {
   }, [])
 
   React.useEffect(() => {
+    if (isAboutRoute) {
+      setIsVisible(true)
+      return
+    }
+
     const handleScroll = () => {
       const scrollY = window.scrollY
       setIsVisible(scrollY > 0)
@@ -62,12 +70,14 @@ export function Navbar() {
       }
     }
 
+    handleScroll()
     window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
+  }, [isAboutRoute])
 
   const tone = theme === "dark" ? "dark" : "light"
-  const activeIndex = SECTION_TO_INDEX[activeSection] ?? 0
+  const activeIndex = isAboutRoute ? 1 : (SECTION_TO_INDEX[activeSection] ?? 0)
+  const visible = isAboutRoute || isVisible
 
   return (
     <header
@@ -75,7 +85,7 @@ export function Navbar() {
       data-refract={refract ? "on" : "off"}
       className={cn(
         "nimbus-glass-surface fixed top-3 sm:top-6 left-1/2 -translate-x-1/2 z-40 rounded-full transition-all duration-300",
-        isVisible
+        visible
           ? "translate-y-0 opacity-100"
           : "-translate-y-full opacity-0 pointer-events-none",
         "w-[calc(100%-1.5rem)] sm:w-[calc(100%-2rem)] max-w-6xl",
@@ -88,7 +98,7 @@ export function Navbar() {
       <div className="flex h-14 items-center justify-between gap-2 px-2.5 sm:px-5 lg:px-7">
         {/* Brand Monogram (shown from md up so mobile fits LiquidNavbar + controls cleanly) */}
         <a
-          href="#"
+          href="/#landscape"
           className="hidden md:flex items-center gap-2 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-antique-gold rounded-sm shrink-0"
         >
           <span className="font-display text-2xl font-medium tracking-tight italic">
@@ -101,8 +111,8 @@ export function Navbar() {
           items={NAV_ITEMS}
           active={activeIndex}
           onChange={(_index, item) => {
-            if (item.href?.startsWith("#")) {
-              setActiveSection(item.href.slice(1))
+            if (item.href?.startsWith("/#")) {
+              setActiveSection(item.href.slice(2))
             }
           }}
           tone={tone}

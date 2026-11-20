@@ -1,2 +1,6 @@
 export * from "./about-section"
-
+export * from "./about-toc"
+export * from "./about-philosophy"
+export * from "./about-achievements"
+export * from "./about-timeline"
+export * from "./contact-form"

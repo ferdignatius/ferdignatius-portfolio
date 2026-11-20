@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router"
 import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
@@ -11,11 +12,27 @@ export interface CtaProps {
 }
 
 export function Cta({ cta }: { cta: CtaProps }) {
-  if (!cta?.ctaEnabled) return null
+  if (!cta.ctaEnabled) return null
+
+  const isInternalRoute =
+    cta.link.startsWith("/") &&
+    !cta.link.startsWith("/#") &&
+    !cta.link.endsWith(".pdf")
+  const isPdf = cta.link.endsWith(".pdf")
 
   return (
     <Button
-      render={<a href={cta.link} />}
+      render={
+        isInternalRoute ? (
+          <Link to={cta.link} />
+        ) : (
+          <a
+            href={cta.link}
+            target={isPdf ? "_blank" : undefined}
+            rel={isPdf ? "noopener noreferrer" : undefined}
+          />
+        )
+      }
       nativeButton={false}
       variant={cta.variant ?? "default"}
       size={cta.size ?? "default"}
