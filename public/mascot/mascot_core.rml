@@ -3,11 +3,11 @@
     <ComponentAsset artboardId="4:2" name="MascotCore" id="4:1"/>
 
     <!-- ======================================================================
-         MascotCore — Reusable Nusantara Wayang Companion Component (500x500)
-         Transparent background so it embeds cleanly into both:
-           1. Mascot (main chatbot stage with studio backdrop)
-           2. ExpressionSheet (5x2 strict-consistency expression sheet)
-           3. Any web/app chatbot widget
+         MascotCore — Modern Nusantara Wayang Companion ("Wira", 500x500)
+         Half-body floating bust matching the Nusantara character sheet:
+         warm peach skin, dark brown hair + Wayang gelung topknot, ornate gold
+         mahkota & sumping ears with hanging earrings, big expressive eyes,
+         forest-green & antique-gold tunic with flowing sampur sash.
          ====================================================================== -->
     <Artboard isComponent="true" defaultStateMachineId="4:7" viewModelId="0:40" clip="false" x="0" y="550" width="500" height="500" styleId="4:5" name="MascotCore" id="4:2">
         <LayoutComponentStyle name="Core Style" id="4:5"/>
@@ -26,189 +26,190 @@
         <Joystick posX="250" posY="250" width="160" height="160" xId="4:510" yId="4:511" handleSourceId="4:22" name="LookJoystick" id="4:25"/>
 
         <!-- 2. CHARACTER RIG -->
-        <Node x="250" y="268" name="FloatGroup" id="4:110">
+        <Node x="250" y="246" name="FloatGroup" id="4:110">
             <Node name="HoverGroup" id="4:111">
                 <Node name="PoseBodyGroup" id="4:112">
 
                     <!-- ============ 2A. RIGHT ARM (Frontmost) ============ -->
-                    <Node x="46" y="38" rotation="-0.12" name="RightArmPivot" id="4:150">
-                        <Node x="9" y="30" rotation="0" name="RightForearmPivot" id="4:153">
-                            <Node x="4" y="26" rotation="0" name="RightHandPivot" id="4:155">
-                                <Shape y="-3" name="RightBangle" id="4:156">
-                                    <Rectangle width="20" height="7" cornerRadiusTL="3.5" originX="0.5" originY="0.5" name="Path"/>
+                    <Node x="36" y="24" rotation="-0.16" name="RightArmPivot" id="4:150">
+                        <!-- Tapered Forest-Green & Gold Sleeve (On top of forearm) -->
+                        <Shape x="4" y="12" rotation="-0.14" name="RightUpperArm" id="4:152">
+                            <PointsPath isClosed="true" name="SleevePath">
+                                <CubicAsymmetricVertex x="-8" y="-14" rotation="0" inDistance="4" outDistance="5"/>
+                                <CubicAsymmetricVertex x="8" y="-12" rotation="0.3" inDistance="5" outDistance="4"/>
+                                <CubicAsymmetricVertex x="10" y="12" rotation="1.6" inDistance="6" outDistance="3"/>
+                                <CubicAsymmetricVertex x="0" y="15" rotation="3.14159" inDistance="6" outDistance="6"/>
+                                <CubicAsymmetricVertex x="-9" y="12" rotation="-1.6" inDistance="3" outDistance="6"/>
+                            </PointsPath>
+                            <Fill name="F">
+                                <LinearGradient startX="-8" startY="-12" endX="10" endY="14" name="G">
+                                    <GradientStop colorValue="FF4B6D59" position="0"/>
+                                    <GradientStop colorValue="FF2C4236" position="0.65"/>
+                                    <GradientStop colorValue="FF1A2920" position="1"/>
+                                </LinearGradient>
+                            </Fill>
+                            <Stroke thickness="1.6" name="S"><SolidColor colorValue="FFD8A85B" name="C"/></Stroke>
+                        </Shape>
+                        <Node x="8" y="24" rotation="0" name="RightForearmPivot" id="4:153">
+                            <Node x="4" y="22" rotation="0" name="RightHandPivot" id="4:155">
+                                <!-- Gold Wristband -->
+                                <Shape y="-2" name="RightBangle" id="4:156">
+                                    <Rectangle width="17" height="6" cornerRadiusTL="3" originX="0.5" originY="0.5" name="Path"/>
                                     <Fill name="F">
-                                        <LinearGradient startX="-10" startY="0" endX="10" endY="0" name="G">
-                                            <GradientStop colorValue="FFEBD4A6" position="0"/>
-                                            <GradientStop colorValue="FFC6A46A" position="0.6"/>
-                                            <GradientStop colorValue="FF8D6C3B" position="1"/>
+                                        <LinearGradient startX="-8" startY="0" endX="8" endY="0" name="G">
+                                            <GradientStop colorValue="FFFCE7BA" position="0"/>
+                                            <GradientStop colorValue="FFD8A85B" position="0.55"/>
+                                            <GradientStop colorValue="FF9A6F32" position="1"/>
                                         </LinearGradient>
                                     </Fill>
                                 </Shape>
-                                <Shape x="1" y="13" name="RightHandShape" id="4:157">
+                                <!-- Cute Chibi Hand with Thumb & Fingers -->
+                                <Shape x="1" y="11" name="RightHandShape" id="4:157">
                                     <PointsPath isClosed="true" name="HandPath">
-                                        <CubicAsymmetricVertex x="0" y="-12" rotation="0" inDistance="7" outDistance="7"/>
-                                        <CubicAsymmetricVertex x="14" y="2" rotation="1.4" inDistance="6" outDistance="6"/>
-                                        <CubicAsymmetricVertex x="7" y="18" rotation="2.8" inDistance="5" outDistance="4"/>
-                                        <CubicAsymmetricVertex x="-5" y="16" rotation="-2.6" inDistance="5" outDistance="6"/>
-                                        <CubicAsymmetricVertex x="-12" y="-2" rotation="-1.5708" inDistance="6" outDistance="6"/>
+                                        <CubicAsymmetricVertex x="-5" y="-9" rotation="0" inDistance="4" outDistance="4"/>
+                                        <CubicAsymmetricVertex x="5" y="-8" rotation="0.4" inDistance="4" outDistance="4"/>
+                                        <CubicAsymmetricVertex x="10" y="3" rotation="1.5" inDistance="4" outDistance="5"/>
+                                        <CubicAsymmetricVertex x="6" y="15" rotation="2.6" inDistance="4" outDistance="3"/>
+                                        <CubicAsymmetricVertex x="-2" y="16" rotation="3.14159" inDistance="4" outDistance="4"/>
+                                        <CubicAsymmetricVertex x="-10" y="6" rotation="-2.2" inDistance="4" outDistance="4"/>
+                                        <CubicAsymmetricVertex x="-12" y="-1" rotation="-1.4" inDistance="3" outDistance="3"/>
                                     </PointsPath>
                                     <Fill name="F">
-                                        <RadialGradient startX="-4" startY="-4" endX="12" endY="16" name="G">
-                                            <GradientStop colorValue="FF9E7259" position="0"/>
-                                            <GradientStop colorValue="FF75513D" position="0.65"/>
-                                            <GradientStop colorValue="FF4A3022" position="1"/>
+                                        <RadialGradient startX="-3" startY="-4" endX="10" endY="14" name="G">
+                                            <GradientStop colorValue="FFFFE9D2" position="0"/>
+                                            <GradientStop colorValue="FFF1D0AE" position="0.65"/>
+                                            <GradientStop colorValue="FFD4A37D" position="1"/>
                                         </RadialGradient>
                                     </Fill>
                                 </Shape>
                             </Node>
-                            <Shape x="1" y="0" name="RightElbowJoint" id="4:158">
-                                <Ellipse width="15" height="15" originX="0.5" originY="0.5" name="Path"/>
-                                <Fill name="F"><SolidColor colorValue="FF75513D" name="C"/></Fill>
-                            </Shape>
-                            <Shape x="2" y="13" rotation="-0.1" name="RightForearm" id="4:154">
-                                <Rectangle width="15" height="30" cornerRadiusTL="7.5" originX="0.5" originY="0.5" name="Path"/>
+                            <Shape x="2" y="10" rotation="-0.08" name="RightForearm" id="4:154">
+                                <Rectangle width="13" height="26" cornerRadiusTL="6.5" originX="0.5" originY="0.5" name="Path"/>
                                 <Fill name="F">
-                                    <LinearGradient startX="-7" startY="0" endX="7" endY="0" name="G">
-                                        <GradientStop colorValue="FF9A6F57" position="0"/>
-                                        <GradientStop colorValue="FF75513D" position="0.6"/>
-                                        <GradientStop colorValue="FF4E3325" position="1"/>
+                                    <LinearGradient startX="-6" startY="0" endX="6" endY="0" name="G">
+                                        <GradientStop colorValue="FFFFE9D2" position="0"/>
+                                        <GradientStop colorValue="FFF1D0AE" position="0.6"/>
+                                        <GradientStop colorValue="FFD4A37D" position="1"/>
                                     </LinearGradient>
                                 </Fill>
                             </Shape>
                         </Node>
-                        <Shape name="RightShoulderCap" id="4:151">
-                            <Ellipse width="22" height="20" originX="0.5" originY="0.5" name="Path"/>
-                            <Fill name="F">
-                                <RadialGradient startX="-4" startY="-4" endX="10" endY="10" name="G">
-                                    <GradientStop colorValue="FFEBD4A6" position="0"/>
-                                    <GradientStop colorValue="FFC6A46A" position="0.65"/>
-                                    <GradientStop colorValue="FF8D6C3B" position="1"/>
-                                </RadialGradient>
-                            </Fill>
-                        </Shape>
-                        <Shape x="5" y="16" rotation="-0.16" name="RightUpperArm" id="4:152">
-                            <Rectangle width="16" height="34" cornerRadiusTL="8" originX="0.5" originY="0.5" name="Path"/>
-                            <Fill name="F">
-                                <LinearGradient startX="-8" startY="0" endX="8" endY="0" name="G">
-                                    <GradientStop colorValue="FF9A6F57" position="0"/>
-                                    <GradientStop colorValue="FF75513D" position="0.6"/>
-                                    <GradientStop colorValue="FF4E3325" position="1"/>
-                                </LinearGradient>
-                            </Fill>
-                        </Shape>
                     </Node>
 
                     <!-- ============ 2B. HEAD GROUP ============ -->
-                    <Node x="0" y="-50" name="HeadLookGroup" id="4:160">
+                    <Node x="0" y="-56" name="HeadLookGroup" id="4:160">
                         <Node name="HeadPoseGroup" id="4:161">
 
-                            <!-- MOUTH SOLO SYSTEM -->
+                            <!-- MOUTH SOLO SYSTEM (Warm dark brown lines & expressive mouths) -->
                             <Node y="34" name="MouthGroup" id="4:249">
                                 <Solo activeComponentId="4:251" name="MouthSolo" id="4:250">
-                                    <!-- 0: Happy — Warm closed smile -->
+                                    <!-- 0: Happy — Warm gentle smile -->
                                     <Shape name="MouthHappy" id="4:251">
                                         <PointsPath isClosed="false" name="Path">
-                                            <CubicAsymmetricVertex x="-15" y="-3" rotation="0.45" inDistance="3" outDistance="7"/>
-                                            <CubicAsymmetricVertex x="0" y="5" rotation="0" inDistance="8" outDistance="8"/>
-                                            <CubicAsymmetricVertex x="15" y="-3" rotation="-0.45" inDistance="7" outDistance="3"/>
+                                            <CubicAsymmetricVertex x="-13" y="-2" rotation="0.4" inDistance="3" outDistance="6"/>
+                                            <CubicAsymmetricVertex x="0" y="4" rotation="0" inDistance="7" outDistance="7"/>
+                                            <CubicAsymmetricVertex x="13" y="-2" rotation="-0.4" inDistance="6" outDistance="3"/>
                                         </PointsPath>
-                                        <Stroke thickness="4" cap="round" name="S"><SolidColor colorValue="FFF6EFE5" name="C"/></Stroke>
+                                        <Stroke thickness="3.6" cap="round" name="S"><SolidColor colorValue="FF4A2B1D" name="C"/></Stroke>
                                     </Shape>
 
                                     <!-- 1: Curious — Small intrigued asymmetric smile -->
                                     <Shape name="MouthCurious" id="4:252">
                                         <PointsPath isClosed="false" name="Path">
-                                            <CubicAsymmetricVertex x="-9" y="1" rotation="0.15" inDistance="2" outDistance="5"/>
+                                            <CubicAsymmetricVertex x="-8" y="1" rotation="0.15" inDistance="2" outDistance="5"/>
                                             <CubicAsymmetricVertex x="2" y="3" rotation="-0.15" inDistance="5" outDistance="4"/>
-                                            <CubicAsymmetricVertex x="11" y="-2" rotation="-0.45" inDistance="4" outDistance="2"/>
+                                            <CubicAsymmetricVertex x="10" y="-2" rotation="-0.4" inDistance="4" outDistance="2"/>
                                         </PointsPath>
-                                        <Stroke thickness="3.8" cap="round" name="S"><SolidColor colorValue="FFF6EFE5" name="C"/></Stroke>
+                                        <Stroke thickness="3.4" cap="round" name="S"><SolidColor colorValue="FF4A2B1D" name="C"/></Stroke>
                                     </Shape>
 
-                                    <!-- 2: Thinking — Compact offset contemplative line -->
-                                    <Shape x="6" name="MouthThinking" id="4:253">
+                                    <!-- 2: Thinking — Compact contemplative line -->
+                                    <Shape x="5" name="MouthThinking" id="4:253">
                                         <PointsPath isClosed="false" name="Path">
-                                            <CubicAsymmetricVertex x="-9" y="1" rotation="0" inDistance="3" outDistance="4"/>
-                                            <CubicAsymmetricVertex x="9" y="-1" rotation="-0.15" inDistance="4" outDistance="3"/>
+                                            <CubicAsymmetricVertex x="-8" y="1" rotation="0" inDistance="3" outDistance="4"/>
+                                            <CubicAsymmetricVertex x="8" y="-1" rotation="-0.15" inDistance="4" outDistance="3"/>
                                         </PointsPath>
-                                        <Stroke thickness="3.8" cap="round" name="S"><SolidColor colorValue="FFF6EFE5" name="C"/></Stroke>
+                                        <Stroke thickness="3.4" cap="round" name="S"><SolidColor colorValue="FF4A2B1D" name="C"/></Stroke>
                                     </Shape>
 
                                     <!-- 3: Surprised — Open 'O' mouth -->
                                     <Node y="2" name="MouthSurprised" id="4:254">
                                         <Shape y="5" name="SurprisedTongue" id="4:265">
                                             <Ellipse width="10" height="7" originX="0.5" originY="0.5" name="Path"/>
-                                            <Fill name="F"><SolidColor colorValue="FFC77962" name="C"/></Fill>
+                                            <Fill name="F"><SolidColor colorValue="FFE07E68" name="C"/></Fill>
                                         </Shape>
                                         <Shape name="SurprisedRim" id="4:264">
-                                            <Ellipse width="18" height="22" originX="0.5" originY="0.5" name="Path"/>
+                                            <Ellipse width="17" height="20" originX="0.5" originY="0.5" name="Path"/>
                                             <Fill name="F"><SolidColor colorValue="FF472018" name="C"/></Fill>
-                                            <Stroke thickness="2.5" name="S"><SolidColor colorValue="FFF6EFE5" name="C"/></Stroke>
+                                            <Stroke thickness="2.4" name="S"><SolidColor colorValue="FF382016" name="C"/></Stroke>
                                         </Shape>
                                     </Node>
 
                                     <!-- 4: Confused — Tilted wavy puzzled line -->
                                     <Shape name="MouthConfused" id="4:255">
                                         <PointsPath isClosed="false" name="Path">
-                                            <CubicAsymmetricVertex x="-13" y="2" rotation="-0.2" inDistance="2" outDistance="5"/>
+                                            <CubicAsymmetricVertex x="-12" y="2" rotation="-0.2" inDistance="2" outDistance="5"/>
                                             <CubicAsymmetricVertex x="0" y="-2" rotation="0.25" inDistance="5" outDistance="5"/>
-                                            <CubicAsymmetricVertex x="13" y="3" rotation="-0.15" inDistance="5" outDistance="2"/>
+                                            <CubicAsymmetricVertex x="12" y="3" rotation="-0.15" inDistance="5" outDistance="2"/>
                                         </PointsPath>
-                                        <Stroke thickness="3.8" cap="round" name="S"><SolidColor colorValue="FFF6EFE5" name="C"/></Stroke>
+                                        <Stroke thickness="3.4" cap="round" name="S"><SolidColor colorValue="FF4A2B1D" name="C"/></Stroke>
                                     </Shape>
 
                                     <!-- 5: Laughing — Wide joyful open D-smile -->
                                     <Node y="2" name="MouthLaughing" id="4:256">
                                         <Shape name="LaughOutline" id="4:271">
                                             <PointsPath isClosed="true" name="Path">
-                                                <CubicAsymmetricVertex x="-19" y="-5" rotation="0" inDistance="6" outDistance="10"/>
-                                                <CubicAsymmetricVertex x="19" y="-5" rotation="0" inDistance="10" outDistance="6"/>
-                                                <CubicAsymmetricVertex x="0" y="16" rotation="3.14159" inDistance="14" outDistance="14"/>
+                                                <CubicAsymmetricVertex x="-18" y="-5" rotation="0" inDistance="6" outDistance="10"/>
+                                                <CubicAsymmetricVertex x="18" y="-5" rotation="0" inDistance="10" outDistance="6"/>
+                                                <CubicAsymmetricVertex x="0" y="15" rotation="3.14159" inDistance="14" outDistance="14"/>
                                             </PointsPath>
-                                            <Stroke thickness="2.5" join="round" name="S"><SolidColor colorValue="FFF6EFE5" name="C"/></Stroke>
+                                            <Stroke thickness="2.4" join="round" name="S"><SolidColor colorValue="FF382016" name="C"/></Stroke>
                                         </Shape>
                                         <Shape name="LaughMouthMask" id="4:266">
                                             <PointsPath isClosed="true" name="Path">
-                                                <CubicAsymmetricVertex x="-19" y="-5" rotation="0" inDistance="6" outDistance="10"/>
-                                                <CubicAsymmetricVertex x="19" y="-5" rotation="0" inDistance="10" outDistance="6"/>
-                                                <CubicAsymmetricVertex x="0" y="16" rotation="3.14159" inDistance="14" outDistance="14"/>
+                                                <CubicAsymmetricVertex x="-18" y="-5" rotation="0" inDistance="6" outDistance="10"/>
+                                                <CubicAsymmetricVertex x="18" y="-5" rotation="0" inDistance="10" outDistance="6"/>
+                                                <CubicAsymmetricVertex x="0" y="15" rotation="3.14159" inDistance="14" outDistance="14"/>
                                             </PointsPath>
                                         </Shape>
                                         <Node name="LaughMouthClipped" id="4:267">
                                             <ClippingShape sourceId="4:266" name="Clip"/>
                                             <Shape y="-6" name="LaughTeeth" id="4:270">
-                                                <Rectangle width="34" height="6" cornerRadiusTL="2" originX="0.5" originY="0.5" name="Path"/>
-                                                <Fill name="F"><SolidColor colorValue="FFF6EFE5" name="C"/></Fill>
+                                                <Rectangle width="32" height="6" cornerRadiusTL="2" originX="0.5" originY="0.5" name="Path"/>
+                                                <Fill name="F"><SolidColor colorValue="FFFFFBF5" name="C"/></Fill>
                                             </Shape>
-                                            <Shape y="8" name="LaughTongue" id="4:269">
-                                                <Ellipse width="22" height="12" originX="0.5" originY="0.5" name="Path"/>
-                                                <Fill name="F"><SolidColor colorValue="FFC77962" name="C"/></Fill>
+                                            <Shape y="7" name="LaughTongue" id="4:269">
+                                                <Ellipse width="20" height="11" originX="0.5" originY="0.5" name="Path"/>
+                                                <Fill name="F"><SolidColor colorValue="FFE07E68" name="C"/></Fill>
                                             </Shape>
                                             <Shape name="LaughBack" id="4:268">
-                                                <Rectangle width="44" height="30" originX="0.5" originY="0.5" name="Path"/>
-                                                <Fill name="F"><SolidColor colorValue="FF472018" name="C"/></Fill>
+                                                <Rectangle width="42" height="28" originX="0.5" originY="0.5" name="Path"/>
+                                                <Fill name="F"><SolidColor colorValue="FF5C281E" name="C"/></Fill>
                                             </Shape>
                                         </Node>
                                     </Node>
 
-                                    <!-- 6: Sleepy — Tiny soft peaceful sigh -->
+                                    <!-- 6: Sleepy — Tiny peaceful smile -->
                                     <Shape y="2" name="MouthSleepy" id="4:257">
-                                        <Ellipse width="10" height="7" originX="0.5" originY="0.5" name="Path"/>
-                                        <Fill name="F"><SolidColor colorValue="FF472018" name="C"/></Fill>
-                                        <Stroke thickness="2" name="S"><SolidColor colorValue="CCF6EFE5" name="C"/></Stroke>
+                                        <PointsPath isClosed="false" name="Path">
+                                            <CubicAsymmetricVertex x="-8" y="0" rotation="0.2" inDistance="2" outDistance="4"/>
+                                            <CubicAsymmetricVertex x="0" y="2.5" rotation="0" inDistance="4" outDistance="4"/>
+                                            <CubicAsymmetricVertex x="8" y="0" rotation="-0.2" inDistance="4" outDistance="2"/>
+                                        </PointsPath>
+                                        <Stroke thickness="2.8" cap="round" name="S"><SolidColor colorValue="FF6E432E" name="C"/></Stroke>
                                     </Shape>
 
                                     <!-- 7: Concerned — Gentle empathetic downward arc -->
                                     <Shape y="4" name="MouthConcerned" id="4:258">
                                         <PointsPath isClosed="false" name="Path">
-                                            <CubicAsymmetricVertex x="-13" y="3" rotation="-0.45" inDistance="3" outDistance="6"/>
+                                            <CubicAsymmetricVertex x="-12" y="3" rotation="-0.45" inDistance="3" outDistance="6"/>
                                             <CubicAsymmetricVertex x="0" y="-3" rotation="0" inDistance="7" outDistance="7"/>
-                                            <CubicAsymmetricVertex x="13" y="3" rotation="0.45" inDistance="6" outDistance="3"/>
+                                            <CubicAsymmetricVertex x="12" y="3" rotation="0.45" inDistance="6" outDistance="3"/>
                                         </PointsPath>
-                                        <Stroke thickness="3.8" cap="round" name="S"><SolidColor colorValue="FFF6EFE5" name="C"/></Stroke>
+                                        <Stroke thickness="3.4" cap="round" name="S"><SolidColor colorValue="FF4A2B1D" name="C"/></Stroke>
                                     </Shape>
 
-                                    <!-- 8: Greeting — Distinct welcoming open friendly smile (smaller/softer than Laughing) -->
+                                    <!-- 8: Greeting — Welcoming open cheerful smile -->
                                     <Node y="2" name="MouthGreeting" id="4:260">
                                         <Shape name="GreetOutline" id="4:281">
                                             <PointsPath isClosed="true" name="Path">
@@ -216,7 +217,7 @@
                                                 <CubicAsymmetricVertex x="14" y="-3" rotation="-0.1" inDistance="8" outDistance="4"/>
                                                 <CubicAsymmetricVertex x="0" y="9" rotation="3.14159" inDistance="10" outDistance="10"/>
                                             </PointsPath>
-                                            <Stroke thickness="2.4" join="round" name="S"><SolidColor colorValue="FFF6EFE5" name="C"/></Stroke>
+                                            <Stroke thickness="2.2" join="round" name="S"><SolidColor colorValue="FF382016" name="C"/></Stroke>
                                         </Shape>
                                         <Shape name="GreetInterior" id="4:282">
                                             <PointsPath isClosed="true" name="Path">
@@ -224,48 +225,58 @@
                                                 <CubicAsymmetricVertex x="14" y="-3" rotation="-0.1" inDistance="8" outDistance="4"/>
                                                 <CubicAsymmetricVertex x="0" y="9" rotation="3.14159" inDistance="10" outDistance="10"/>
                                             </PointsPath>
-                                            <Fill name="F"><SolidColor colorValue="FFC77962" name="C"/></Fill>
+                                            <Fill name="F"><SolidColor colorValue="FFE07E68" name="C"/></Fill>
                                         </Shape>
                                     </Node>
 
-                                    <!-- 9: Speaking — Friendly conversational wide-oval mouth (distinct from Surprised O) -->
+                                    <!-- 9: Speaking — Friendly conversational wide-oval mouth -->
                                     <Node y="3" name="MouthSpeaking" id="4:259">
                                         <Shape y="-3" name="SpeakTeeth" id="4:277">
                                             <Rectangle width="14" height="3.5" cornerRadiusTL="1.5" originX="0.5" originY="0.5" name="Path"/>
-                                            <Fill name="F"><SolidColor colorValue="FFF6EFE5" name="C"/></Fill>
+                                            <Fill name="F"><SolidColor colorValue="FFFFFBF5" name="C"/></Fill>
                                         </Shape>
                                         <Shape y="2.5" name="SpeakTongue" id="4:276">
                                             <Ellipse width="13" height="5" originX="0.5" originY="0.5" name="Path"/>
-                                            <Fill name="F"><SolidColor colorValue="FFC77962" name="C"/></Fill>
+                                            <Fill name="F"><SolidColor colorValue="FFE07E68" name="C"/></Fill>
                                         </Shape>
                                         <Shape name="SpeakBg" id="4:275">
-                                            <Rectangle width="24" height="12" cornerRadiusTL="6" originX="0.5" originY="0.5" name="Path"/>
-                                            <Fill name="F"><SolidColor colorValue="FF472018" name="C"/></Fill>
-                                            <Stroke thickness="2.4" name="S"><SolidColor colorValue="FFF6EFE5" name="C"/></Stroke>
+                                            <Rectangle width="22" height="12" cornerRadiusTL="6" originX="0.5" originY="0.5" name="Path"/>
+                                            <Fill name="F"><SolidColor colorValue="FF5C281E" name="C"/></Fill>
+                                            <Stroke thickness="2.2" name="S"><SolidColor colorValue="FF382016" name="C"/></Stroke>
                                         </Shape>
                                     </Node>
                                 </Solo>
                             </Node>
 
-                            <!-- MOVABLE SCULPTED EYEBROWS -->
+                            <!-- CUTE BUTTON NOSE -->
+                            <Shape x="0" y="16" name="NoseTip" id="4:245">
+                                <PointsPath isClosed="false" name="NosePath">
+                                    <CubicAsymmetricVertex x="-4" y="1" rotation="-0.3" inDistance="1" outDistance="2"/>
+                                    <CubicAsymmetricVertex x="0" y="2.5" rotation="0" inDistance="2.5" outDistance="2.5"/>
+                                    <CubicAsymmetricVertex x="4" y="1" rotation="0.3" inDistance="2" outDistance="1"/>
+                                </PointsPath>
+                                <Stroke thickness="2.4" cap="round" name="S"><SolidColor colorValue="FFB87D57" name="C"/></Stroke>
+                            </Shape>
+
+                            <!-- MOVABLE SCULPTED EYEBROWS (Dark Espresso matching hair) -->
                             <Shape x="-32" y="-33" rotation="-0.08" name="LeftBrow" id="4:240">
                                 <PointsPath isClosed="false" name="BrowPath">
-                                    <CubicAsymmetricVertex x="-16" y="3" rotation="-0.3" inDistance="4" outDistance="8"/>
+                                    <CubicAsymmetricVertex x="-15" y="3" rotation="-0.3" inDistance="4" outDistance="8"/>
                                     <CubicAsymmetricVertex x="0" y="-2" rotation="0" inDistance="8" outDistance="8"/>
                                     <CubicAsymmetricVertex x="14" y="1" rotation="0.15" inDistance="6" outDistance="4"/>
                                 </PointsPath>
-                                <Stroke thickness="5" cap="round" name="S"><SolidColor colorValue="FFF6EFE5" name="C"/></Stroke>
+                                <Stroke thickness="4.8" cap="round" name="S"><SolidColor colorValue="FF382318" name="C"/></Stroke>
                             </Shape>
                             <Shape x="32" y="-33" rotation="0.08" name="RightBrow" id="4:241">
                                 <PointsPath isClosed="false" name="BrowPath">
                                     <CubicAsymmetricVertex x="-14" y="1" rotation="-0.15" inDistance="4" outDistance="6"/>
                                     <CubicAsymmetricVertex x="0" y="-2" rotation="0" inDistance="8" outDistance="8"/>
-                                    <CubicAsymmetricVertex x="16" y="3" rotation="0.3" inDistance="8" outDistance="4"/>
+                                    <CubicAsymmetricVertex x="15" y="3" rotation="0.3" inDistance="8" outDistance="4"/>
                                 </PointsPath>
-                                <Stroke thickness="5" cap="round" name="S"><SolidColor colorValue="FFF6EFE5" name="C"/></Stroke>
+                                <Stroke thickness="4.8" cap="round" name="S"><SolidColor colorValue="FF382318" name="C"/></Stroke>
                             </Shape>
 
-                            <!-- EXPRESSIVE EYES -->
+                            <!-- EXPRESSIVE ANIME/PIXAR EYES -->
                             <Node y="-2" name="EyesLookOffset" id="4:190">
                                 <!-- Crescent Laughing Eyes -->
                                 <Node opacity="0" name="LaughingEyesGroup" id="4:230">
@@ -275,7 +286,7 @@
                                             <CubicAsymmetricVertex x="0" y="-6" rotation="0" inDistance="7" outDistance="7"/>
                                             <CubicAsymmetricVertex x="15" y="4" rotation="0.6" inDistance="8" outDistance="4"/>
                                         </PointsPath>
-                                        <Stroke thickness="5.5" cap="round" join="round" name="S"><SolidColor colorValue="FFF6EFE5" name="C"/></Stroke>
+                                        <Stroke thickness="5.2" cap="round" join="round" name="S"><SolidColor colorValue="FF382318" name="C"/></Stroke>
                                     </Shape>
                                     <Shape x="32" y="2" name="LaughArcR" id="4:232">
                                         <PointsPath isClosed="false" name="ArcPath">
@@ -283,7 +294,7 @@
                                             <CubicAsymmetricVertex x="0" y="-6" rotation="0" inDistance="7" outDistance="7"/>
                                             <CubicAsymmetricVertex x="15" y="4" rotation="0.6" inDistance="8" outDistance="4"/>
                                         </PointsPath>
-                                        <Stroke thickness="5.5" cap="round" join="round" name="S"><SolidColor colorValue="FFF6EFE5" name="C"/></Stroke>
+                                        <Stroke thickness="5.2" cap="round" join="round" name="S"><SolidColor colorValue="FF382318" name="C"/></Stroke>
                                     </Shape>
                                 </Node>
 
@@ -293,216 +304,403 @@
                                         <Node name="EyePoseNode" id="4:193">
                                             <!-- LEFT EYE -->
                                             <Node x="-32" y="0" name="LeftEyeUnit" id="4:200">
-                                                <Shape name="EyeMaskL" id="4:202"><Ellipse width="38" height="42" originX="0.5" originY="0.5" name="Path"/></Shape>
+                                                <Shape name="EyeMaskL" id="4:202"><Ellipse width="42" height="44" originX="0.5" originY="0.5" name="Path"/></Shape>
                                                 <Node name="LeftEyeClipped" id="4:203">
                                                     <ClippingShape sourceId="4:202" name="ClipL"/>
                                                     <Shape y="-44" name="UpperLidL" id="4:210">
-                                                        <Rectangle width="46" height="44" originX="0.5" originY="0.5" name="Path"/>
-                                                        <Fill name="F"><SolidColor colorValue="FF664533" name="C"/></Fill>
-                                                        <Stroke thickness="2" name="S"><SolidColor colorValue="FF3D251A" name="C"/></Stroke>
+                                                        <Rectangle width="50" height="42" originX="0.5" originY="0.5" name="Path"/>
+                                                        <Fill name="F"><SolidColor colorValue="FFE5BC96" name="C"/></Fill>
+                                                        <Stroke thickness="2.6" name="S"><SolidColor colorValue="FF382318" name="C"/></Stroke>
                                                     </Shape>
                                                     <Shape y="44" name="LowerLidL" id="4:211">
-                                                        <Rectangle width="46" height="44" originX="0.5" originY="0.5" name="Path"/>
-                                                        <Fill name="F"><SolidColor colorValue="FF6E4B38" name="C"/></Fill>
+                                                        <Rectangle width="50" height="46" originX="0.5" originY="0.5" name="Path"/>
+                                                        <Fill name="F"><SolidColor colorValue="FFEDD0B3" name="C"/></Fill>
                                                     </Shape>
                                                     <Node name="LeftPupilLook" id="4:205">
-                                                        <!-- Inner PupilGaze node so Expression gaze & Joystick look compose cleanly! -->
                                                         <Node name="LeftPupilGaze" id="4:212">
-                                                            <Shape x="-5" y="-6" name="CatchBigL" id="4:208"><Ellipse width="8" height="8" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><SolidColor colorValue="FFF6EFE5" name="C"/></Fill></Shape>
-                                                            <Shape x="5" y="5" name="CatchSmallL" id="4:209"><Ellipse width="3.5" height="3.5" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><SolidColor colorValue="CCF6EFE5" name="C"/></Fill></Shape>
-                                                            <Shape x="2" y="6" name="IrisReflectL" id="4:207"><Ellipse width="12" height="7" originX="0.5" originY="0.5" name="Path"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="44C6A46A" name="C"/><Feather strength="3" name="Feather"/></Fill></Shape>
+                                                            <Shape x="-6" y="-7" name="CatchBigL" id="4:208"><Ellipse width="10" height="10" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill></Shape>
+                                                            <Shape x="5" y="6" name="CatchSmallL" id="4:209"><Ellipse width="4.5" height="4.5" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><SolidColor colorValue="DDF6EFE5" name="C"/></Fill></Shape>
+                                                            <Shape x="2" y="8" name="IrisReflectL" id="4:207"><Ellipse width="15" height="8" originX="0.5" originY="0.5" name="Path"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="55D8A85B" name="C"/><Feather strength="3" name="Feather"/></Fill></Shape>
                                                             <Shape name="IrisL" id="4:206">
-                                                                <Ellipse width="23" height="27" originX="0.5" originY="0.5" name="Path"/>
-                                                                <Fill name="F"><RadialGradient startX="-3" startY="-4" endX="12" endY="14" name="G"><GradientStop colorValue="FF3E2F26" position="0"/><GradientStop colorValue="FF211712" position="0.7"/><GradientStop colorValue="FF140D0A" position="1"/></RadialGradient></Fill>
+                                                                <Ellipse width="35" height="37" originX="0.5" originY="0.5" name="Path"/>
+                                                                <Fill name="F"><RadialGradient startX="-4" startY="-5" endX="16" endY="18" name="G"><GradientStop colorValue="FF5C3B28" position="0"/><GradientStop colorValue="FF2A180F" position="0.68"/><GradientStop colorValue="FF140B06" position="1"/></RadialGradient></Fill>
                                                             </Shape>
                                                         </Node>
                                                     </Node>
                                                     <Shape name="ScleraL" id="4:204">
-                                                        <Ellipse width="38" height="42" originX="0.5" originY="0.5" name="Path"/>
-                                                        <Fill name="F"><RadialGradient startX="-5" startY="-6" endX="20" endY="22" name="G"><GradientStop colorValue="FFFFFBF5" position="0"/><GradientStop colorValue="FFF6EFE5" position="0.7"/><GradientStop colorValue="FFD8CCBA" position="1"/></RadialGradient></Fill>
+                                                        <Ellipse width="42" height="44" originX="0.5" originY="0.5" name="Path"/>
+                                                        <Fill name="F"><RadialGradient startX="-5" startY="-6" endX="21" endY="23" name="G"><GradientStop colorValue="FFFFFFFF" position="0"/><GradientStop colorValue="FFFAF5EE" position="0.72"/><GradientStop colorValue="FFE3D5C5" position="1"/></RadialGradient></Fill>
                                                     </Shape>
                                                 </Node>
-                                                <Shape y="2" name="EyeSocketL" id="4:201"><Ellipse width="44" height="48" originX="0.5" originY="0.5" name="Path"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="44331F15" name="C"/><Feather strength="6" name="Feather"/></Fill></Shape>
+                                                <Shape y="-1" name="EyeLashRimL" id="4:201">
+                                                    <PointsPath isClosed="false" name="Path">
+                                                        <CubicAsymmetricVertex x="-22" y="-3" rotation="-1.1" inDistance="3" outDistance="9"/>
+                                                        <CubicAsymmetricVertex x="-2" y="-22" rotation="0" inDistance="11" outDistance="11"/>
+                                                        <CubicAsymmetricVertex x="20" y="-7" rotation="0.95" inDistance="8" outDistance="3"/>
+                                                    </PointsPath>
+                                                    <Stroke thickness="4.4" cap="round" join="round" name="S"><SolidColor colorValue="FF2E1B12" name="C"/></Stroke>
+                                                </Shape>
                                             </Node>
 
                                             <!-- RIGHT EYE -->
                                             <Node x="32" y="0" name="RightEyeUnit" id="4:215">
-                                                <Shape name="EyeMaskR" id="4:217"><Ellipse width="38" height="42" originX="0.5" originY="0.5" name="Path"/></Shape>
+                                                <Shape name="EyeMaskR" id="4:217"><Ellipse width="42" height="44" originX="0.5" originY="0.5" name="Path"/></Shape>
                                                 <Node name="RightEyeClipped" id="4:218">
                                                     <ClippingShape sourceId="4:217" name="ClipR"/>
                                                     <Shape y="-44" name="UpperLidR" id="4:225">
-                                                        <Rectangle width="46" height="44" originX="0.5" originY="0.5" name="Path"/>
-                                                        <Fill name="F"><SolidColor colorValue="FF664533" name="C"/></Fill>
-                                                        <Stroke thickness="2" name="S"><SolidColor colorValue="FF3D251A" name="C"/></Stroke>
+                                                        <Rectangle width="50" height="42" originX="0.5" originY="0.5" name="Path"/>
+                                                        <Fill name="F"><SolidColor colorValue="FFE5BC96" name="C"/></Fill>
+                                                        <Stroke thickness="2.6" name="S"><SolidColor colorValue="FF382318" name="C"/></Stroke>
                                                     </Shape>
                                                     <Shape y="44" name="LowerLidR" id="4:226">
-                                                        <Rectangle width="46" height="44" originX="0.5" originY="0.5" name="Path"/>
-                                                        <Fill name="F"><SolidColor colorValue="FF6E4B38" name="C"/></Fill>
+                                                        <Rectangle width="50" height="46" originX="0.5" originY="0.5" name="Path"/>
+                                                        <Fill name="F"><SolidColor colorValue="FFEDD0B3" name="C"/></Fill>
                                                     </Shape>
                                                     <Node name="RightPupilLook" id="4:220">
                                                         <Node name="RightPupilGaze" id="4:227">
-                                                            <Shape x="-5" y="-6" name="CatchBigR" id="4:223"><Ellipse width="8" height="8" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><SolidColor colorValue="FFF6EFE5" name="C"/></Fill></Shape>
-                                                            <Shape x="5" y="5" name="CatchSmallR" id="4:224"><Ellipse width="3.5" height="3.5" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><SolidColor colorValue="CCF6EFE5" name="C"/></Fill></Shape>
-                                                            <Shape x="2" y="6" name="IrisReflectR" id="4:222"><Ellipse width="12" height="7" originX="0.5" originY="0.5" name="Path"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="44C6A46A" name="C"/><Feather strength="3" name="Feather"/></Fill></Shape>
+                                                            <Shape x="-6" y="-7" name="CatchBigR" id="4:223"><Ellipse width="10" height="10" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><SolidColor colorValue="FFFFFFFF" name="C"/></Fill></Shape>
+                                                            <Shape x="5" y="6" name="CatchSmallR" id="4:224"><Ellipse width="4.5" height="4.5" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><SolidColor colorValue="DDF6EFE5" name="C"/></Fill></Shape>
+                                                            <Shape x="2" y="8" name="IrisReflectR" id="4:222"><Ellipse width="15" height="8" originX="0.5" originY="0.5" name="Path"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="55D8A85B" name="C"/><Feather strength="3" name="Feather"/></Fill></Shape>
                                                             <Shape name="IrisR" id="4:221">
-                                                                <Ellipse width="23" height="27" originX="0.5" originY="0.5" name="Path"/>
-                                                                <Fill name="F"><RadialGradient startX="-3" startY="-4" endX="12" endY="14" name="G"><GradientStop colorValue="FF3E2F26" position="0"/><GradientStop colorValue="FF211712" position="0.7"/><GradientStop colorValue="FF140D0A" position="1"/></RadialGradient></Fill>
+                                                                <Ellipse width="35" height="37" originX="0.5" originY="0.5" name="Path"/>
+                                                                <Fill name="F"><RadialGradient startX="-4" startY="-5" endX="16" endY="18" name="G"><GradientStop colorValue="FF5C3B28" position="0"/><GradientStop colorValue="FF2A180F" position="0.68"/><GradientStop colorValue="FF140B06" position="1"/></RadialGradient></Fill>
                                                             </Shape>
                                                         </Node>
                                                     </Node>
                                                     <Shape name="ScleraR" id="4:219">
-                                                        <Ellipse width="38" height="42" originX="0.5" originY="0.5" name="Path"/>
-                                                        <Fill name="F"><RadialGradient startX="-5" startY="-6" endX="20" endY="22" name="G"><GradientStop colorValue="FFFFFBF5" position="0"/><GradientStop colorValue="FFF6EFE5" position="0.7"/><GradientStop colorValue="FFD8CCBA" position="1"/></RadialGradient></Fill>
+                                                        <Ellipse width="42" height="44" originX="0.5" originY="0.5" name="Path"/>
+                                                        <Fill name="F"><RadialGradient startX="-5" startY="-6" endX="21" endY="23" name="G"><GradientStop colorValue="FFFFFFFF" position="0"/><GradientStop colorValue="FFFAF5EE" position="0.72"/><GradientStop colorValue="FFE3D5C5" position="1"/></RadialGradient></Fill>
                                                     </Shape>
                                                 </Node>
-                                                <Shape y="2" name="EyeSocketR" id="4:216"><Ellipse width="44" height="48" originX="0.5" originY="0.5" name="Path"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="44331F15" name="C"/><Feather strength="6" name="Feather"/></Fill></Shape>
+                                                <Shape y="-1" name="EyeLashRimR" id="4:216">
+                                                    <PointsPath isClosed="false" name="Path">
+                                                        <CubicAsymmetricVertex x="-20" y="-7" rotation="-0.95" inDistance="3" outDistance="8"/>
+                                                        <CubicAsymmetricVertex x="2" y="-22" rotation="0" inDistance="11" outDistance="11"/>
+                                                        <CubicAsymmetricVertex x="22" y="-3" rotation="1.1" inDistance="9" outDistance="3"/>
+                                                    </PointsPath>
+                                                    <Stroke thickness="4.4" cap="round" join="round" name="S"><SolidColor colorValue="FF2E1B12" name="C"/></Stroke>
+                                                </Shape>
                                             </Node>
                                         </Node>
                                     </Node>
                                 </Node>
                             </Node>
 
-                            <!-- DECORATIVE FACIAL DETAILS -->
-                            <Shape x="-52" y="18" name="CheekBlushL" id="4:182"><Ellipse width="28" height="16" originX="0.5" originY="0.5" name="Path"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="55C77962" name="C"/><Feather strength="9" name="Feather"/></Fill></Shape>
-                            <Shape x="52" y="18" name="CheekBlushR" id="4:183"><Ellipse width="28" height="16" originX="0.5" originY="0.5" name="Path"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="55C77962" name="C"/><Feather strength="9" name="Feather"/></Fill></Shape>
-                            <Shape x="-62" y="-18" name="TempleDotL1" id="4:184"><Ellipse width="4.5" height="4.5" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><SolidColor colorValue="CCF6EFE5" name="C"/></Fill></Shape>
-                            <Shape x="-65" y="-10" name="TempleDotL2" id="4:185"><Ellipse width="3" height="3" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><SolidColor colorValue="99C6A46A" name="C"/></Fill></Shape>
-                            <Shape x="62" y="-18" name="TempleDotR1" id="4:186"><Ellipse width="4.5" height="4.5" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><SolidColor colorValue="CCF6EFE5" name="C"/></Fill></Shape>
-                            <Shape x="65" y="-10" name="TempleDotR2" id="4:187"><Ellipse width="3" height="3" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><SolidColor colorValue="99C6A46A" name="C"/></Fill></Shape>
-                            <Shape x="-20" y="-36" rotation="-0.3" name="ForeheadSheen" id="4:181"><Ellipse width="54" height="22" originX="0.5" originY="0.5" name="Path"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="22FFFBF5" name="C"/><Feather strength="14" name="Feather"/></Fill></Shape>
+                            <!-- SOFT BLUSH & FOREHEAD BINDI / TILAK ACCENT -->
+                            <Shape x="-50" y="18" name="CheekBlushL" id="4:182"><Ellipse width="26" height="14" originX="0.5" originY="0.5" name="Path"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="55E58D73" name="C"/><Feather strength="9" name="Feather"/></Fill></Shape>
+                            <Shape x="50" y="18" name="CheekBlushR" id="4:183"><Ellipse width="26" height="14" originX="0.5" originY="0.5" name="Path"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="55E58D73" name="C"/><Feather strength="9" name="Feather"/></Fill></Shape>
+                            <Shape x="0" y="-44" name="ForeheadMark" id="4:181"><Rectangle width="5" height="7" rotation="0.7854" cornerRadiusTL="1.5" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><SolidColor colorValue="FFA86548" name="C"/></Fill></Shape>
 
-                            <!-- ORNAMENTAL HEADDRESS / MAHKOTA CREST -->
-                            <Node y="-68" name="CrestGroup" id="4:170">
-                                <Shape y="-2" name="CrownGemCore" id="4:176">
-                                    <Rectangle width="11" height="11" rotation="0.7854" cornerRadiusTL="2.5" originX="0.5" originY="0.5" name="Path"/>
-                                    <Fill name="F"><RadialGradient startX="-2" startY="-2" endX="6" endY="6" name="G"><GradientStop colorValue="FFE59D87" position="0"/><GradientStop colorValue="FFC77962" position="0.65"/><GradientStop colorValue="FF8F4B39" position="1"/></RadialGradient></Fill>
+                            <!-- ORNATE MAHKOTA CROWN + WAYANG GELUNG TOPKNOT -->
+                            <Node y="-54" name="CrestGroup" id="4:170">
+                                <!-- Central Gold & Green Gem -->
+                                <Shape y="-6" name="CrownGemCore" id="4:176">
+                                    <Rectangle width="9" height="9" rotation="0.7854" cornerRadiusTL="2" originX="0.5" originY="0.5" name="Path"/>
+                                    <Fill name="F"><RadialGradient startX="-2" startY="-2" endX="5" endY="5" name="G"><GradientStop colorValue="FF5C8269" position="0"/><GradientStop colorValue="FF2C4236" position="0.7"/><GradientStop colorValue="FF1A2920" position="1"/></RadialGradient></Fill>
                                 </Shape>
-                                <Shape y="-2" name="CrownGemGoldFrame" id="4:175"><Rectangle width="18" height="18" rotation="0.7854" cornerRadiusTL="4" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><SolidColor colorValue="FFEBD4A6" name="C"/></Fill></Shape>
-                                <Shape y="1" name="HeadbandGold" id="4:174">
+                                <Shape y="-6" name="CrownGemGoldFrame" id="4:175"><Rectangle width="14" height="14" rotation="0.7854" cornerRadiusTL="3" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><SolidColor colorValue="FFFCE7BA" name="C"/></Fill></Shape>
+                                <!-- Curved Gold Crown Band (Hugging Forehead/Temples) -->
+                                <Shape y="2" name="HeadbandGold" id="4:174">
                                     <PointsPath isClosed="true" name="BandPath">
-                                        <CubicAsymmetricVertex x="-66" y="14" rotation="-0.35" inDistance="8" outDistance="28"/>
-                                        <CubicAsymmetricVertex x="0" y="-4" rotation="0" inDistance="32" outDistance="32"/>
-                                        <CubicAsymmetricVertex x="66" y="14" rotation="0.35" inDistance="28" outDistance="8"/>
-                                        <CubicAsymmetricVertex x="62" y="25" rotation="-2.79" inDistance="6" outDistance="26"/>
-                                        <CubicAsymmetricVertex x="0" y="9" rotation="3.14159" inDistance="30" outDistance="30"/>
-                                        <CubicAsymmetricVertex x="-62" y="25" rotation="2.79" inDistance="26" outDistance="6"/>
+                                        <CubicAsymmetricVertex x="-68" y="18" rotation="-0.42" inDistance="8" outDistance="28"/>
+                                        <CubicAsymmetricVertex x="0" y="-8" rotation="0" inDistance="32" outDistance="32"/>
+                                        <CubicAsymmetricVertex x="68" y="18" rotation="0.42" inDistance="28" outDistance="8"/>
+                                        <CubicAsymmetricVertex x="64" y="29" rotation="-2.72" inDistance="6" outDistance="26"/>
+                                        <CubicAsymmetricVertex x="0" y="4" rotation="3.14159" inDistance="30" outDistance="30"/>
+                                        <CubicAsymmetricVertex x="-64" y="29" rotation="2.72" inDistance="26" outDistance="6"/>
                                     </PointsPath>
-                                    <Fill name="F"><LinearGradient startX="-66" startY="0" endX="66" endY="16" name="G"><GradientStop colorValue="FF9A7742" position="0"/><GradientStop colorValue="FFEBD4A6" position="0.35"/><GradientStop colorValue="FFC6A46A" position="0.7"/><GradientStop colorValue="FF8D6C3B" position="1"/></LinearGradient></Fill>
+                                    <Fill name="F"><LinearGradient startX="-68" startY="-6" endX="68" endY="20" name="G"><GradientStop colorValue="FF9A6F32" position="0"/><GradientStop colorValue="FFFCE7BA" position="0.35"/><GradientStop colorValue="FFD8A85B" position="0.7"/><GradientStop colorValue="FF9A6F32" position="1"/></LinearGradient></Fill>
+                                    <Stroke thickness="1.2" name="S"><SolidColor colorValue="FF6E4B20" name="C"/></Stroke>
                                 </Shape>
-                                <Shape y="-63" name="CrestPearl" id="4:173"><Ellipse width="12" height="12" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><RadialGradient startX="-2" startY="-2" endX="6" endY="6" name="G"><GradientStop colorValue="FFFFFFFF" position="0"/><GradientStop colorValue="FFF6EFE5" position="0.6"/><GradientStop colorValue="FFC9BCA8" position="1"/></RadialGradient></Fill></Shape>
-                                <Shape y="-15" name="CrestInlay" id="4:172">
+                                <!-- Lower Scalloped Gold Crown Arch -->
+                                <Shape y="-14" name="CrestInlay" id="4:172">
                                     <PointsPath isClosed="true" name="InlayPath">
-                                        <CubicAsymmetricVertex x="0" y="-26" rotation="0" inDistance="5" outDistance="5"/>
-                                        <CubicAsymmetricVertex x="20" y="8" rotation="1.57" inDistance="10" outDistance="8"/>
-                                        <CubicAsymmetricVertex x="0" y="16" rotation="3.14159" inDistance="12" outDistance="12"/>
-                                        <CubicAsymmetricVertex x="-20" y="8" rotation="-1.57" inDistance="8" outDistance="10"/>
+                                        <CubicAsymmetricVertex x="0" y="-14" rotation="0" inDistance="5" outDistance="5"/>
+                                        <CubicAsymmetricVertex x="18" y="6" rotation="1.57" inDistance="8" outDistance="6"/>
+                                        <CubicAsymmetricVertex x="0" y="12" rotation="3.14159" inDistance="10" outDistance="10"/>
+                                        <CubicAsymmetricVertex x="-18" y="6" rotation="-1.57" inDistance="6" outDistance="8"/>
                                     </PointsPath>
-                                    <Fill name="F"><RadialGradient startX="-4" startY="-10" endX="18" endY="16" name="G"><GradientStop colorValue="FF5C8269" position="0"/><GradientStop colorValue="FF405D4A" position="0.65"/><GradientStop colorValue="FF263B2D" position="1"/></RadialGradient></Fill>
+                                    <Fill name="F"><RadialGradient startX="-4" startY="-8" endX="16" endY="14" name="G"><GradientStop colorValue="FF4B6D59" position="0"/><GradientStop colorValue="FF2C4236" position="0.7"/><GradientStop colorValue="FF1A2920" position="1"/></RadialGradient></Fill>
                                 </Shape>
-                                <Shape y="-16" name="CrestBackArch" id="4:171">
+                                <Shape y="-14" name="CrestBackArch" id="4:171">
                                     <PointsPath isClosed="true" name="ArchPath">
-                                        <CubicAsymmetricVertex x="0" y="-44" rotation="0" inDistance="8" outDistance="8"/>
-                                        <CubicDetachedVertex x="36" y="-4" inRotation="-1.9" inDistance="18" outRotation="1.5" outDistance="14"/>
-                                        <CubicAsymmetricVertex x="48" y="24" rotation="2.6" inDistance="10" outDistance="16"/>
-                                        <CubicAsymmetricVertex x="0" y="18" rotation="3.14159" inDistance="22" outDistance="22"/>
-                                        <CubicAsymmetricVertex x="-48" y="24" rotation="-2.6" inDistance="16" outDistance="10"/>
-                                        <CubicDetachedVertex x="-36" y="-4" inRotation="1.64" inDistance="14" outRotation="-1.24" outDistance="18"/>
+                                        <CubicAsymmetricVertex x="0" y="-26" rotation="0" inDistance="7" outDistance="7"/>
+                                        <CubicDetachedVertex x="28" y="-4" inRotation="-1.9" inDistance="12" outRotation="1.5" outDistance="10"/>
+                                        <CubicAsymmetricVertex x="48" y="16" rotation="2.6" inDistance="8" outDistance="14"/>
+                                        <CubicAsymmetricVertex x="0" y="12" rotation="3.14159" inDistance="22" outDistance="22"/>
+                                        <CubicAsymmetricVertex x="-48" y="16" rotation="-2.6" inDistance="14" outDistance="8"/>
+                                        <CubicDetachedVertex x="-28" y="-4" inRotation="1.64" inDistance="10" outRotation="-1.24" outDistance="12"/>
                                     </PointsPath>
-                                    <Fill name="F"><LinearGradient startX="-36" startY="-40" endX="36" endY="24" name="G"><GradientStop colorValue="FFF3E0B8" position="0"/><GradientStop colorValue="FFC6A46A" position="0.5"/><GradientStop colorValue="FF8D6C3B" position="1"/></LinearGradient></Fill>
-                                    <Stroke thickness="1.5" name="S"><SolidColor colorValue="66FFFBF5" name="C"/></Stroke>
+                                    <Fill name="F"><LinearGradient startX="-36" startY="-26" endX="36" endY="16" name="G"><GradientStop colorValue="FFFCE7BA" position="0"/><GradientStop colorValue="FFD8A85B" position="0.5"/><GradientStop colorValue="FF9A6F32" position="1"/></LinearGradient></Fill>
+                                    <Stroke thickness="1.4" name="S"><SolidColor colorValue="FF6E4B20" name="C"/></Stroke>
+                                </Shape>
+                                <!-- Prominent Curved Wayang Gelung Topknot Hair Behind Mahkota -->
+                                <Shape y="-34" name="HairTopknot" id="4:173">
+                                    <PointsPath isClosed="true" name="GelungPath">
+                                        <CubicAsymmetricVertex x="-28" y="18" rotation="-1.5" inDistance="10" outDistance="22"/>
+                                        <CubicAsymmetricVertex x="-4" y="-26" rotation="0.08" inDistance="18" outDistance="18"/>
+                                        <CubicAsymmetricVertex x="28" y="-22" rotation="1.4" inDistance="10" outDistance="10"/>
+                                        <CubicAsymmetricVertex x="16" y="-5" rotation="2.6" inDistance="7" outDistance="8"/>
+                                        <CubicAsymmetricVertex x="28" y="18" rotation="1.6" inDistance="8" outDistance="10"/>
+                                    </PointsPath>
+                                    <Fill name="F"><RadialGradient startX="-10" startY="-16" endX="26" endY="18" name="G"><GradientStop colorValue="FF5C3B28" position="0"/><GradientStop colorValue="FF382318" position="0.62"/><GradientStop colorValue="FF21140D" position="1"/></RadialGradient></Fill>
                                 </Shape>
                             </Node>
 
-                            <!-- SCULPTED TEAK WOOD HEAD BASE -->
-                            <Shape name="HeadBase" id="4:180">
-                                <PointsPath isClosed="true" name="HeadPath">
-                                    <CubicAsymmetricVertex x="0" y="-72" rotation="0" inDistance="44" outDistance="44"/>
-                                    <CubicDetachedVertex x="80" y="-8" inRotation="-1.57" inDistance="38" outRotation="1.57" outDistance="40"/>
-                                    <CubicAsymmetricVertex x="0" y="72" rotation="3.14159" inDistance="46" outDistance="46"/>
-                                    <CubicDetachedVertex x="-80" y="-8" inRotation="1.57" inDistance="40" outRotation="-1.57" outDistance="38"/>
+                            <!-- DARK BROWN HAIRLINE BANGS & SIDEBURNS (Framing Forehead & Temples) -->
+                            <Shape y="-34" name="HairBangs" id="4:188">
+                                <PointsPath isClosed="true" name="BangsPath">
+                                    <CubicAsymmetricVertex x="-76" y="42" rotation="-1.5" inDistance="12" outDistance="34"/>
+                                    <CubicAsymmetricVertex x="0" y="-40" rotation="0" inDistance="46" outDistance="46"/>
+                                    <CubicAsymmetricVertex x="76" y="42" rotation="1.5" inDistance="34" outDistance="12"/>
+                                    <CubicAsymmetricVertex x="62" y="12" rotation="-2.2" inDistance="14" outDistance="18"/>
+                                    <CubicAsymmetricVertex x="0" y="-12" rotation="3.14159" inDistance="22" outDistance="22"/>
+                                    <CubicAsymmetricVertex x="-62" y="12" rotation="2.2" inDistance="18" outDistance="14"/>
                                 </PointsPath>
-                                <Fill name="HeadTeakFill"><RadialGradient startX="-26" startY="-32" endX="64" endY="68" name="HeadTeakGrad"><GradientStop colorValue="FF9C7057" position="0"/><GradientStop colorValue="FF75513D" position="0.55"/><GradientStop colorValue="FF4D3224" position="1"/></RadialGradient></Fill>
-                                <Stroke thickness="1.8" name="HeadRimLight"><SolidColor colorValue="44FFFBF5" name="C"/></Stroke>
+                                <Fill name="F"><RadialGradient startX="-20" startY="-20" endX="64" endY="24" name="G"><GradientStop colorValue="FF5C3B28" position="0"/><GradientStop colorValue="FF382318" position="0.62"/><GradientStop colorValue="FF21140D" position="1"/></RadialGradient></Fill>
                             </Shape>
 
-                            <!-- SUMPING EAR-WINGS & CHIN DROP SHADOW -->
-                            <Node x="-82" y="2" name="LeftEarWing" id="4:163">
-                                <Shape x="-1" y="-8" name="WingGemL" id="4:165"><Ellipse width="8" height="14" rotation="-0.25" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><SolidColor colorValue="FF405D4A" name="C"/></Fill></Shape>
-                                <Shape name="WingGoldL" id="4:164">
+                            <!-- WARM PEACH HEAD BASE -->
+                            <Shape name="HeadBase" id="4:180">
+                                <PointsPath isClosed="true" name="HeadPath">
+                                    <CubicAsymmetricVertex x="0" y="-70" rotation="0" inDistance="44" outDistance="44"/>
+                                    <CubicDetachedVertex x="74" y="-6" inRotation="-1.57" inDistance="36" outRotation="1.57" outDistance="36"/>
+                                    <CubicAsymmetricVertex x="0" y="64" rotation="3.14159" inDistance="40" outDistance="40"/>
+                                    <CubicDetachedVertex x="-74" y="-6" inRotation="1.57" inDistance="36" outRotation="-1.57" outDistance="36"/>
+                                </PointsPath>
+                                <Fill name="HeadPeachFill"><RadialGradient startX="-24" startY="-28" endX="64" endY="64" name="HeadPeachGrad"><GradientStop colorValue="FFFFE9D2" position="0"/><GradientStop colorValue="FFF1D0AE" position="0.58"/><GradientStop colorValue="FFD6A680" position="1"/></RadialGradient></Fill>
+                                <Stroke thickness="1.6" name="HeadRimLight"><SolidColor colorValue="66FFFBF5" name="C"/></Stroke>
+                            </Shape>
+
+                            <!-- DARK BROWN BACK HAIR BEHIND HEAD -->
+                            <Shape y="-16" name="HairBack" id="4:189">
+                                <Ellipse width="160" height="142" originX="0.5" originY="0.5" name="Path"/>
+                                <Fill name="F"><RadialGradient startX="0" startY="-30" endX="75" endY="60" name="G"><GradientStop colorValue="FF4A2E20" position="0"/><GradientStop colorValue="FF2D1B12" position="0.7"/><GradientStop colorValue="FF1D110B" position="1"/></RadialGradient></Fill>
+                            </Shape>
+
+                            <!-- POINTED WAYANG/ELF EARS + GOLD EARRINGS + SUMPING WINGS -->
+                            <Node x="-74" y="8" name="LeftEarWing" id="4:163">
+                                <!-- Hanging Gold Earring -->
+                                <Shape x="-2" y="14" name="EarringL" id="4:165">
+                                    <PointsPath isClosed="true" name="DropPath">
+                                        <CubicAsymmetricVertex x="0" y="-6" rotation="0" inDistance="2" outDistance="2"/>
+                                        <CubicAsymmetricVertex x="4.5" y="4" rotation="1.57" inDistance="3" outDistance="3"/>
+                                        <CubicAsymmetricVertex x="0" y="9" rotation="3.14159" inDistance="4" outDistance="4"/>
+                                        <CubicAsymmetricVertex x="-4.5" y="4" rotation="-1.57" inDistance="3" outDistance="3"/>
+                                    </PointsPath>
+                                    <Fill name="F"><LinearGradient startX="-4" startY="-6" endX="4" endY="9" name="G"><GradientStop colorValue="FFFCE7BA" position="0"/><GradientStop colorValue="FFD8A85B" position="1"/></LinearGradient></Fill>
+                                </Shape>
+                                <!-- Inner Ear Shadow -->
+                                <Shape x="-4" y="-1" name="EarInnerL" id="4:178">
+                                    <PointsPath isClosed="true" name="InnerPath">
+                                        <CubicAsymmetricVertex x="6" y="-6" rotation="-2.6" inDistance="3" outDistance="6"/>
+                                        <StraightVertex x="-14" y="-5"/>
+                                        <CubicAsymmetricVertex x="5" y="7" rotation="0.5" inDistance="6" outDistance="3"/>
+                                    </PointsPath>
+                                    <Fill name="F"><SolidColor colorValue="88B87D58" name="C"/></Fill>
+                                </Shape>
+                                <!-- Pointed Elf/Wayang Ear -->
+                                <Shape x="-6" y="-2" name="EarSkinL" id="4:169">
+                                    <PointsPath isClosed="true" name="EarPath">
+                                        <CubicAsymmetricVertex x="10" y="-12" rotation="-2.6" inDistance="4" outDistance="10"/>
+                                        <StraightVertex x="-24" y="-8"/>
+                                        <CubicAsymmetricVertex x="8" y="14" rotation="0.5" inDistance="10" outDistance="4"/>
+                                    </PointsPath>
+                                    <Fill name="F"><LinearGradient startX="-20" startY="-8" endX="10" endY="12" name="G"><GradientStop colorValue="FFF1D0AE" position="0"/><GradientStop colorValue="FFD6A680" position="1"/></LinearGradient></Fill>
+                                </Shape>
+                                <!-- Ornate Gold Sumping Behind Ear -->
+                                <Shape x="2" y="-12" name="WingGoldL" id="4:164">
                                     <PointsPath isClosed="true" name="WingPath"><CubicAsymmetricVertex x="10" y="16" rotation="-1.57" inDistance="10" outDistance="14"/><CubicAsymmetricVertex x="-14" y="-36" rotation="0.4" inDistance="18" outDistance="10"/><CubicAsymmetricVertex x="8" y="-18" rotation="1.8" inDistance="8" outDistance="14"/></PointsPath>
-                                    <Fill name="F"><LinearGradient startX="-14" startY="-36" endX="10" endY="16" name="G"><GradientStop colorValue="FFEBD4A6" position="0"/><GradientStop colorValue="FFC6A46A" position="0.55"/><GradientStop colorValue="FF8D6C3B" position="1"/></LinearGradient></Fill>
+                                    <Fill name="F"><LinearGradient startX="-14" startY="-36" endX="10" endY="16" name="G"><GradientStop colorValue="FFFCE7BA" position="0"/><GradientStop colorValue="FFD8A85B" position="0.55"/><GradientStop colorValue="FF9A6F32" position="1"/></LinearGradient></Fill>
                                 </Shape>
                             </Node>
-                            <Node x="82" y="2" name="RightEarWing" id="4:166">
-                                <Shape x="1" y="-8" name="WingGemR" id="4:168"><Ellipse width="8" height="14" rotation="0.25" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><SolidColor colorValue="FF405D4A" name="C"/></Fill></Shape>
-                                <Shape name="WingGoldR" id="4:167">
+
+                            <Node x="74" y="8" name="RightEarWing" id="4:166">
+                                <!-- Hanging Gold Earring -->
+                                <Shape x="2" y="14" name="EarringR" id="4:168">
+                                    <PointsPath isClosed="true" name="DropPath">
+                                        <CubicAsymmetricVertex x="0" y="-6" rotation="0" inDistance="2" outDistance="2"/>
+                                        <CubicAsymmetricVertex x="4.5" y="4" rotation="1.57" inDistance="3" outDistance="3"/>
+                                        <CubicAsymmetricVertex x="0" y="9" rotation="3.14159" inDistance="4" outDistance="4"/>
+                                        <CubicAsymmetricVertex x="-4.5" y="4" rotation="-1.57" inDistance="3" outDistance="3"/>
+                                    </PointsPath>
+                                    <Fill name="F"><LinearGradient startX="-4" startY="-6" endX="4" endY="9" name="G"><GradientStop colorValue="FFFCE7BA" position="0"/><GradientStop colorValue="FFD8A85B" position="1"/></LinearGradient></Fill>
+                                </Shape>
+                                <!-- Inner Ear Shadow -->
+                                <Shape x="4" y="-1" name="EarInnerR" id="4:179">
+                                    <PointsPath isClosed="true" name="InnerPath">
+                                        <CubicAsymmetricVertex x="-6" y="-6" rotation="2.6" inDistance="6" outDistance="3"/>
+                                        <CubicAsymmetricVertex x="-5" y="7" rotation="-0.5" inDistance="3" outDistance="6"/>
+                                        <StraightVertex x="14" y="-5"/>
+                                    </PointsPath>
+                                    <Fill name="F"><SolidColor colorValue="88B87D58" name="C"/></Fill>
+                                </Shape>
+                                <!-- Pointed Elf/Wayang Ear -->
+                                <Shape x="6" y="-2" name="EarSkinR" id="4:177">
+                                    <PointsPath isClosed="true" name="EarPath">
+                                        <CubicAsymmetricVertex x="-10" y="-12" rotation="2.6" inDistance="10" outDistance="4"/>
+                                        <CubicAsymmetricVertex x="-8" y="14" rotation="-0.5" inDistance="4" outDistance="10"/>
+                                        <StraightVertex x="24" y="-8"/>
+                                    </PointsPath>
+                                    <Fill name="F"><LinearGradient startX="20" startY="-8" endX="-10" endY="12" name="G"><GradientStop colorValue="FFF1D0AE" position="0"/><GradientStop colorValue="FFD6A680" position="1"/></LinearGradient></Fill>
+                                </Shape>
+                                <!-- Ornate Gold Sumping Behind Ear -->
+                                <Shape x="-2" y="-12" name="WingGoldR" id="4:167">
                                     <PointsPath isClosed="true" name="WingPath"><CubicAsymmetricVertex x="-10" y="16" rotation="-1.57" inDistance="14" outDistance="10"/><CubicAsymmetricVertex x="-8" y="-18" rotation="-1.8" inDistance="14" outDistance="8"/><CubicAsymmetricVertex x="14" y="-36" rotation="-0.4" inDistance="10" outDistance="18"/></PointsPath>
-                                    <Fill name="F"><LinearGradient startX="14" startY="-36" endX="-10" endY="16" name="G"><GradientStop colorValue="FFEBD4A6" position="0"/><GradientStop colorValue="FFC6A46A" position="0.55"/><GradientStop colorValue="FF8D6C3B" position="1"/></LinearGradient></Fill>
+                                    <Fill name="F"><LinearGradient startX="14" startY="-36" endX="-10" endY="16" name="G"><GradientStop colorValue="FFFCE7BA" position="0"/><GradientStop colorValue="FFD8A85B" position="0.55"/><GradientStop colorValue="FF9A6F32" position="1"/></LinearGradient></Fill>
                                 </Shape>
                             </Node>
-                            <Shape y="64" name="ChinShadow" id="4:162"><Ellipse width="66" height="22" originX="0.5" originY="0.5" name="Path"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="5524140D" name="C"/><Feather strength="12" name="Feather"/></Fill></Shape>
+
+                            <Shape y="62" name="ChinShadow" id="4:162"><Ellipse width="60" height="20" originX="0.5" originY="0.5" name="Path"/><Fill fillRule="clockwise" name="F"><SolidColor colorValue="44945B3A" name="C"/><Feather strength="12" name="Feather"/></Fill></Shape>
                         </Node>
                     </Node>
 
                     <!-- ============ 2C. LEFT ARM ============ -->
-                    <Node x="-46" y="38" rotation="0.12" name="LeftArmPivot" id="4:140">
-                        <Node x="-12" y="50" name="LeftHandPivot" id="4:143">
-                            <Shape y="-4" rotation="0.16" name="LeftBangle" id="4:144"><Rectangle width="20" height="7" cornerRadiusTL="3.5" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><LinearGradient startX="-10" startY="0" endX="10" endY="0" name="G"><GradientStop colorValue="FFEBD4A6" position="0"/><GradientStop colorValue="FFC6A46A" position="0.6"/><GradientStop colorValue="FF8D6C3B" position="1"/></LinearGradient></Fill></Shape>
-                            <Shape x="-1" y="14" name="LeftHandShape" id="4:145">
-                                <PointsPath isClosed="true" name="HandPath"><CubicAsymmetricVertex x="0" y="-12" rotation="0" inDistance="7" outDistance="7"/><CubicAsymmetricVertex x="12" y="-2" rotation="1.5708" inDistance="6" outDistance="6"/><CubicAsymmetricVertex x="5" y="16" rotation="2.6" inDistance="6" outDistance="5"/><CubicAsymmetricVertex x="-7" y="18" rotation="-2.8" inDistance="4" outDistance="5"/><CubicAsymmetricVertex x="-14" y="2" rotation="-1.4" inDistance="6" outDistance="6"/></PointsPath>
-                                <Fill name="F"><RadialGradient startX="-4" startY="-4" endX="12" endY="16" name="G"><GradientStop colorValue="FF9E7259" position="0"/><GradientStop colorValue="FF75513D" position="0.65"/><GradientStop colorValue="FF4A3022" position="1"/></RadialGradient></Fill>
+                    <Node x="-36" y="24" rotation="0.16" name="LeftArmPivot" id="4:140">
+                        <Node x="-10" y="46" name="LeftHandPivot" id="4:143">
+                            <Shape y="-2" rotation="0.14" name="LeftBangle" id="4:144"><Rectangle width="17" height="6" cornerRadiusTL="3" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><LinearGradient startX="-8" startY="0" endX="8" endY="0" name="G"><GradientStop colorValue="FFFCE7BA" position="0"/><GradientStop colorValue="FFD8A85B" position="0.55"/><GradientStop colorValue="FF9A6F32" position="1"/></LinearGradient></Fill></Shape>
+                            <Shape x="-1" y="11" name="LeftHandShape" id="4:145">
+                                <PointsPath isClosed="true" name="HandPath">
+                                    <CubicAsymmetricVertex x="-5" y="-8" rotation="-0.4" inDistance="4" outDistance="4"/>
+                                    <CubicAsymmetricVertex x="5" y="-9" rotation="0" inDistance="4" outDistance="4"/>
+                                    <CubicAsymmetricVertex x="12" y="-1" rotation="1.4" inDistance="3" outDistance="3"/>
+                                    <CubicAsymmetricVertex x="10" y="6" rotation="2.2" inDistance="4" outDistance="4"/>
+                                    <CubicAsymmetricVertex x="2" y="16" rotation="3.14159" inDistance="4" outDistance="4"/>
+                                    <CubicAsymmetricVertex x="-6" y="15" rotation="-2.6" inDistance="3" outDistance="4"/>
+                                    <CubicAsymmetricVertex x="-10" y="3" rotation="-1.5" inDistance="5" outDistance="4"/>
+                                </PointsPath>
+                                <Fill name="F"><RadialGradient startX="-3" startY="-4" endX="10" endY="14" name="G"><GradientStop colorValue="FFFFE9D2" position="0"/><GradientStop colorValue="FFF1D0AE" position="0.65"/><GradientStop colorValue="FFD4A37D" position="1"/></RadialGradient></Fill>
                             </Shape>
                         </Node>
-                        <Shape name="LeftShoulderCap" id="4:141"><Ellipse width="22" height="20" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><RadialGradient startX="-4" startY="-4" endX="10" endY="10" name="G"><GradientStop colorValue="FFEBD4A6" position="0"/><GradientStop colorValue="FFC6A46A" position="0.65"/><GradientStop colorValue="FF8D6C3B" position="1"/></RadialGradient></Fill></Shape>
-                        <Shape x="-8" y="28" rotation="0.16" name="LeftArmLimb" id="4:142"><Rectangle width="16" height="54" cornerRadiusTL="8" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><LinearGradient startX="-8" startY="0" endX="8" endY="0" name="G"><GradientStop colorValue="FF9A6F57" position="0"/><GradientStop colorValue="FF75513D" position="0.6"/><GradientStop colorValue="FF4E3325" position="1"/></LinearGradient></Fill></Shape>
+                        <Shape x="-7" y="25" rotation="0.14" name="LeftArmLimb" id="4:142"><Rectangle width="13" height="44" cornerRadiusTL="6.5" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><LinearGradient startX="-6" startY="0" endX="6" endY="0" name="G"><GradientStop colorValue="FFFFE9D2" position="0"/><GradientStop colorValue="FFF1D0AE" position="0.6"/><GradientStop colorValue="FFD4A37D" position="1"/></LinearGradient></Fill></Shape>
+                        <!-- Tapered Forest-Green & Gold Sleeve -->
+                        <Shape x="-4" y="12" rotation="0.14" name="LeftShoulderCap" id="4:141">
+                            <PointsPath isClosed="true" name="SleevePath">
+                                <CubicAsymmetricVertex x="-8" y="-12" rotation="-0.3" inDistance="4" outDistance="5"/>
+                                <CubicAsymmetricVertex x="8" y="-14" rotation="0" inDistance="5" outDistance="4"/>
+                                <CubicAsymmetricVertex x="9" y="12" rotation="1.6" inDistance="6" outDistance="3"/>
+                                <CubicAsymmetricVertex x="0" y="15" rotation="3.14159" inDistance="6" outDistance="6"/>
+                                <CubicAsymmetricVertex x="-10" y="12" rotation="-1.6" inDistance="3" outDistance="6"/>
+                            </PointsPath>
+                            <Fill name="F"><LinearGradient startX="-10" startY="-12" endX="8" endY="14" name="G"><GradientStop colorValue="FF4B6D59" position="0"/><GradientStop colorValue="FF2C4236" position="0.65"/><GradientStop colorValue="FF1A2920" position="1"/></LinearGradient></Fill>
+                            <Stroke thickness="1.6" name="S"><SolidColor colorValue="FFD8A85B" name="C"/></Stroke>
+                        </Shape>
                     </Node>
 
-                    <!-- ============ 2D. LOWER BODY & TUNIC ============ -->
-                    <Node x="0" y="72" name="BodyGroup" id="4:120">
-                        <Shape y="2" name="BeltCenterDot" id="4:130"><Ellipse width="6" height="6" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><SolidColor colorValue="FF405D4A" name="C"/></Fill></Shape>
-                        <Shape y="2" name="BeltMedallion" id="4:129"><Rectangle width="16" height="16" rotation="0.7854" cornerRadiusTL="4" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><LinearGradient startX="-8" startY="-8" endX="8" endY="8" name="G"><GradientStop colorValue="FFEBD4A6" position="0"/><GradientStop colorValue="FFC6A46A" position="0.6"/><GradientStop colorValue="FF8D6C3B" position="1"/></LinearGradient></Fill><Stroke thickness="1.5" name="S"><SolidColor colorValue="FFF6EFE5" name="C"/></Stroke></Shape>
-                        <Shape y="-6" name="TerracottaSash" id="4:128">
-                            <PointsPath isClosed="true" name="SashPath"><CubicAsymmetricVertex x="-43" y="-6" rotation="0.18" inDistance="6" outDistance="18"/><CubicAsymmetricVertex x="0" y="3" rotation="0" inDistance="20" outDistance="20"/><CubicAsymmetricVertex x="43" y="-6" rotation="-0.18" inDistance="18" outDistance="6"/><CubicAsymmetricVertex x="45" y="6" rotation="-2.96" inDistance="6" outDistance="18"/><CubicAsymmetricVertex x="0" y="15" rotation="3.14159" inDistance="22" outDistance="22"/><CubicAsymmetricVertex x="-45" y="6" rotation="2.96" inDistance="18" outDistance="6"/></PointsPath>
-                            <Fill name="SashFill"><LinearGradient startX="-45" startY="0" endX="45" endY="10" name="SashGrad"><GradientStop colorValue="FF9D5845" position="0"/><GradientStop colorValue="FFE0947E" position="0.38"/><GradientStop colorValue="FFC77962" position="0.75"/><GradientStop colorValue="FF8F4B39" position="1"/></LinearGradient></Fill>
+                    <!-- ============ 2D. BODY, TUNIC, SAMPUR & FULL-BODY CHIBI LEGS ============ -->
+                    <Node x="0" y="52" name="BodyGroup" id="4:120">
+                        <!-- Gold Belt Clasp & Forest-Green Center Gem -->
+                        <Shape y="2" name="BeltCenterDot" id="4:130"><Ellipse width="7" height="7" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><SolidColor colorValue="FF2C4236" name="C"/></Fill></Shape>
+                        <Shape y="2" name="BeltMedallion" id="4:129"><Rectangle width="17" height="17" rotation="0.7854" cornerRadiusTL="4" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><LinearGradient startX="-8" startY="-8" endX="8" endY="8" name="G"><GradientStop colorValue="FFFCE7BA" position="0"/><GradientStop colorValue="FFD8A85B" position="0.6"/><GradientStop colorValue="FF9A6F32" position="1"/></LinearGradient></Fill><Stroke thickness="1.4" name="S"><SolidColor colorValue="FF6E4B20" name="C"/></Stroke></Shape>
+                        <!-- Ornate Gold Waist Belt -->
+                        <Shape y="0" name="GoldBeltBand" id="4:128">
+                            <PointsPath isClosed="true" name="BeltPath"><CubicAsymmetricVertex x="-34" y="-5" rotation="0.15" inDistance="5" outDistance="14"/><CubicAsymmetricVertex x="0" y="2" rotation="0" inDistance="15" outDistance="15"/><CubicAsymmetricVertex x="34" y="-5" rotation="-0.15" inDistance="14" outDistance="5"/><CubicAsymmetricVertex x="36" y="6" rotation="-2.98" inDistance="5" outDistance="15"/><CubicAsymmetricVertex x="0" y="12" rotation="3.14159" inDistance="16" outDistance="16"/><CubicAsymmetricVertex x="-36" y="6" rotation="2.98" inDistance="15" outDistance="5"/></PointsPath>
+                            <Fill name="BeltFill"><LinearGradient startX="-36" startY="0" endX="36" endY="10" name="BeltGrad"><GradientStop colorValue="FF9A6F32" position="0"/><GradientStop colorValue="FFFCE7BA" position="0.38"/><GradientStop colorValue="FFD8A85B" position="0.75"/><GradientStop colorValue="FF9A6F32" position="1"/></LinearGradient></Fill>
                         </Shape>
-                        <Node y="46" name="BatikMotifs" id="4:124">
-                            <Shape x="-32" y="-3" name="MotifL" id="4:125"><Rectangle width="7" height="7" rotation="0.7854" cornerRadiusTL="2" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><SolidColor colorValue="FFF6EFE5" name="C"/></Fill></Shape>
-                            <Shape x="0" y="2" name="MotifC" id="4:126"><Rectangle width="9" height="9" rotation="0.7854" cornerRadiusTL="2" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><SolidColor colorValue="FFEBD4A6" name="C"/></Fill></Shape>
-                            <Shape x="32" y="-3" name="MotifR" id="4:127"><Rectangle width="7" height="7" rotation="0.7854" cornerRadiusTL="2" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><SolidColor colorValue="FFF6EFE5" name="C"/></Fill></Shape>
-                        </Node>
-                        <Shape y="42" name="GoldHemTrim" id="4:123">
-                            <PointsPath isClosed="false" name="HemTrimPath"><CubicAsymmetricVertex x="-54" y="-6" rotation="0.28" inDistance="10" outDistance="24"/><CubicAsymmetricVertex x="0" y="8" rotation="0" inDistance="26" outDistance="26"/><CubicAsymmetricVertex x="54" y="-6" rotation="-0.28" inDistance="24" outDistance="10"/></PointsPath>
-                            <Stroke thickness="4.5" cap="round" name="HemStroke"><LinearGradient startX="-54" startY="0" endX="54" endY="0" name="GoldTrimGrad"><GradientStop colorValue="FF9A7742" position="0"/><GradientStop colorValue="FFEBD4A6" position="0.35"/><GradientStop colorValue="FFC6A46A" position="0.7"/><GradientStop colorValue="FF8D6C3B" position="1"/></LinearGradient></Stroke>
+
+                        <!-- Front Gold-Trimmed Apron Panel -->
+                        <Shape y="30" name="FrontApronPanel" id="4:124">
+                            <PointsPath isClosed="true" name="ApronPath">
+                                <StraightVertex x="-15" y="-22"/>
+                                <StraightVertex x="15" y="-22"/>
+                                <CubicAsymmetricVertex x="23" y="22" rotation="2.8" inDistance="6" outDistance="10"/>
+                                <CubicAsymmetricVertex x="0" y="30" rotation="3.14159" inDistance="10" outDistance="10"/>
+                                <CubicAsymmetricVertex x="-23" y="22" rotation="-2.8" inDistance="10" outDistance="6"/>
+                            </PointsPath>
+                            <Fill name="F"><LinearGradient startX="0" startY="-22" endX="0" endY="30" name="G"><GradientStop colorValue="FFFCE7BA" position="0"/><GradientStop colorValue="FFD8A85B" position="0.55"/><GradientStop colorValue="FFB8823D" position="1"/></LinearGradient></Fill>
+                            <Stroke thickness="1.8" name="S"><SolidColor colorValue="FF2C4236" name="C"/></Stroke>
                         </Shape>
-                        <Shape y="-32" name="GoldCollarTrim" id="4:132">
-                            <PointsPath isClosed="false" name="CollarTrimPath"><StraightVertex x="-28" y="-8"/><CubicAsymmetricVertex x="0" y="16" rotation="0" inDistance="12" outDistance="12"/><StraightVertex x="28" y="-8"/></PointsPath>
-                            <Stroke thickness="4" cap="round" join="round" name="S"><LinearGradient startX="-28" startY="-8" endX="28" endY="16" name="G"><GradientStop colorValue="FFEBD4A6" position="0"/><GradientStop colorValue="FFC6A46A" position="0.5"/><GradientStop colorValue="FF8D6C3B" position="1"/></LinearGradient></Stroke>
+
+                        <!-- Gold Hem Trim -->
+                        <Shape y="36" name="GoldHemTrim" id="4:123">
+                            <PointsPath isClosed="false" name="HemTrimPath"><CubicAsymmetricVertex x="-44" y="-4" rotation="0.24" inDistance="8" outDistance="20"/><CubicAsymmetricVertex x="0" y="6" rotation="0" inDistance="22" outDistance="22"/><CubicAsymmetricVertex x="44" y="-4" rotation="-0.24" inDistance="20" outDistance="8"/></PointsPath>
+                            <Stroke thickness="3.6" cap="round" name="HemStroke"><LinearGradient startX="-44" startY="0" endX="44" endY="0" name="GoldTrimGrad"><GradientStop colorValue="FF9A6F32" position="0"/><GradientStop colorValue="FFFCE7BA" position="0.35"/><GradientStop colorValue="FFD8A85B" position="0.7"/><GradientStop colorValue="FF9A6F32" position="1"/></LinearGradient></Stroke>
                         </Shape>
-                        <Shape y="-34" name="IvoryCollar" id="4:131">
-                            <PointsPath isClosed="true" name="CollarPath"><StraightVertex x="-24" y="-8"/><CubicAsymmetricVertex x="0" y="16" rotation="0" inDistance="10" outDistance="10"/><StraightVertex x="24" y="-8"/><CubicAsymmetricVertex x="0" y="-14" rotation="3.14159" inDistance="12" outDistance="12"/></PointsPath>
-                            <Fill name="F"><SolidColor colorValue="FFF6EFE5" name="C"/></Fill>
+
+                        <!-- Diagonal V-Wrap Cross-Collar Trim -->
+                        <Shape y="-26" name="GoldCollarTrim" id="4:132">
+                            <PointsPath isClosed="false" name="CollarTrimPath"><StraightVertex x="-22" y="-8"/><CubicAsymmetricVertex x="0" y="14" rotation="0" inDistance="10" outDistance="10"/><StraightVertex x="22" y="-8"/></PointsPath>
+                            <Stroke thickness="3.4" cap="round" join="round" name="S"><LinearGradient startX="-22" startY="-8" endX="22" endY="14" name="G"><GradientStop colorValue="FFFCE7BA" position="0"/><GradientStop colorValue="FFD8A85B" position="0.5"/><GradientStop colorValue="FF9A6F32" position="1"/></LinearGradient></Stroke>
                         </Shape>
+                        <Shape y="-28" name="IvoryCollar" id="4:131">
+                            <PointsPath isClosed="true" name="CollarPath"><StraightVertex x="-19" y="-8"/><CubicAsymmetricVertex x="0" y="14" rotation="0" inDistance="8" outDistance="8"/><StraightVertex x="19" y="-8"/><CubicAsymmetricVertex x="0" y="-12" rotation="3.14159" inDistance="10" outDistance="10"/></PointsPath>
+                            <Fill name="F"><SolidColor colorValue="FFFFE9D2" name="C"/></Fill>
+                        </Shape>
+
+                        <!-- Main Forest-Green Tunic (Compact Chibi Torso) -->
                         <Shape name="TunicMain" id="4:122">
                             <PointsPath isClosed="true" name="TunicPath">
-                                <CubicAsymmetricVertex x="0" y="-44" rotation="0" inDistance="22" outDistance="22"/>
-                                <CubicDetachedVertex x="42" y="-34" inRotation="-2.4" inDistance="12" outRotation="1.2" outDistance="24"/>
-                                <CubicDetachedVertex x="62" y="42" inRotation="-1.7" inDistance="26" outRotation="1.9" outDistance="14"/>
-                                <CubicAsymmetricVertex x="0" y="60" rotation="3.14159" inDistance="38" outDistance="38"/>
-                                <CubicDetachedVertex x="-62" y="42" inRotation="1.24" inDistance="14" outRotation="-1.44" outDistance="26"/>
-                                <CubicDetachedVertex x="-42" y="-34" inRotation="1.94" inDistance="24" outRotation="-0.74" outDistance="12"/>
+                                <CubicAsymmetricVertex x="0" y="-36" rotation="0" inDistance="18" outDistance="18"/>
+                                <CubicDetachedVertex x="34" y="-28" inRotation="-2.4" inDistance="10" outRotation="1.2" outDistance="20"/>
+                                <CubicDetachedVertex x="48" y="34" inRotation="-1.7" inDistance="22" outRotation="1.9" outDistance="12"/>
+                                <CubicAsymmetricVertex x="0" y="46" rotation="3.14159" inDistance="30" outDistance="30"/>
+                                <CubicDetachedVertex x="-48" y="34" inRotation="1.24" inDistance="12" outRotation="-1.44" outDistance="22"/>
+                                <CubicDetachedVertex x="-34" y="-28" inRotation="1.94" inDistance="20" outRotation="-0.74" outDistance="10"/>
                             </PointsPath>
-                            <Fill name="TunicFill"><RadialGradient startX="-22" startY="-26" endX="48" endY="58" name="TunicGrad"><GradientStop colorValue="FF5C8269" position="0"/><GradientStop colorValue="FF405D4A" position="0.52"/><GradientStop colorValue="FF293E31" position="1"/></RadialGradient></Fill>
-                            <Stroke thickness="1.5" name="TunicRim"><SolidColor colorValue="44F6EFE5" name="RimColor"/></Stroke>
+                            <Fill name="TunicFill"><RadialGradient startX="-18" startY="-22" endX="40" endY="46" name="TunicGrad"><GradientStop colorValue="FF4B6D59" position="0"/><GradientStop colorValue="FF2C4236" position="0.55"/><GradientStop colorValue="FF1A2920" position="1"/></RadialGradient></Fill>
+                            <Stroke thickness="1.4" name="TunicRim"><SolidColor colorValue="55FCE7BA" name="RimColor"/></Stroke>
                         </Shape>
-                        <Shape y="-48" name="Neck" id="4:133"><Rectangle width="28" height="24" cornerRadiusTL="10" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><LinearGradient startX="0" startY="-12" endX="0" endY="12" name="G"><GradientStop colorValue="FF3D251A" position="0"/><GradientStop colorValue="FF75513D" position="1"/></LinearGradient></Fill></Shape>
-                        <Shape y="56" name="RobeInnerShadow" id="4:121"><Ellipse width="106" height="22" originX="0.5" originY="0.5" name="HemShadowPath"/><Fill fillRule="clockwise" name="HemShadowFill"><SolidColor colorValue="FF213328" name="Color"/></Fill></Shape>
+
+                        <!-- Flowing Forest-Green & Gold Sampur Waist Sash -->
+                        <Shape x="-48" y="18" name="SampurSash" id="4:125">
+                            <PointsPath isClosed="true" name="SashPath">
+                                <CubicAsymmetricVertex x="16" y="-16" rotation="0.2" inDistance="8" outDistance="18"/>
+                                <CubicAsymmetricVertex x="-22" y="18" rotation="2.2" inDistance="12" outDistance="10"/>
+                                <CubicAsymmetricVertex x="-44" y="10" rotation="-2.6" inDistance="8" outDistance="12"/>
+                                <CubicAsymmetricVertex x="-10" y="-10" rotation="-0.6" inDistance="10" outDistance="8"/>
+                            </PointsPath>
+                            <Fill name="F"><LinearGradient startX="-44" startY="14" endX="16" endY="-16" name="G"><GradientStop colorValue="FF4B6D59" position="0"/><GradientStop colorValue="FF2C4236" position="0.65"/><GradientStop colorValue="FF1A2920" position="1"/></LinearGradient></Fill>
+                            <Stroke thickness="2.2" name="S"><SolidColor colorValue="FFD8A85B" name="C"/></Stroke>
+                        </Shape>
+
+                        <!-- Short Tucked Neck -->
+                        <Shape y="-38" name="Neck" id="4:133"><Rectangle width="22" height="16" cornerRadiusTL="8" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><LinearGradient startX="0" startY="-8" endX="0" endY="8" name="G"><GradientStop colorValue="FFD4A37D" position="0"/><GradientStop colorValue="FFF1D0AE" position="1"/></LinearGradient></Fill></Shape>
+
+                        <!-- Full-Body Chibi Legs, Gold Anklets & Curved Nusantara Shoes -->
+                        <Node y="46" name="LegsGroup" id="4:121">
+                            <!-- Left Anklet & Curved Nusantara Shoe -->
+                            <Shape x="-18" y="34" name="AnkletL" id="4:134"><Rectangle width="14" height="5" cornerRadiusTL="2.5" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><LinearGradient startX="-7" startY="0" endX="7" endY="0" name="G"><GradientStop colorValue="FFFCE7BA" position="0"/><GradientStop colorValue="FFD8A85B" position="1"/></LinearGradient></Fill></Shape>
+                            <Shape x="-20" y="44" name="ShoeL" id="4:135">
+                                <PointsPath isClosed="true" name="ShoePath">
+                                    <CubicAsymmetricVertex x="8" y="-6" rotation="0" inDistance="4" outDistance="4"/>
+                                    <CubicAsymmetricVertex x="10" y="6" rotation="1.6" inDistance="4" outDistance="4"/>
+                                    <CubicAsymmetricVertex x="-14" y="7" rotation="3.14159" inDistance="8" outDistance="8"/>
+                                    <CubicAsymmetricVertex x="-24" y="-3" rotation="-1.3" inDistance="4" outDistance="5"/>
+                                    <CubicAsymmetricVertex x="-14" y="0" rotation="0.3" inDistance="5" outDistance="4"/>
+                                </PointsPath>
+                                <Fill name="F"><LinearGradient startX="-22" startY="-2" endX="10" endY="7" name="G"><GradientStop colorValue="FF5C3B28" position="0"/><GradientStop colorValue="FF382318" position="0.6"/><GradientStop colorValue="FF21140D" position="1"/></LinearGradient></Fill>
+                                <Stroke thickness="1.6" name="S"><SolidColor colorValue="FFD8A85B" name="C"/></Stroke>
+                            </Shape>
+                            <!-- Right Anklet & Curved Nusantara Shoe -->
+                            <Shape x="18" y="34" name="AnkletR" id="4:136"><Rectangle width="14" height="5" cornerRadiusTL="2.5" originX="0.5" originY="0.5" name="Path"/><Fill name="F"><LinearGradient startX="-7" startY="0" endX="7" endY="0" name="G"><GradientStop colorValue="FFFCE7BA" position="0"/><GradientStop colorValue="FFD8A85B" position="1"/></LinearGradient></Fill></Shape>
+                            <Shape x="20" y="44" name="ShoeR" id="4:137">
+                                <PointsPath isClosed="true" name="ShoePath">
+                                    <CubicAsymmetricVertex x="-8" y="-6" rotation="0" inDistance="4" outDistance="4"/>
+                                    <CubicAsymmetricVertex x="14" y="0" rotation="-0.3" inDistance="4" outDistance="5"/>
+                                    <CubicAsymmetricVertex x="24" y="-3" rotation="1.3" inDistance="5" outDistance="4"/>
+                                    <CubicAsymmetricVertex x="14" y="7" rotation="3.14159" inDistance="8" outDistance="8"/>
+                                    <CubicAsymmetricVertex x="-10" y="6" rotation="-1.6" inDistance="4" outDistance="4"/>
+                                </PointsPath>
+                                <Fill name="F"><LinearGradient startX="22" startY="-2" endX="-10" endY="7" name="G"><GradientStop colorValue="FF5C3B28" position="0"/><GradientStop colorValue="FF382318" position="0.6"/><GradientStop colorValue="FF21140D" position="1"/></LinearGradient></Fill>
+                                <Stroke thickness="1.6" name="S"><SolidColor colorValue="FFD8A85B" name="C"/></Stroke>
+                            </Shape>
+                            <!-- Puffed Dark-Brown Trousers -->
+                            <Shape x="-17" y="16" rotation="0.08" name="TrouserL" id="4:138">
+                                <Ellipse width="26" height="36" originX="0.5" originY="0.5" name="Path"/>
+                                <Fill name="F"><RadialGradient startX="-4" startY="-6" endX="12" endY="16" name="G"><GradientStop colorValue="FF4A3123" position="0"/><GradientStop colorValue="FF2D1B12" position="0.7"/><GradientStop colorValue="FF1A0F0A" position="1"/></RadialGradient></Fill>
+                            </Shape>
+                            <Shape x="17" y="16" rotation="-0.08" name="TrouserR" id="4:139">
+                                <Ellipse width="26" height="36" originX="0.5" originY="0.5" name="Path"/>
+                                <Fill name="F"><RadialGradient startX="-4" startY="-6" endX="12" endY="16" name="G"><GradientStop colorValue="FF4A3123" position="0"/><GradientStop colorValue="FF2D1B12" position="0.7"/><GradientStop colorValue="FF1A0F0A" position="1"/></RadialGradient></Fill>
+                            </Shape>
+                        </Node>
                     </Node>
                 </Node>
             </Node>
         </Node>
 
         <!-- 3. GROUND SHADOW -->
-        <Node x="250" y="446" name="ShadowGroup" id="4:100">
+        <Node x="250" y="428" name="ShadowGroup" id="4:100">
             <Shape name="CoreShadow" id="4:102"><Ellipse width="92" height="14" originX="0.5" originY="0.5" name="CoreShadowPath"/><Fill fillRule="clockwise" name="CoreShadowFill"><SolidColor colorValue="44492F22" name="CoreShadowColor"/><Feather strength="10" name="CoreShadowFeather"/></Fill></Shape>
             <Shape name="GroundShadow" id="4:101"><Ellipse width="164" height="30" originX="0.5" originY="0.5" name="ShadowPath"/><Fill fillRule="clockwise" name="ShadowFill"><SolidColor colorValue="38331F15" name="ShadowColor"/><Feather strength="22" name="ShadowFeather"/></Fill></Shape>
         </Node>
@@ -570,8 +768,8 @@
         <LinearAnimation duration="1" name="Pose_Happy" id="4:500">
             <KeyedObject objectId="4:112"><KeyedProperty propertyKey="14"><KeyFrameDouble value="0" interpolationType="linear"/></KeyedProperty><KeyedProperty propertyKey="15"><KeyFrameDouble value="0" interpolationType="linear"/></KeyedProperty><KeyedProperty propertyKey="16"><KeyFrameDouble value="1" interpolationType="linear"/></KeyedProperty><KeyedProperty propertyKey="17"><KeyFrameDouble value="1" interpolationType="linear"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="4:161"><KeyedProperty propertyKey="14"><KeyFrameDouble value="0" interpolationType="linear"/></KeyedProperty><KeyedProperty propertyKey="15"><KeyFrameDouble value="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
-            <KeyedObject objectId="4:140"><KeyedProperty propertyKey="15"><KeyFrameDouble value="0.12" interpolationType="linear"/></KeyedProperty></KeyedObject>
-            <KeyedObject objectId="4:150"><KeyedProperty propertyKey="15"><KeyFrameDouble value="-0.12" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="4:140"><KeyedProperty propertyKey="15"><KeyFrameDouble value="0.14" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="4:150"><KeyedProperty propertyKey="15"><KeyFrameDouble value="-0.14" interpolationType="linear"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="4:153"><KeyedProperty propertyKey="15"><KeyFrameDouble value="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="4:155"><KeyedProperty propertyKey="15"><KeyFrameDouble value="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="4:191"><KeyedProperty propertyKey="18"><KeyFrameDouble value="1" interpolationType="linear"/></KeyedProperty></KeyedObject>
@@ -592,8 +790,8 @@
         <LinearAnimation duration="1" name="Pose_Curious" id="4:501">
             <KeyedObject objectId="4:112"><KeyedProperty propertyKey="14"><KeyFrameDouble value="-2" interpolationType="linear"/></KeyedProperty><KeyedProperty propertyKey="15"><KeyFrameDouble value="-0.03" interpolationType="linear"/></KeyedProperty><KeyedProperty propertyKey="16"><KeyFrameDouble value="1" interpolationType="linear"/></KeyedProperty><KeyedProperty propertyKey="17"><KeyFrameDouble value="1" interpolationType="linear"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="4:161"><KeyedProperty propertyKey="14"><KeyFrameDouble value="-2" interpolationType="linear"/></KeyedProperty><KeyedProperty propertyKey="15"><KeyFrameDouble value="-0.11" interpolationType="linear"/></KeyedProperty></KeyedObject>
-            <KeyedObject objectId="4:140"><KeyedProperty propertyKey="15"><KeyFrameDouble value="0.20" interpolationType="linear"/></KeyedProperty></KeyedObject>
-            <KeyedObject objectId="4:150"><KeyedProperty propertyKey="15"><KeyFrameDouble value="-0.20" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="4:140"><KeyedProperty propertyKey="15"><KeyFrameDouble value="0.22" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="4:150"><KeyedProperty propertyKey="15"><KeyFrameDouble value="-0.22" interpolationType="linear"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="4:153"><KeyedProperty propertyKey="15"><KeyFrameDouble value="0.15" interpolationType="linear"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="4:155"><KeyedProperty propertyKey="15"><KeyFrameDouble value="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="4:191"><KeyedProperty propertyKey="18"><KeyFrameDouble value="1" interpolationType="linear"/></KeyedProperty></KeyedObject>
@@ -610,14 +808,14 @@
             <KeyedObject objectId="4:250"><KeyedProperty propertyKey="296"><KeyFrameId value="4:252"/></KeyedProperty></KeyedObject>
         </LinearAnimation>
 
-        <!-- 2: THINKING — Focused gaze, thoughtful brow, hand near chin -->
+        <!-- 2: THINKING — Focused gaze, thoughtful brow, hand resting on chin -->
         <LinearAnimation duration="1" name="Pose_Thinking" id="4:502">
             <KeyedObject objectId="4:112"><KeyedProperty propertyKey="14"><KeyFrameDouble value="2" interpolationType="linear"/></KeyedProperty><KeyedProperty propertyKey="15"><KeyFrameDouble value="0.02" interpolationType="linear"/></KeyedProperty><KeyedProperty propertyKey="16"><KeyFrameDouble value="1" interpolationType="linear"/></KeyedProperty><KeyedProperty propertyKey="17"><KeyFrameDouble value="1" interpolationType="linear"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="4:161"><KeyedProperty propertyKey="14"><KeyFrameDouble value="0" interpolationType="linear"/></KeyedProperty><KeyedProperty propertyKey="15"><KeyFrameDouble value="0.06" interpolationType="linear"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="4:140"><KeyedProperty propertyKey="15"><KeyFrameDouble value="0.06" interpolationType="linear"/></KeyedProperty></KeyedObject>
-            <KeyedObject objectId="4:150"><KeyedProperty propertyKey="15"><KeyFrameDouble value="0.05" interpolationType="linear"/></KeyedProperty></KeyedObject>
-            <KeyedObject objectId="4:153"><KeyedProperty propertyKey="15"><KeyFrameDouble value="2.52" interpolationType="linear"/></KeyedProperty></KeyedObject>
-            <KeyedObject objectId="4:155"><KeyedProperty propertyKey="15"><KeyFrameDouble value="0.18" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="4:150"><KeyedProperty propertyKey="15"><KeyFrameDouble value="-0.08" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="4:153"><KeyedProperty propertyKey="15"><KeyFrameDouble value="2.55" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="4:155"><KeyedProperty propertyKey="15"><KeyFrameDouble value="0.22" interpolationType="linear"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="4:191"><KeyedProperty propertyKey="18"><KeyFrameDouble value="1" interpolationType="linear"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="4:230"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="4:193"><KeyedProperty propertyKey="16"><KeyFrameDouble value="1" interpolationType="linear"/></KeyedProperty><KeyedProperty propertyKey="17"><KeyFrameDouble value="0.96" interpolationType="linear"/></KeyedProperty></KeyedObject>
@@ -642,7 +840,7 @@
             <KeyedObject objectId="4:155"><KeyedProperty propertyKey="15"><KeyFrameDouble value="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="4:191"><KeyedProperty propertyKey="18"><KeyFrameDouble value="1" interpolationType="linear"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="4:230"><KeyedProperty propertyKey="18"><KeyFrameDouble value="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
-            <KeyedObject objectId="4:193"><KeyedProperty propertyKey="16"><KeyFrameDouble value="1.15" interpolationType="linear"/></KeyedProperty><KeyedProperty propertyKey="17"><KeyFrameDouble value="1.18" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="4:193"><KeyedProperty propertyKey="16"><KeyFrameDouble value="1.14" interpolationType="linear"/></KeyedProperty><KeyedProperty propertyKey="17"><KeyFrameDouble value="1.16" interpolationType="linear"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="4:212"><KeyedProperty propertyKey="13"><KeyFrameDouble value="0" interpolationType="linear"/></KeyedProperty><KeyedProperty propertyKey="14"><KeyFrameDouble value="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="4:227"><KeyedProperty propertyKey="13"><KeyFrameDouble value="0" interpolationType="linear"/></KeyedProperty><KeyedProperty propertyKey="14"><KeyFrameDouble value="0" interpolationType="linear"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="4:210"><KeyedProperty propertyKey="14"><KeyFrameDouble value="-44" interpolationType="linear"/></KeyedProperty></KeyedObject>
@@ -700,7 +898,7 @@
             <KeyedObject objectId="4:250"><KeyedProperty propertyKey="296"><KeyFrameId value="4:256"/></KeyedProperty></KeyedObject>
         </LinearAnimation>
 
-        <!-- 6: SLEEPY — Half-closed eyes, relaxed face -->
+        <!-- 6: SLEEPY — Half-closed eyes, peaceful face -->
         <LinearAnimation duration="1" name="Pose_Sleepy" id="4:506">
             <KeyedObject objectId="4:112"><KeyedProperty propertyKey="14"><KeyFrameDouble value="8" interpolationType="linear"/></KeyedProperty><KeyedProperty propertyKey="15"><KeyFrameDouble value="0.02" interpolationType="linear"/></KeyedProperty><KeyedProperty propertyKey="16"><KeyFrameDouble value="1" interpolationType="linear"/></KeyedProperty><KeyedProperty propertyKey="17"><KeyFrameDouble value="0.98" interpolationType="linear"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="4:161"><KeyedProperty propertyKey="14"><KeyFrameDouble value="4" interpolationType="linear"/></KeyedProperty><KeyedProperty propertyKey="15"><KeyFrameDouble value="-0.06" interpolationType="linear"/></KeyedProperty></KeyedObject>
@@ -744,17 +942,17 @@
             <KeyedObject objectId="4:250"><KeyedProperty propertyKey="296"><KeyFrameId value="4:258"/></KeyedProperty></KeyedObject>
         </LinearAnimation>
 
-        <!-- 8: GREETING — Welcoming expression, cheerful cheek-lifted eyes, open friendly smile & waving hand -->
+        <!-- 8: GREETING — Welcoming expression, open welcoming hand gesture -->
         <LinearAnimation duration="48" loopValue="loop" name="Pose_Greeting" id="4:508">
             <KeyedObject objectId="4:112"><KeyedProperty propertyKey="14"><KeyFrameDouble value="-3" interpolationType="linear"/></KeyedProperty><KeyedProperty propertyKey="15"><KeyFrameDouble value="-0.03" interpolationType="linear"/></KeyedProperty><KeyedProperty propertyKey="16"><KeyFrameDouble value="1" interpolationType="linear"/></KeyedProperty><KeyedProperty propertyKey="17"><KeyFrameDouble value="1" interpolationType="linear"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="4:161"><KeyedProperty propertyKey="14"><KeyFrameDouble value="-2" interpolationType="linear"/></KeyedProperty><KeyedProperty propertyKey="15"><KeyFrameDouble value="-0.06" interpolationType="linear"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="4:140"><KeyedProperty propertyKey="15"><KeyFrameDouble value="0.16" interpolationType="linear"/></KeyedProperty></KeyedObject>
-            <KeyedObject objectId="4:150"><KeyedProperty propertyKey="15"><KeyFrameDouble value="-1.45" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="4:150"><KeyedProperty propertyKey="15"><KeyFrameDouble value="-1.40" interpolationType="linear"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="4:153">
                 <KeyedProperty propertyKey="15">
-                    <KeyFrameDouble value="-0.75" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
-                    <KeyFrameDouble value="-1.35" frame="24" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
-                    <KeyFrameDouble value="-0.75" frame="48" interpolationType="linear"/>
+                    <KeyFrameDouble value="-0.70" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-1.25" frame="24" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble value="-0.70" frame="48" interpolationType="linear"/>
                 </KeyedProperty>
             </KeyedObject>
             <KeyedObject objectId="4:155">
@@ -771,7 +969,6 @@
             <KeyedObject objectId="4:227"><KeyedProperty propertyKey="13"><KeyFrameDouble value="0" interpolationType="linear"/></KeyedProperty><KeyedProperty propertyKey="14"><KeyFrameDouble value="-1" interpolationType="linear"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="4:210"><KeyedProperty propertyKey="14"><KeyFrameDouble value="-44" interpolationType="linear"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="4:225"><KeyedProperty propertyKey="14"><KeyFrameDouble value="-44" interpolationType="linear"/></KeyedProperty></KeyedObject>
-            <!-- Cheerful smiling lower-cheek lift distinguishes Greeting eyes from Happy! -->
             <KeyedObject objectId="4:211"><KeyedProperty propertyKey="14"><KeyFrameDouble value="34" interpolationType="linear"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="4:226"><KeyedProperty propertyKey="14"><KeyFrameDouble value="34" interpolationType="linear"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="4:240"><KeyedProperty propertyKey="14"><KeyFrameDouble value="-39" interpolationType="linear"/></KeyedProperty><KeyedProperty propertyKey="15"><KeyFrameDouble value="-0.14" interpolationType="linear"/></KeyedProperty></KeyedObject>
@@ -821,12 +1018,12 @@
             <KeyedObject objectId="4:190"><KeyedProperty propertyKey="14"><KeyFrameDouble value="-7" frame="0" interpolationType="linear"/><KeyFrameDouble value="3" frame="60" interpolationType="linear"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="4:205"><KeyedProperty propertyKey="14"><KeyFrameDouble value="-8" frame="0" interpolationType="linear"/><KeyFrameDouble value="8" frame="60" interpolationType="linear"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="4:220"><KeyedProperty propertyKey="14"><KeyFrameDouble value="-8" frame="0" interpolationType="linear"/><KeyFrameDouble value="8" frame="60" interpolationType="linear"/></KeyedProperty></KeyedObject>
-            <KeyedObject objectId="4:170"><KeyedProperty propertyKey="14"><KeyFrameDouble value="-65" frame="0" interpolationType="linear"/><KeyFrameDouble value="-71" frame="60" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="4:170"><KeyedProperty propertyKey="14"><KeyFrameDouble value="-63" frame="0" interpolationType="linear"/><KeyFrameDouble value="-69" frame="60" interpolationType="linear"/></KeyedProperty></KeyedObject>
         </LinearAnimation>
 
         <!-- AMBIENT LAYERS -->
         <LinearAnimation duration="180" loopValue="loop" name="Idle_Float" id="4:512">
-            <KeyedObject objectId="4:110"><KeyedProperty propertyKey="14"><KeyFrameDouble value="268" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="258" frame="90" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="268" frame="180" interpolationType="linear"/></KeyedProperty></KeyedObject>
+            <KeyedObject objectId="4:110"><KeyedProperty propertyKey="14"><KeyFrameDouble value="246" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="236" frame="90" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="246" frame="180" interpolationType="linear"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="4:100"><KeyedProperty propertyKey="16"><KeyFrameDouble value="1" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.90" frame="90" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="180" interpolationType="linear"/></KeyedProperty><KeyedProperty propertyKey="18"><KeyFrameDouble value="1" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.72" frame="90" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1" frame="180" interpolationType="linear"/></KeyedProperty></KeyedObject>
         </LinearAnimation>
 
@@ -841,7 +1038,7 @@
             <KeyedObject objectId="4:250"><KeyedProperty propertyKey="296"><KeyFrameId value="4:259"/></KeyedProperty></KeyedObject>
             <KeyedObject objectId="4:259">
                 <KeyedProperty propertyKey="16"><KeyFrameDouble value="0.72" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1.15" frame="8" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.80" frame="17" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1.06" frame="25" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.72" frame="34" interpolationType="linear"/></KeyedProperty>
-                <KeyedProperty propertyKey="17"><KeyFrameDouble value="0.28" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1.10" frame="8" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.42" frame="17" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1.22" frame="25" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.28" frame="34" interpolationType="linear"/></KeyedProperty>
+                <KeyedProperty propertyKey="17"><KeyFrameDouble value="0.28" frame="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1.10" frame="8" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.42" frame="17" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="1.08" frame="25" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble><KeyFrameDouble value="0.28" frame="34" interpolationType="linear"/></KeyedProperty>
             </KeyedObject>
         </LinearAnimation>
     </Artboard>

@@ -27,6 +27,22 @@
    - **Tahap 1 (Base Primitives shadcn):** Setiap pembuatan atau penambahan komponen UI **WAJIB** merujuk pada skill `agent-skills/.agents/plugins/skills/shadcn/SKILL.md` (menggunakan CLI `npx shadcn@latest add <component>` atau registry/composition rules). Komponen mentah ini disimpan di `src/components/ui/`.
    - **Tahap 2 (Refinement Nusantara & Apple HIG):** Komponen dasar dari `src/components/ui/` kemudian di-refine ke `src/components/refined/` atau fitur spesifik agar selaras dengan `DESIGN.md` (palet Nusantara Romanticism: Forest Ink, Soft Ivory, Terracotta, Antique Gold, Sage Mist, Warm Parchment; tipografi Cormorant Garamond, Geist Mono, Manrope; serta motion physics Apple HIG). Dilarang membuat custom HTML mentah/styled div jika primitive shadcn sudah tersedia.
 
+### Prinsip Desain: SOLID, KISS, SoC, dan DRY
+
+Terapkan prinsip berikut saat menulis, mengubah, dan me-review kode. Gunakan bersama YAGNI: abstraksi harus menjawab kebutuhan nyata, bukan sekadar memenuhi pola desain.
+
+- **SOLID**, disesuaikan untuk fungsi, hooks, dan komponen React/TypeScript:
+  - **S (Single Responsibility):** Satu modul memiliki satu tanggung jawab kohesif dan alasan utama untuk berubah. Pisahkan tanggung jawab yang berubah secara independen, bukan setiap fungsi ke file baru.
+  - **O (Open/Closed):** Untuk variasi yang sudah dibutuhkan, utamakan komposisi dan kontrak yang jelas agar perilaku dapat diperluas tanpa mengubah logika inti yang stabil. Buat titik ekstensi hanya ketika ada kebutuhan konkret.
+  - **L (Liskov Substitution):** Implementasi pengganti harus mempertahankan kontrak input, output, dan perilaku yang diharapkan pemanggil, termasuk error. Jangan memperketat prasyarat atau melemahkan jaminan hasil.
+  - **I (Interface Segregation):** Buat props dan tipe kontrak terfokus pada kebutuhan konsumennya. Konsumen tidak wajib menerima dependensi atau metode yang tidak dipakai.
+  - **D (Dependency Inversion):** Logika domain bergantung pada kontrak yang dibutuhkannya, bukan detail HTTP, storage, atau UI. Jika perlu memisahkan efek samping, gunakan parameter fungsi atau adapter kecil pada batas tersebut, tanpa mewajibkan framework dependency injection.
+- **KISS (Keep It Simple, Stupid):** Pilih alur paling sederhana yang tetap benar dan mudah dibaca. Utamakan stdlib, fitur native, dan dependensi yang sudah tersedia. Kesederhanaan tidak boleh menghilangkan validasi, penanganan error, keamanan, atau aksesibilitas.
+- **SoC (Separation of Concerns):** Pisahkan rendering/interaksi UI, aturan domain, dan akses data berdasarkan alasan perubahannya. Ikuti struktur proyek: komponen untuk UI, hooks untuk perilaku React, services untuk integrasi eksternal. Pertahankan logika spesifik fitur di fitur pemiliknya, dan kelompokkan kode terkait tanpa menambah layer pass-through.
+- **DRY (Don't Repeat Yourself):** Simpan setiap aturan bisnis, kontrak, dan konfigurasi dalam satu sumber kebenaran. Gunakan kembali helper atau primitive yang sudah ada. Ekstrak duplikasi jika mewakili pengetahuan yang sama dan harus berubah bersama, bukan hanya karena bentuk kodenya mirip.
+
+**Gerbang review:** Pastikan tanggung jawab jelas, kontrak substitusi tetap valid, dependensi sesuai batas modul, serta tidak ada duplikasi pengetahuan atau abstraksi tanpa kebutuhan nyata. Jika penerapan prinsip menambah kompleksitas tanpa manfaat konkret, pilih solusi lebih sederhana yang tetap menjaga kontrak.
+
 ---
 
 ## 2. Intent → Skill Mapping (Katalog Pemetaan)
@@ -37,7 +53,7 @@ Sebelum memulai tugas, cocokkan kebutuhan dengan alur skill berikut:
 |---|---|---|
 | **Spesifikasi & Scope** | Fitur baru, perubahan alur, kebutuhan belum jelas | `agent-skills/skills/spec-driven-development/SKILL.md`<br>`agent-skills/skills/interview-me/SKILL.md` |
 | **Perencanaan** | Breakdown fitur besar, checklist, roadmap | `agent-skills/skills/planning-and-task-breakdown/SKILL.md` |
-| **Frontend & UI** | Komponen React, Tailwind v4, Layout, Aksesibilitas, Motion | `agent-skills/.agents/plugins/skills/shadcn/SKILL.md`<br>`agent-skills/skills/frontend-ui-engineering/SKILL.md` |
+| **Frontend & UI** | Komponen React, Tailwind v4, Layout, Aksesibilitas, Motion, Unslop/Polish UI | `agent-skills/.agents/plugins/skills/shadcn/SKILL.md`<br>`agent-skills/skills/frontend-ui-engineering/SKILL.md`<br>`agent-skills/skills/unslop/SKILL.md` |
 | **Koding & Refactor** | Implementasi kode multi-file, slice bertahap | `agent-skills/skills/incremental-implementation/SKILL.md`<br>`agent-skills/skills/source-driven-development/SKILL.md` |
 | **Testing** | Menulis unit test, integrasi, browser check | `agent-skills/skills/test-driven-development/SKILL.md`<br>`agent-skills/skills/browser-testing-with-devtools/SKILL.md` |
 | **Investigasi / Bug** | Error, build gagal, unexpected behavior, regress | `agent-skills/skills/debugging-and-error-recovery/SKILL.md` |
