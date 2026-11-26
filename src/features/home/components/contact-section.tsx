@@ -1,7 +1,7 @@
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { PageContainer } from "@/components/layout"
-import { BodyCopy, EditorialLabel, SectionHeading } from "@/components/refined"
+import { BodyCopy, SectionHeading } from "@/components/refined"
 import { useLocale } from "@/components/providers/locale-provider"
 import { EmailSwipeComposer } from "@/features/about/components/contact-form"
 import { cn } from "@/lib/utils"
@@ -120,10 +120,10 @@ export function ContactSection() {
                     shouldReduceMotion
                       ? undefined
                       : {
-                          y: isActive ? -10 : 0,
-                          rotate: isActive ? 0 : person.tiltDeg,
-                          scale: isActive ? 1.04 : 1,
-                        }
+                        y: isActive ? -10 : 0,
+                        rotate: isActive ? 0 : person.tiltDeg,
+                        scale: isActive ? 1.04 : 1,
+                      }
                   }
                   transition={{
                     duration: shouldReduceMotion ? 0 : 0.24,
@@ -168,30 +168,39 @@ export function ContactSection() {
             })}
           </div>
 
-          <p className="mb-8 font-mono text-xs text-foreground/65">
-            {isId
-              ? "Arahkan kursor atau klik kartu untuk membaca testimoni"
-              : "Hover or click a card to read their testimonial"}
-          </p>
+          {/* Epilogue CTA Banner with Raden Saleh Landscape Backdrop */}
+          <div className="relative w-full overflow-hidden rounded-3xl border border-border/60 px-6 py-12 shadow-sm sm:px-10 sm:py-16 mt-8">
+            <img
+              src="/Raden_Sarief_Bustaman_Saleh_-_Javanese_Landscape_with_Gunung_Merapi_and_Horseman_(ca._1867).jpg"
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              className="pointer-events-none absolute inset-0 size-full scale-[1.03] object-cover object-center blur-[2px]"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-soft-ivory/65 via-soft-ivory/78 to-soft-ivory/88 dark:from-deep-charcoal/68 dark:via-deep-charcoal/80 dark:to-deep-charcoal/90"
+            />
 
-          {/* Centered Contact Headline + Subhead */}
-          <div className="mb-8 flex max-w-2xl flex-col items-center gap-3">
-            <EditorialLabel accent="terracotta">
-              {isId ? "Epilog — Berkolaborasi" : "Epilogue — Build Together"}
-            </EditorialLabel>
-            <SectionHeading as="h2" id="contact-epilogue-heading">
-              {isId ? "Dibangun untuk Kolaborasi" : "Built with People in Mind"}
-            </SectionHeading>
-            <BodyCopy className="text-foreground/85">
-              {isId
-                ? "Tertarik mendiskusikan peran rekayasa, arsitektur sistem, atau proyek bermakna? Geser bilah di bawah untuk menulis email langsung."
-                : "Interested in discussing engineering leadership, system architecture, or meaningful products? Slide below to start a direct email."}
-            </BodyCopy>
-          </div>
+            <div className="relative z-10 flex w-full flex-col items-center text-center">
+              {/* Centered Contact Headline + Subhead */}
+              <div className="mb-8 flex max-w-2xl flex-col items-center gap-3">
+                <SectionHeading as="h2" id="contact-epilogue-heading">
+                  {isId ? "Dibangun untuk Kolaborasi" : "Built with People in Mind"}
+                </SectionHeading>
+                <BodyCopy className="text-foreground/85">
+                  {isId
+                    ? "Tertarik mendiskusikan peran rekayasa, arsitektur sistem, atau proyek bermakna? Geser bilah di bawah untuk langsung mengirim email."
+                    : "Interested in discussing engineering leadership, system architecture, or meaningful products? Slide below to open an email directly."}
+                </BodyCopy>
+              </div>
 
-          {/* Apple-Style Swipe CTA -> Email Composer */}
-          <div className="w-full text-left">
-            <EmailSwipeComposer align="center" />
+              {/* Apple-Style Swipe CTA -> Direct Email */}
+              <div className="w-full text-left">
+                <EmailSwipeComposer align="center" />
+              </div>
+            </div>
           </div>
         </div>
       </PageContainer>

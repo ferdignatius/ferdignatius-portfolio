@@ -1,0 +1,267 @@
+<Rive version="1" kind="fragment">
+    <!-- ======================================================================
+         The Living Archipelago — Wira-Styled Nusantara Ocean Motion Graphic
+         Artboard: 1440x220 (scalable infinitely to 4K/8K vector crispness)
+         Palette matches Wira:
+           Ink:        #4B3524 (FF4B3524)
+           Cream Foam: #FCF7EB (FFFCF7EB)
+           Gold Glint: #D7A455 (FFD7A455) / #ECD19B (FFECD19B)
+           Ocean/Ink:  #4D6D7A -> #33515D -> #2C4236 -> #1F342E
+         ====================================================================== -->
+    <Artboard defaultStateMachineId="0:7" clip="true" styleId="0:5" width="1440" height="220" name="Ocean" id="0:2">
+        <LayoutComponentStyle name="Artboard Style" id="0:5"/>
+
+        <!-- 1. FRONTMOST: Wira-style Floating Sparkle Glints -->
+        <Node x="480" y="92" name="SparkleLeft" id="0:50">
+            <Shape name="SparkleShape" id="0:51">
+                <PointsPath isClosed="true" name="SparklePath">
+                    <StraightVertex x="0" y="-8"/>
+                    <StraightVertex x="2.6" y="-2.6"/>
+                    <StraightVertex x="8" y="0"/>
+                    <StraightVertex x="2.6" y="2.6"/>
+                    <StraightVertex x="0" y="8"/>
+                    <StraightVertex x="-2.6" y="2.6"/>
+                    <StraightVertex x="-8" y="0"/>
+                    <StraightVertex x="-2.6" y="-2.6"/>
+                </PointsPath>
+                <Fill name="F"><SolidColor colorValue="FFD7A455" name="C"/></Fill>
+                <Stroke thickness="2.4" cap="round" join="round" name="S"><SolidColor colorValue="FF4B3524" name="C"/></Stroke>
+            </Shape>
+        </Node>
+        <Node x="980" y="84" name="SparkleRight" id="0:52">
+            <Shape name="SparkleShapeR" id="0:53">
+                <PointsPath isClosed="true" name="SparklePathR">
+                    <StraightVertex x="0" y="-6.5"/>
+                    <StraightVertex x="2" y="-2"/>
+                    <StraightVertex x="6.5" y="0"/>
+                    <StraightVertex x="2" y="2"/>
+                    <StraightVertex x="0" y="6.5"/>
+                    <StraightVertex x="-2" y="2"/>
+                    <StraightVertex x="-6.5" y="0"/>
+                    <StraightVertex x="-2" y="-2"/>
+                </PointsPath>
+                <Fill name="F"><SolidColor colorValue="FFFCF7EB" name="C"/></Fill>
+                <Stroke thickness="2.4" cap="round" join="round" name="S"><SolidColor colorValue="FF4B3524" name="C"/></Stroke>
+            </Shape>
+        </Node>
+
+        <!-- 2. FOREGROUND: Forest-Ocean Tide (anchors into #1F342E footer body) -->
+        <Node x="0" y="0" name="FrontWaveGroup" id="0:40">
+            <Shape name="FrontGoldCrest1" id="0:42">
+                <PointsPath isClosed="false" name="FrontGoldCrest1Path">
+                    <CubicMirroredVertex x="275" y="136" rotation="0" distance="45"/>
+                    <CubicMirroredVertex x="360" y="133" rotation="0" distance="45"/>
+                    <CubicMirroredVertex x="445" y="137" rotation="0" distance="45"/>
+                </PointsPath>
+                <Stroke thickness="3" cap="round" join="round" name="S"><SolidColor colorValue="FFD7A455" name="C"/></Stroke>
+            </Shape>
+            <Shape name="FrontGoldCrest1Tile" id="0:43">
+                <PointsPath isClosed="false" name="FrontGoldCrest1TilePath">
+                    <CubicMirroredVertex x="1715" y="136" rotation="0" distance="45"/>
+                    <CubicMirroredVertex x="1800" y="133" rotation="0" distance="45"/>
+                    <CubicMirroredVertex x="1885" y="137" rotation="0" distance="45"/>
+                </PointsPath>
+                <Stroke thickness="3" cap="round" join="round" name="S"><SolidColor colorValue="FFD7A455" name="C"/></Stroke>
+            </Shape>
+            <Shape name="FrontCreamCrest2" id="0:44">
+                <PointsPath isClosed="false" name="FrontCreamCrest2Path">
+                    <CubicMirroredVertex x="995" y="140" rotation="0" distance="45"/>
+                    <CubicMirroredVertex x="1080" y="137" rotation="0" distance="45"/>
+                    <CubicMirroredVertex x="1165" y="141" rotation="0" distance="45"/>
+                </PointsPath>
+                <Stroke thickness="3" cap="round" join="round" name="S"><SolidColor colorValue="FFFCF7EB" name="C"/></Stroke>
+            </Shape>
+            <Shape name="FrontCreamCrest2Tile" id="0:45">
+                <PointsPath isClosed="false" name="FrontCreamCrest2TilePath">
+                    <CubicMirroredVertex x="2435" y="140" rotation="0" distance="45"/>
+                    <CubicMirroredVertex x="2520" y="137" rotation="0" distance="45"/>
+                    <CubicMirroredVertex x="2605" y="141" rotation="0" distance="45"/>
+                </PointsPath>
+                <Stroke thickness="3" cap="round" join="round" name="S"><SolidColor colorValue="FFFCF7EB" name="C"/></Stroke>
+            </Shape>
+            <Shape name="FrontWaveFill" id="0:41">
+                <PointsPath isClosed="true" name="FrontWavePath">
+                    <CubicMirroredVertex x="0" y="148" rotation="0" distance="105"/>
+                    <CubicMirroredVertex x="360" y="128" rotation="0" distance="105"/>
+                    <CubicMirroredVertex x="720" y="156" rotation="0" distance="105"/>
+                    <CubicMirroredVertex x="1080" y="132" rotation="0" distance="105"/>
+                    <CubicMirroredVertex x="1440" y="148" rotation="0" distance="105"/>
+                    <CubicMirroredVertex x="1800" y="128" rotation="0" distance="105"/>
+                    <CubicMirroredVertex x="2160" y="156" rotation="0" distance="105"/>
+                    <CubicMirroredVertex x="2520" y="132" rotation="0" distance="105"/>
+                    <CubicMirroredVertex x="2880" y="148" rotation="0" distance="105"/>
+                    <StraightVertex x="2880" y="230"/>
+                    <StraightVertex x="0" y="230"/>
+                </PointsPath>
+                <Fill name="F">
+                    <LinearGradient startX="0" startY="128" endX="0" endY="220" name="FrontGrad">
+                        <GradientStop colorValue="FF2C4236" position="0"/>
+                        <GradientStop colorValue="FF1F342E" position="0.82"/>
+                    </LinearGradient>
+                </Fill>
+                <Stroke thickness="3.6" cap="round" join="round" name="S"><SolidColor colorValue="FF4B3524" name="C"/></Stroke>
+            </Shape>
+        </Node>
+
+        <!-- 3. MIDGROUND: Ocean Slate Current -->
+        <Node x="-1440" y="0" name="MidWaveGroup" id="0:30">
+            <Shape name="MidFoamLeft" id="0:32">
+                <PointsPath isClosed="false" name="MidFoamLeftPath">
+                    <CubicMirroredVertex x="610" y="105" rotation="0" distance="55"/>
+                    <CubicMirroredVertex x="720" y="101" rotation="0" distance="55"/>
+                    <CubicMirroredVertex x="830" y="106" rotation="0" distance="55"/>
+                </PointsPath>
+                <Stroke thickness="3" cap="round" join="round" name="S"><SolidColor colorValue="FFFCF7EB" name="C"/></Stroke>
+            </Shape>
+            <Shape name="MidFoamLeftTile" id="0:33">
+                <PointsPath isClosed="false" name="MidFoamLeftTilePath">
+                    <CubicMirroredVertex x="2050" y="105" rotation="0" distance="55"/>
+                    <CubicMirroredVertex x="2160" y="101" rotation="0" distance="55"/>
+                    <CubicMirroredVertex x="2270" y="106" rotation="0" distance="55"/>
+                </PointsPath>
+                <Stroke thickness="3" cap="round" join="round" name="S"><SolidColor colorValue="FFFCF7EB" name="C"/></Stroke>
+            </Shape>
+            <Shape name="MidWaveFill" id="0:31">
+                <PointsPath isClosed="true" name="MidWavePath">
+                    <CubicMirroredVertex x="0" y="108" rotation="0" distance="115"/>
+                    <CubicMirroredVertex x="360" y="130" rotation="0" distance="115"/>
+                    <CubicMirroredVertex x="720" y="96" rotation="0" distance="115"/>
+                    <CubicMirroredVertex x="1080" y="128" rotation="0" distance="115"/>
+                    <CubicMirroredVertex x="1440" y="108" rotation="0" distance="115"/>
+                    <CubicMirroredVertex x="1800" y="130" rotation="0" distance="115"/>
+                    <CubicMirroredVertex x="2160" y="96" rotation="0" distance="115"/>
+                    <CubicMirroredVertex x="2520" y="128" rotation="0" distance="115"/>
+                    <CubicMirroredVertex x="2880" y="108" rotation="0" distance="115"/>
+                    <StraightVertex x="2880" y="230"/>
+                    <StraightVertex x="0" y="230"/>
+                </PointsPath>
+                <Fill name="F"><SolidColor colorValue="FF33515D" name="C"/></Fill>
+                <Stroke thickness="3.4" cap="round" join="round" name="S"><SolidColor colorValue="FF4B3524" name="C"/></Stroke>
+            </Shape>
+        </Node>
+
+        <!-- 4. BACKMOST: Distant Translucent Swell -->
+        <Node x="0" y="0" name="BackWaveGroup" id="0:20">
+            <Shape name="BackWaveGlint" id="0:22">
+                <PointsPath isClosed="false" name="BackGlintPath">
+                    <CubicMirroredVertex x="220" y="64" rotation="0" distance="65"/>
+                    <CubicMirroredVertex x="360" y="59" rotation="0" distance="65"/>
+                    <CubicMirroredVertex x="500" y="65" rotation="0" distance="65"/>
+                </PointsPath>
+                <Stroke thickness="2.6" cap="round" join="round" name="S"><SolidColor colorValue="CCECD19B" name="C"/></Stroke>
+            </Shape>
+            <Shape name="BackWaveGlintTile" id="0:23">
+                <PointsPath isClosed="false" name="BackGlintTilePath">
+                    <CubicMirroredVertex x="1660" y="64" rotation="0" distance="65"/>
+                    <CubicMirroredVertex x="1800" y="59" rotation="0" distance="65"/>
+                    <CubicMirroredVertex x="1940" y="65" rotation="0" distance="65"/>
+                </PointsPath>
+                <Stroke thickness="2.6" cap="round" join="round" name="S"><SolidColor colorValue="CCECD19B" name="C"/></Stroke>
+            </Shape>
+            <Shape name="BackWaveFill" id="0:21">
+                <PointsPath isClosed="true" name="BackWavePath">
+                    <CubicMirroredVertex x="0" y="74" rotation="0" distance="110"/>
+                    <CubicMirroredVertex x="360" y="54" rotation="0" distance="110"/>
+                    <CubicMirroredVertex x="720" y="78" rotation="0" distance="110"/>
+                    <CubicMirroredVertex x="1080" y="52" rotation="0" distance="110"/>
+                    <CubicMirroredVertex x="1440" y="74" rotation="0" distance="110"/>
+                    <CubicMirroredVertex x="1800" y="54" rotation="0" distance="110"/>
+                    <CubicMirroredVertex x="2160" y="78" rotation="0" distance="110"/>
+                    <CubicMirroredVertex x="2520" y="52" rotation="0" distance="110"/>
+                    <CubicMirroredVertex x="2880" y="74" rotation="0" distance="110"/>
+                    <StraightVertex x="2880" y="230"/>
+                    <StraightVertex x="0" y="230"/>
+                </PointsPath>
+                <Fill name="F"><SolidColor colorValue="CC4D6D7A" name="C"/></Fill>
+                <Stroke thickness="3" cap="round" join="round" name="S"><SolidColor colorValue="FF4B3524" name="C"/></Stroke>
+            </Shape>
+        </Node>
+
+        <!-- Transparent top sky/page blend -->
+        <Shape name="TransparentBackdrop" id="0:10">
+            <Rectangle width="1440" height="220" originX="0" originY="0" name="BgRect"/>
+            <Fill name="BgFill"><SolidColor colorValue="00000000" name="Clear"/></Fill>
+        </Shape>
+
+        <!-- STATE MACHINE -->
+        <StateMachine name="OceanSM" id="0:7">
+            <StateMachineLayer name="LoopLayer" id="0:8">
+                <AnyState x="200" y="-120"/>
+                <ExitState x="400" y="-120"/>
+                <EntryState>
+                    <StateTransition stateToId="0:12"/>
+                </EntryState>
+                <AnimationState x="200" animationId="0:6" id="0:12"/>
+            </StateMachineLayer>
+        </StateMachine>
+
+        <!-- SEAMLESS 12s (720 frames @ 60fps) MOTION GRAPHIC LOOP -->
+        <LinearAnimation duration="720" loopValue="loop" name="OceanLoop" id="0:6">
+            <!-- BackWave: 0 -> -1440px -->
+            <KeyedObject objectId="0:20">
+                <KeyedProperty propertyKey="13">
+                    <KeyFrameDouble frame="0" value="0" interpolationType="linear"/>
+                    <KeyFrameDouble frame="720" value="-1440" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+
+            <!-- MidWave: -1440 -> 0px + gentle heave -->
+            <KeyedObject objectId="0:30">
+                <KeyedProperty propertyKey="13">
+                    <KeyFrameDouble frame="0" value="-1440" interpolationType="linear"/>
+                    <KeyFrameDouble frame="720" value="0" interpolationType="linear"/>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="180" value="-4" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="360" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="540" value="3.5" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="720" value="0" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+
+            <!-- FrontWave: 2x speed (0 -> -1440 twice in 720 frames) + gentle heave -->
+            <KeyedObject objectId="0:40">
+                <KeyedProperty propertyKey="13">
+                    <KeyFrameDouble frame="0" value="0" interpolationType="linear"/>
+                    <KeyFrameDouble frame="359" value="-1436" interpolationType="hold"/>
+                    <KeyFrameDouble frame="360" value="0" interpolationType="linear"/>
+                    <KeyFrameDouble frame="720" value="-1440" interpolationType="linear"/>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="180" value="3" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="360" value="0" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="540" value="-3" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="720" value="0" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+
+            <!-- Sparkles gentle bob & twinkle -->
+            <KeyedObject objectId="0:50">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="92" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="360" value="85" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="720" value="92" interpolationType="linear"/>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="0.95" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="360" value="0.45" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="720" value="0.95" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+            <KeyedObject objectId="0:52">
+                <KeyedProperty propertyKey="14">
+                    <KeyFrameDouble frame="0" value="84" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="360" value="91" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="720" value="84" interpolationType="linear"/>
+                </KeyedProperty>
+                <KeyedProperty propertyKey="18">
+                    <KeyFrameDouble frame="0" value="0.45" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="360" value="0.95" interpolationType="cubic"><CubicEaseInterpolator x1="0.42" y1="0" x2="0.58" y2="1"/></KeyFrameDouble>
+                    <KeyFrameDouble frame="720" value="0.45" interpolationType="linear"/>
+                </KeyedProperty>
+            </KeyedObject>
+        </LinearAnimation>
+    </Artboard>
+</Rive>

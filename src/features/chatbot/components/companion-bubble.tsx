@@ -47,7 +47,7 @@ export function CompanionBubble({
           transition={
             reducedMotion
               ? { duration: 0.05 }
-              : { type: "spring", stiffness: 360, damping: 28, mass: 0.8 }
+              : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }
           }
           className={cn(
             "absolute bottom-full w-64 sm:w-72",
@@ -62,23 +62,23 @@ export function CompanionBubble({
               type="button"
               onClick={onDismiss}
               aria-label={isId ? "Tutup pesan" : "Dismiss message"}
-              className="absolute -top-2.5 -right-2.5 z-10 flex size-7 items-center justify-center rounded-full border border-white/60 bg-soft-ivory/90 text-foreground/75 shadow-md backdrop-blur-xl transition-all hover:scale-105 hover:text-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique-gold dark:border-white/20 dark:bg-[#1C201C]/90"
+              className="absolute -top-3 -right-3 z-10 flex size-8 items-center justify-center rounded-full border border-white/60 bg-soft-ivory/90 text-muted-foreground shadow-sm backdrop-blur-xl transition-[color,background-color,transform] duration-150 hover:text-foreground active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique-gold dark:border-white/20 dark:bg-[#1C201C]/90"
             >
-              <X className="size-3.5" />
+              <X className="size-4" strokeWidth={1.5} />
             </button>
 
-            <p className="text-xs font-medium leading-relaxed text-foreground">
+            <p className="text-[13px] font-normal leading-relaxed text-foreground">
               {text}
             </p>
 
             {actionLabel && onAction && (
-              <div className="mt-2.5 flex justify-end">
+              <div className="mt-3 flex justify-end">
                 <button
                   type="button"
                   onClick={onAction}
-                  className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full bg-forest-ink/90 px-3 py-1 text-[11px] font-medium text-soft-ivory shadow-sm backdrop-blur-sm transition-all hover:bg-forest-ink hover:scale-[1.02] active:scale-[0.98] dark:bg-antique-gold dark:text-deep-charcoal dark:hover:bg-antique-gold/90"
+                  className="inline-flex min-h-8 items-center gap-2 rounded-full bg-forest-ink px-3 py-1 text-xs font-medium text-soft-ivory shadow-sm transition-[background-color,transform] duration-150 hover:bg-forest-ink/90 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique-gold dark:bg-antique-gold dark:text-deep-charcoal dark:hover:bg-antique-gold/90"
                 >
-                  <MessageCircle className="size-3 text-antique-gold dark:text-deep-charcoal" />
+                  <MessageCircle className="size-4" strokeWidth={1.5} />
                   <span>{actionLabel}</span>
                 </button>
               </div>

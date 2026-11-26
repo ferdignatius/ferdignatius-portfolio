@@ -36,7 +36,7 @@ const TOPICS: KnowledgeTopic[] = [
   {
     keywords: ["proyek", "project", "karya", "work", "portfolio", "arsitektur", "distributed", "design engine"],
     emotion: "excited",
-    id: "Di **Babak III — Journey of Creation** (`#projects`), terdapat dua pilar karya unggulan:\n1. **High-Throughput Distributed System** — arsitektur microservices dengan *fault-tolerance* tinggi & *zero-downtime deployment*.\n2. **Nusantara Design Engine** — sistem desain memadukan identitas visual Indonesia, Tailwind v4, TanStack Start, dan standar aksesibilitas WCAG AA.",
+    id: "Di **Babak III — Journey of Creation** (`#projects`), terdapat dua pilar karya unggulan:\n1. **High-Throughput Distributed System** — arsitektur microservices dengan fault-tolerance tinggi & zero-downtime deployment.\n2. **Nusantara Design Engine** — sistem desain yang memadukan identitas visual Indonesia, Tailwind v4, TanStack Start, dan standar aksesibilitas WCAG AA.",
     en: "In **Act III — Journey of Creation** (`#projects`), there are two featured engineering works:\n1. **High-Throughput Distributed System** — fault-tolerant distributed microservices built for reliability and zero-downtime deployment.\n2. **Nusantara Design Engine** — an accessible WCAG AA design system pairing Indonesian visual identity with Apple HIG precision.",
   },
   {
@@ -48,20 +48,20 @@ const TOPICS: KnowledgeTopic[] = [
   {
     keywords: ["filosofi", "wayang", "wisdom", "hikmah", "makna", "konsep", "nusantara", "living archipelago", "raden saleh"],
     emotion: "curious",
-    id: "**The Living Archipelago** berakar pada lima nilai: *Balance, Harmony, Responsibility, Wisdom,* dan *Sustainability*. Babak I terinspirasi lukisan Raden Saleh (ca. 1867) dengan rasio **70% Alam : 30% Peradaban**, sedangkan Babak II (`#wisdom`) mengangkat kearifan Wayang sebagai refleksi etika rekayasa.",
-    en: "**The Living Archipelago** is anchored in five values: *Balance, Harmony, Responsibility, Wisdom,* and *Sustainability*. Act I draws from Raden Saleh's 1867 painting with a **70% Nature : 30% Civilization** ratio, while Act II (`#wisdom`) celebrates Wayang wisdom in software engineering.",
+    id: "**The Living Archipelago** berakar pada lima nilai: Balance, Harmony, Responsibility, Wisdom, dan Sustainability. Babak I terinspirasi lukisan Raden Saleh (ca. 1867) dengan rasio **70% Alam : 30% Peradaban**, sedangkan Babak II (`#wisdom`) mengangkat kearifan Wayang sebagai refleksi etika rekayasa.",
+    en: "**The Living Archipelago** is anchored in five values: Balance, Harmony, Responsibility, Wisdom, and Sustainability. Act I draws from Raden Saleh's 1867 painting with a **70% Nature : 30% Civilization** ratio, while Act II (`#wisdom`) celebrates Wayang wisdom in software engineering.",
   },
   {
     keywords: ["wira", "siapa kamu", "who are you", "chatbot", "maskot", "mascot"],
     emotion: "shy",
-    id: "Salam kenal! Saya **Wira**, pendamping wayang digital di *The Living Archipelago*. Saya bisa berkeliling di sepanjang rel bawah layar, berubah ekspresi, dan membantu Anda mengenal karya serta filosofi Ferdinand.",
-    en: "Warm greetings! I am **Wira**, the digital wayang companion of *The Living Archipelago*. I can roam horizontally along the bottom rail, express different moods, and guide you through Ferdinand's works.",
+    id: "Saya **Wira**, pendamping wayang digital di The Living Archipelago. Saya dapat bergerak sepanjang rel bawah layar, berganti ekspresi, dan membantu Anda menelusuri karya serta filosofi Ferdinand.",
+    en: "I am **Wira**, the digital wayang companion of The Living Archipelago. I roam along the bottom rail, express different moods, and guide you through Ferdinand's works.",
   },
   {
     keywords: ["siapa", "who", "ferdinand", "profil", "profile", "about", "tentang", "creator"],
     emotion: "proud",
-    id: "Ferdinand Ignatius Surya adalah seorang **Software Engineer & System Builder**. Beliau merancang sistem terdistribusi ber-throughput tinggi dipadukan estetika rekayasa yang presisi (*Rooted in Wisdom, Shaped by Creation*). Anda dapat melihat ringkasan pendekatannya di bagian **About** (`#about`).",
-    en: "Ferdinand Ignatius Surya is a **Software Engineer & System Builder**. He crafts high-throughput distributed architectures paired with mindful Nusantara visual craftsmanship (*Rooted in Wisdom, Shaped by Creation*). You can explore his philosophy in the **About** section (`#about`).",
+    id: "Ferdinand Ignatius Surya adalah **Software Engineer & System Builder**. Beliau merancang sistem terdistribusi ber-throughput tinggi dipadukan estetika rekayasa yang presisi (Rooted in Wisdom, Shaped by Creation). Anda dapat melihat ringkasan pendekatannya di bagian **About** (`#about`).",
+    en: "Ferdinand Ignatius Surya is a **Software Engineer & System Builder**. He crafts high-throughput distributed architectures paired with mindful Nusantara visual craftsmanship (Rooted in Wisdom, Shaped by Creation). You can explore his philosophy in the **About** section (`#about`).",
   },
 ]
 
@@ -70,8 +70,8 @@ function buildSulkyPreface(ctx: KnowledgeContext): string {
     return ""
   }
   return ctx.locale === "id"
-    ? "*Huh, saya masih agak tersipu karena tadi digeser/dicolek terlalu cepat... namun tentu tetap saya bantu dengan senang hati:*\n\n"
-    : "*I am still catching my breath from those quick pokes earlier, yet I remain glad to assist you:*\n\n"
+    ? "Saya masih agak pusing karena tadi digeser terlalu cepat, namun saya tetap senang membantu Anda.\n\n"
+    : "I am still catching my breath from those quick taps earlier, yet I remain glad to assist you.\n\n"
 }
 
 /**
@@ -96,8 +96,8 @@ export function generateLocalFallbackReply(
 
   const defaultBody =
     ctx.locale === "id"
-      ? "Terima kasih sudah menyapa! Anda dapat menanyakan tentang **profil Ferdinand**, **proyek & arsitektur**, **filosofi Wayang Nusantara**, atau **CV & kontak**. Anda juga bisa menekan tombol **Ajak Keliling** untuk tur terpandu."
-      : "Thank you for reaching out! Feel free to ask about **Ferdinand's background**, **engineering projects**, **Nusantara & Wayang philosophy**, or **CV & contact details**. You can also tap **Guided Tour** anytime."
+      ? "Anda dapat menanyakan tentang **profil Ferdinand**, **proyek & arsitektur**, **filosofi Wayang Nusantara**, atau **CV & kontak**. Anda juga bisa menekan tombol **Ajak Keliling** untuk tur terpandu."
+      : "Feel free to ask about **Ferdinand's background**, **engineering projects**, **Nusantara & Wayang philosophy**, or **CV & contact details**. You can also select **Guided Tour** anytime."
 
   return {
     text: `${preface}${defaultBody}`,

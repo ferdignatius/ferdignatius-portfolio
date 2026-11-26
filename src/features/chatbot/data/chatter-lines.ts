@@ -7,8 +7,8 @@ export interface ChatterLine {
 }
 
 export const INITIAL_GREETING: ChatterLine = {
-  id: "Salam hangat! Saya Wira. Klik saya bila ingin bertanya atau berkeliling portofolio.",
-  en: "Warm greetings! I'm Wira. Click me anytime to chat or explore the portfolio.",
+  id: "Saya Wira. Ketuk saya kapan saja bila ingin bertanya atau menelusuri portofolio.",
+  en: "I'm Wira. Tap anytime to ask a question or explore the portfolio.",
   emotion: "greeting",
 }
 
@@ -64,8 +64,8 @@ export const SECTION_EXPLAIN_PROMPTS: Record<
     questionEn: "Show me Ferdinand's featured projects and where to download his CV.",
   },
   contact: {
-    id: "Sudah di Epilogue! Saya bisa bantu tampilkan detail kontak bila ingin berkolaborasi.",
-    en: "You've reached the Epilogue! Happy to share Ferdinand's contact details.",
+    id: "Anda telah tiba di Epilogue. Saya dapat menampilkan detail kontak bila Anda ingin berkolaborasi.",
+    en: "You have reached the Epilogue. I can share Ferdinand's contact details whenever you are ready.",
     questionId: "Bagaimana cara menghubungi Ferdinand untuk kolaborasi?",
     questionEn: "How can I contact Ferdinand for collaboration?",
   },
@@ -76,27 +76,27 @@ export const REACTION_LINES: Record<
   { id: string; en: string }
 > = {
   pokeWarn: {
-    id: "Eh, geli juga lho! Pelan-pelan menyentuhnya ya.",
-    en: "Oh, that tickles! Gentle taps please.",
+    id: "Pelan-pelan menyentuhnya ya, terasa geli.",
+    en: "Easy on the taps, that tickles a little.",
   },
   sulky: {
-    id: "Mohon maaf, kepala saya agak pusing dicolek terus... izinkan saya merajuk sebentar ya.",
-    en: "Pardon me, I feel a little dizzy from all those pokes... allow me a short sulk.",
+    id: "Kepala saya agak pusing dicolek terus. Izinkan saya beristirahat sebentar.",
+    en: "I feel a little dizzy from those rapid taps. Give me a moment to rest.",
   },
   pet: {
-    id: "Terima kasih, hangat sekali rasanya!",
-    en: "Thank you, that feels wonderfully kind!",
+    id: "Terima kasih, hangat sekali rasanya.",
+    en: "Thank you, that feels wonderfully kind.",
   },
   rubSoothe: {
-    id: "Hmm... baiklah, perasaan saya mulai lebih tenang sekarang.",
-    en: "Hmm... alright, I am feeling much calmer now.",
+    id: "Baiklah, perasaan saya mulai lebih tenang sekarang.",
+    en: "Alright, I am feeling much calmer now.",
   },
   forgive: {
-    id: "Terima kasih sudah menenangkan saya. Maaf sempat cemberut tadi!",
-    en: "Thank you for soothing me. Apologies for pouting earlier!",
+    id: "Terima kasih sudah menenangkan saya. Maaf sempat cemberut tadi.",
+    en: "Thank you for soothing me. Apologies for pouting earlier.",
   },
   fling: {
-    id: "Wah! Cepat sekali pergeserannya di rel bawah!",
-    en: "Whoa! That was quite a brisk slide across the rail!",
+    id: "Cepat sekali pergeserannya di rel bawah.",
+    en: "That was a brisk slide across the rail.",
   },
 }

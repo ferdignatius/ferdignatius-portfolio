@@ -1,7 +1,14 @@
 "use client"
 
 import * as React from "react"
-import { motion, useMotionValue, useSpring, type PanInfo } from "motion/react"
+import {
+  animate,
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useSpring,
+  type PanInfo,
+} from "motion/react"
 import { EyeOff } from "lucide-react"
 import { CompanionRestorePill } from "@/components/refined"
 import { useLocale } from "@/components/providers/locale-provider"
@@ -42,6 +49,7 @@ export function CompanionDock() {
     useCompanionSoul()
 
   const [isOpen, setIsOpen] = React.useState(false)
+  const [isPanelReady, setIsPanelReady] = React.useState(false)
   const [isHovered, setIsHovered] = React.useState(false)
   const [isDragging, setIsDragging] = React.useState(false)
   const [activity, setActivity] = React.useState<CompanionActivity>("idle")
@@ -61,17 +69,12 @@ export function CompanionDock() {
     scrollRange: number
   } | null>(null)
   const currentOffsetXRef = React.useRef(0)
+  const isGlidingRef = React.useRef(false)
+  const wasOpenRef = React.useRef(false)
 
   const heroX = useMotionValue(0)
   const heroY = useMotionValue(0)
   const heroScale = useMotionValue(1)
-  const springHeroX = useSpring(heroX, { stiffness: 420, damping: 38, mass: 0.25 })
-  const springHeroY = useSpring(heroY, { stiffness: 420, damping: 38, mass: 0.25 })
-  const springHeroScale = useSpring(heroScale, {
-    stiffness: 420,
-    damping: 38,
-    mass: 0.25,
-  })
 
   const dockRef = React.useRef<HTMLDivElement | null>(null)
   const dragMovedRef = React.useRef(false)
@@ -91,8 +94,50 @@ export function CompanionDock() {
   const dockMargin = isMobileViewport ? 16 : 24
   const minY = -Math.max(0, viewportSize.h - mascotSizePx - dockMargin * 2)
 
+  const computeDeskTarget = React.useCallback(
+    (anchor: NonNullable<typeof heroAnchorRef.current>) => {
+      const raw = Math.max(0, Math.min(1, window.scrollY / anchor.scrollRange))
+      const t = raw * raw * (3 - 2 * raw)
+      const targetScale = anchor.anchorSize / Math.max(1, mascotSizePx)
+      const startX = anchor.docCenterX - anchor.dockCenterX - currentOffsetXRef.current
+      const startY = anchor.docCenterY - window.scrollY - anchor.dockCenterY
+      return {
+        t,
+        x: startX * (1 - t),
+        y: startY * (1 - t),
+        scale: 1 + (targetScale - 1) * (1 - t),
+      }
+    },
+    [mascotSizePx],
+  )
+
+  const syncTransformNow = React.useCallback(() => {
+    if (isGlidingRef.current) return
+    const anchor = heroAnchorRef.current
+    if (!anchor || isOpen || activity === "guiding" || prefs.isHidden) {
+      heroX.set(0)
+      heroY.set(0)
+      heroScale.set(1)
+      setIsBehindDesk((prev) => (prev ? false : prev))
+      setIsAtHeroDesk((prev) => (prev ? false : prev))
+      return
+    }
+
+    const next = computeDeskTarget(anchor)
+    heroX.set(next.x)
+    heroY.set(next.y)
+    heroScale.set(next.scale)
+
+    const behind = next.t < 0.08
+    const inHero = next.t < 0.85
+    setIsBehindDesk((prev) => (prev === behind ? prev : behind))
+    setIsAtHeroDesk((prev) => (prev === inHero ? prev : inHero))
+  }, [activity, computeDeskTarget, heroScale, heroX, heroY, isOpen, prefs.isHidden])
+
   React.useEffect(() => {
     setMounted(true)
+
+    let resizeObserver: ResizeObserver | null = null
 
     const measureAnchor = () => {
       const mobile = window.innerWidth < 768
@@ -104,6 +149,7 @@ export function CompanionDock() {
       )
       if (!anchor) {
         heroAnchorRef.current = null
+        syncTransformNow()
         return
       }
 
@@ -121,79 +167,149 @@ export function CompanionDock() {
         dockCenterY: window.innerHeight - bottomM - dockSize / 2,
         scrollRange: Math.max(240, Math.min(440, window.innerHeight * 0.48)),
       }
+      syncTransformNow()
+    }
+
+    const observeAnchor = () => {
+      resizeObserver?.disconnect()
+      const anchor = document.querySelector<HTMLElement>(
+        "[data-hero-mascot-anchor='true']",
+      )
+      if (anchor && typeof ResizeObserver !== "undefined") {
+        resizeObserver = new ResizeObserver(measureAnchor)
+        resizeObserver.observe(anchor)
+      }
+      measureAnchor()
     }
 
     const onCompanionOpen = () => {
       setIsOpen(true)
     }
 
-    measureAnchor()
+    observeAnchor()
     window.addEventListener("resize", measureAnchor, { passive: true })
-    window.addEventListener("hero:anchor-ready", measureAnchor)
+    window.addEventListener("hero:anchor-ready", observeAnchor)
     window.addEventListener("companion:open", onCompanionOpen)
     return () => {
+      resizeObserver?.disconnect()
       window.removeEventListener("resize", measureAnchor)
-      window.removeEventListener("hero:anchor-ready", measureAnchor)
+      window.removeEventListener("hero:anchor-ready", observeAnchor)
       window.removeEventListener("companion:open", onCompanionOpen)
     }
-  }, [prefs.size])
+  }, [prefs.size, syncTransformNow])
+
+  // Smooth Apple-curve glide when opening/closing chat at the Hero desk
+  React.useEffect(() => {
+    const anchor = heroAnchorRef.current
+    const wasOpen = wasOpenRef.current
+    wasOpenRef.current = isOpen
+
+    if (isOpen === wasOpen) return
+
+    if (isOpen) {
+      const needsGlide =
+        !reducedMotion &&
+        (Math.abs(heroX.get()) > 8 ||
+          Math.abs(heroY.get()) > 8 ||
+          Math.abs(heroScale.get() - 1) > 0.05)
+
+      if (!needsGlide) {
+        heroX.set(0)
+        heroY.set(0)
+        heroScale.set(1)
+        setIsBehindDesk(false)
+        setIsAtHeroDesk(false)
+        setIsPanelReady(true)
+        return
+      }
+
+      isGlidingRef.current = true
+      setIsPanelReady(false)
+      setIsBehindDesk(false)
+      setIsAtHeroDesk(false)
+
+      const ease = [0.22, 1, 0.36, 1] as const
+      const c1 = animate(heroX, 0, { duration: 0.42, ease })
+      const c2 = animate(heroY, 0, { duration: 0.42, ease })
+      const c3 = animate(heroScale, 1, {
+        duration: 0.42,
+        ease,
+        onComplete: () => {
+          isGlidingRef.current = false
+          setIsPanelReady(true)
+        },
+      })
+      return () => {
+        c1.stop()
+        c2.stop()
+        c3.stop()
+        isGlidingRef.current = false
+      }
+    }
+
+    setIsPanelReady(false)
+    if (!anchor || activity === "guiding" || prefs.isHidden || reducedMotion) {
+      syncTransformNow()
+      return
+    }
+
+    const target = computeDeskTarget(anchor)
+    if (target.t >= 0.85) {
+      syncTransformNow()
+      return
+    }
+
+    isGlidingRef.current = true
+    const ease = [0.22, 1, 0.36, 1] as const
+    const c1 = animate(heroX, target.x, { duration: 0.42, ease })
+    const c2 = animate(heroY, target.y, { duration: 0.42, ease })
+    const c3 = animate(heroScale, target.scale, {
+      duration: 0.42,
+      ease,
+      onComplete: () => {
+        isGlidingRef.current = false
+        syncTransformNow()
+      },
+    })
+    return () => {
+      c1.stop()
+      c2.stop()
+      c3.stop()
+      isGlidingRef.current = false
+    }
+  }, [
+    activity,
+    computeDeskTarget,
+    heroScale,
+    heroX,
+    heroY,
+    isOpen,
+    prefs.isHidden,
+    reducedMotion,
+    syncTransformNow,
+  ])
 
   // Single 60fps GPU-composited scroll-scrubbed controller (zero unmount/remount or layout reads on scroll)
   React.useEffect(() => {
     let rafId = 0
 
-    const syncTransform = () => {
-      rafId = 0
-      const anchor = heroAnchorRef.current
-      if (!anchor || isOpen || activity === "guiding" || prefs.isHidden) {
-        heroX.set(0)
-        heroY.set(0)
-        heroScale.set(1)
-        setIsBehindDesk((prev) => (prev ? false : prev))
-        setIsAtHeroDesk((prev) => (prev ? false : prev))
-        return
-      }
-
-      const raw = Math.max(0, Math.min(1, window.scrollY / anchor.scrollRange))
-      const t = raw * raw * (3 - 2 * raw)
-      const targetScale = anchor.anchorSize / Math.max(1, mascotSizePx)
-      const startX = anchor.docCenterX - anchor.dockCenterX - currentOffsetXRef.current
-      const startY = anchor.docCenterY - window.scrollY - anchor.dockCenterY
-
-      heroX.set(startX * (1 - t))
-      heroY.set(startY * (1 - t))
-      heroScale.set(1 + (targetScale - 1) * (1 - t))
-
-      const behind = t < 0.08
-      const inHero = t < 0.85
-      setIsBehindDesk((prev) => (prev === behind ? prev : behind))
-      setIsAtHeroDesk((prev) => (prev === inHero ? prev : inHero))
-    }
-
     const scheduleSync = () => {
       if (rafId !== 0) return
-      rafId = window.requestAnimationFrame(syncTransform)
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0
+        syncTransformNow()
+      })
     }
 
-    syncTransform()
+    syncTransformNow()
     window.addEventListener("scroll", scheduleSync, { passive: true })
     window.addEventListener("resize", scheduleSync, { passive: true })
-    window.addEventListener("hero:anchor-ready", scheduleSync)
     return () => {
       if (rafId !== 0) window.cancelAnimationFrame(rafId)
       window.removeEventListener("scroll", scheduleSync)
       window.removeEventListener("resize", scheduleSync)
-      window.removeEventListener("hero:anchor-ready", scheduleSync)
     }
-  }, [
-    activity,
-    heroScale,
-    heroX,
-    heroY,
-    isOpen,
-    mascotSizePx,
-    prefs.isHidden,
-  ])
+  }, [syncTransformNow])
 
   React.useEffect(() => {
     window.dispatchEvent(
@@ -612,24 +728,32 @@ export function CompanionDock() {
         onStop={tour.stopTour}
       />
 
-      {isOpen && isMobileViewport && (
-        <div className="fixed inset-x-3 bottom-24 z-50 flex justify-center">
-          <CompanionChatPanel
-            locale={locale}
-            messages={chat.messages}
-            isLoading={chat.isLoading}
-            prefs={prefs}
-            onSendMessage={chat.sendMessage}
-            onStartTour={() => {
-              setIsOpen(false)
-              tour.startTour()
-            }}
-            onUpdatePrefs={updatePrefs}
-            onResetPosition={resetPosition}
-            onClose={() => setIsOpen(false)}
-          />
-        </div>
-      )}
+      <AnimatePresence>
+        {isOpen && isPanelReady && isMobileViewport && (
+          <motion.div
+            initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.97 }}
+            animate={reducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
+            exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.98 }}
+            transition={{ duration: reducedMotion ? 0.05 : 0.22, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-x-3 bottom-24 z-50 flex justify-center"
+          >
+            <CompanionChatPanel
+              locale={locale}
+              messages={chat.messages}
+              isLoading={chat.isLoading}
+              prefs={prefs}
+              onSendMessage={chat.sendMessage}
+              onStartTour={() => {
+                setIsOpen(false)
+                tour.startTour()
+              }}
+              onUpdatePrefs={updatePrefs}
+              onResetPosition={resetPosition}
+              onClose={() => setIsOpen(false)}
+            />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <motion.div
         ref={dockRef}
@@ -649,40 +773,42 @@ export function CompanionDock() {
         className={`fixed right-4 bottom-4 touch-none select-none sm:right-6 sm:bottom-5 ${isBehindDesk ? "z-[15]" : "z-40"}`}
       >
         <motion.div
-          style={
-            reducedMotion
-              ? { x: heroX, y: heroY, scale: heroScale }
-              : { x: springHeroX, y: springHeroY, scale: springHeroScale }
-          }
+          style={{ x: heroX, y: heroY, scale: heroScale }}
           className="relative will-change-transform"
         >
-          {/* Chat Panel anchored cleanly above Wira on desktop */}
-          {isOpen && !isMobileViewport && (
-            <div
-              className={
-                bubbleAlign === "left"
-                  ? "absolute bottom-full left-0 z-50 mb-3"
-                  : bubbleAlign === "center"
-                    ? "absolute bottom-full left-1/2 z-50 mb-3 -translate-x-1/2"
-                    : "absolute right-0 bottom-full z-50 mb-3"
-              }
-            >
-              <CompanionChatPanel
-                locale={locale}
-                messages={chat.messages}
-                isLoading={chat.isLoading}
-                prefs={prefs}
-                onSendMessage={chat.sendMessage}
-                onStartTour={() => {
-                  setIsOpen(false)
-                  tour.startTour()
-                }}
-                onUpdatePrefs={updatePrefs}
-                onResetPosition={resetPosition}
-                onClose={() => setIsOpen(false)}
-              />
-            </div>
-          )}
+          {/* Chat Panel anchored cleanly above Wira on desktop (fades in after glide lands) */}
+          <AnimatePresence>
+            {isOpen && isPanelReady && !isMobileViewport && (
+              <motion.div
+                initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.97 }}
+                animate={reducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
+                exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.98 }}
+                transition={{ duration: reducedMotion ? 0.05 : 0.22, ease: [0.22, 1, 0.36, 1] }}
+                className={
+                  bubbleAlign === "left"
+                    ? "absolute bottom-full left-0 z-50 mb-3"
+                    : bubbleAlign === "center"
+                      ? "absolute bottom-full left-1/2 z-50 mb-3 -translate-x-1/2"
+                      : "absolute right-0 bottom-full z-50 mb-3"
+                }
+              >
+                <CompanionChatPanel
+                  locale={locale}
+                  messages={chat.messages}
+                  isLoading={chat.isLoading}
+                  prefs={prefs}
+                  onSendMessage={chat.sendMessage}
+                  onStartTour={() => {
+                    setIsOpen(false)
+                    tour.startTour()
+                  }}
+                  onUpdatePrefs={updatePrefs}
+                  onResetPosition={resetPosition}
+                  onClose={() => setIsOpen(false)}
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           {/* Speech Bubble when chat is closed (suppressed while tucked behind Hero desk) */}
           {!isOpen && !isAtHeroDesk && (
@@ -731,9 +857,9 @@ export function CompanionDock() {
                 }}
                 aria-label={isId ? "Sembunyikan Wira" : "Hide Wira"}
                 title={isId ? "Sembunyikan Wira" : "Hide Wira"}
-                className="absolute bottom-1 left-1/2 z-10 flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/55 bg-soft-ivory/80 text-foreground/75 opacity-0 shadow-md backdrop-blur-xl transition-all group-hover:opacity-100 focus-visible:opacity-100 hover:scale-105 hover:text-foreground active:scale-95 dark:border-white/20 dark:bg-[#1C201C]/80"
+                className="absolute bottom-1 left-1/2 z-10 flex size-8 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/55 bg-soft-ivory/80 text-muted-foreground opacity-0 shadow-sm backdrop-blur-xl transition-[opacity,color,transform] duration-150 group-hover:opacity-100 focus-visible:opacity-100 hover:text-foreground active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-antique-gold dark:border-white/20 dark:bg-[#1C201C]/80"
               >
-                <EyeOff className="size-3.5" />
+                <EyeOff className="size-4" strokeWidth={1.5} />
               </button>
             )}
 
