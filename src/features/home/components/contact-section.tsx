@@ -1,0 +1,200 @@
+import * as React from "react"
+import { AnimatePresence, motion, useReducedMotion } from "motion/react"
+import { PageContainer } from "@/components/layout"
+import { BodyCopy, EditorialLabel, SectionHeading } from "@/components/refined"
+import { useLocale } from "@/components/providers/locale-provider"
+import { EmailSwipeComposer } from "@/features/about/components/contact-form"
+import { cn } from "@/lib/utils"
+import { COLLABORATOR_TESTIMONIALS } from "../data/testimonials"
+
+const EASE_OUT = [0.22, 1, 0.36, 1] as const
+
+const BUBBLE_SLOT_CLASSES = [
+  {
+    wrapper: "mx-auto sm:ml-0 sm:mr-auto",
+    pointer: "left-1/2 -translate-x-1/2 sm:left-16 md:left-24 sm:translate-x-0",
+  },
+  {
+    wrapper: "mx-auto sm:ml-[10%] sm:mr-auto",
+    pointer: "left-1/2 -translate-x-1/2",
+  },
+  {
+    wrapper: "mx-auto",
+    pointer: "left-1/2 -translate-x-1/2",
+  },
+  {
+    wrapper: "mx-auto sm:mr-[10%] sm:ml-auto",
+    pointer: "left-1/2 -translate-x-1/2",
+  },
+  {
+    wrapper: "mx-auto sm:mr-0 sm:ml-auto",
+    pointer: "left-1/2 -translate-x-1/2 sm:left-auto sm:right-16 md:right-24 sm:translate-x-0",
+  },
+] as const
+
+export function ContactSection() {
+  const { locale } = useLocale()
+  const isId = locale === "id"
+  const shouldReduceMotion = Boolean(useReducedMotion())
+
+  const [pinnedIndex, setPinnedIndex] = React.useState<number>(1)
+  const [hoveredIndex, setHoveredIndex] = React.useState<number | null>(null)
+
+  const activeIndex = hoveredIndex ?? pinnedIndex
+  const activePerson = COLLABORATOR_TESTIMONIALS[activeIndex] ?? COLLABORATOR_TESTIMONIALS[0]
+  const activeSlot = BUBBLE_SLOT_CLASSES[activeIndex] ?? BUBBLE_SLOT_CLASSES[2]
+
+  return (
+    <section
+      id="contact"
+      data-guide="epilogue"
+      aria-labelledby="contact-epilogue-heading"
+      className="scroll-mt-24 pt-8"
+    >
+      <PageContainer>
+        <div className="flex w-full flex-col items-center text-center">
+          {/* Active Testimonial Speech Bubble (follows active card column; reserved min-height prevents CLS) */}
+          <div className="mb-5 flex min-h-28 w-full items-end sm:min-h-32">
+            <AnimatePresence mode="wait">
+              {activePerson && (
+                <motion.div
+                  key={activePerson.id}
+                  initial={shouldReduceMotion ? false : { opacity: 0, y: 8, scale: 0.97 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -4, scale: 0.98 }}
+                  transition={{
+                    duration: shouldReduceMotion ? 0 : 0.2,
+                    ease: EASE_OUT,
+                  }}
+                  role="status"
+                  aria-live="polite"
+                  className={cn(
+                    "relative w-full max-w-md rounded-2xl border border-border/80 bg-card px-5 py-4 text-center shadow-sm lg:max-w-lg",
+                    activeSlot.wrapper,
+                  )}
+                >
+                  <p className="font-sans text-sm leading-relaxed text-foreground sm:text-base">
+                    “{activePerson.quote[locale]}”
+                  </p>
+                  <p className="mt-1.5 font-mono text-xs text-foreground/70">
+                    {activePerson.name} · {activePerson.role[locale]}
+                  </p>
+                  {/* Speech-bubble pointer tracking the active card */}
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "absolute -bottom-1.5 size-3 rotate-45 border-r border-b border-border/80 bg-card",
+                      activeSlot.pointer,
+                    )}
+                  />
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+
+          {/* Fanned 5-Card Portrait Deck spanning standard max-w-[1440px] container */}
+          <div
+            role="group"
+            aria-label={
+              isId
+                ? "Testimoni rekan kerja dan kolaborator"
+                : "Testimonials from colleagues and collaborators"
+            }
+            className="flex w-full items-end justify-center -space-x-3 pt-4 pb-8 sm:-space-x-5 sm:pb-10 lg:-space-x-6"
+          >
+            {COLLABORATOR_TESTIMONIALS.map((person, index) => {
+              const isActive = index === activeIndex
+
+              return (
+                <motion.button
+                  key={person.id}
+                  type="button"
+                  onClick={() => setPinnedIndex(index)}
+                  onMouseEnter={() => setHoveredIndex(index)}
+                  onMouseLeave={() => setHoveredIndex(null)}
+                  onFocus={() => setHoveredIndex(index)}
+                  onBlur={() => setHoveredIndex(null)}
+                  aria-pressed={index === pinnedIndex}
+                  aria-label={`${person.name} — ${person.role[locale]}`}
+                  animate={
+                    shouldReduceMotion
+                      ? undefined
+                      : {
+                          y: isActive ? -10 : 0,
+                          rotate: isActive ? 0 : person.tiltDeg,
+                          scale: isActive ? 1.04 : 1,
+                        }
+                  }
+                  transition={{
+                    duration: shouldReduceMotion ? 0 : 0.24,
+                    ease: EASE_OUT,
+                  }}
+                  className={cn(
+                    "group relative flex aspect-[4/5] max-h-[300px] min-w-0 flex-1 cursor-pointer flex-col items-center justify-between overflow-hidden rounded-xl border p-2.5 shadow-md transition-shadow outline-none sm:rounded-2xl sm:p-4 lg:p-6",
+                    "focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+                    person.archOffsetClass,
+                    person.cardBgClass,
+                    person.cardTextClass,
+                    isActive
+                      ? "z-30 border-antique-gold shadow-lg"
+                      : "z-10 border-white/35 hover:z-20 dark:border-white/15",
+                  )}
+                >
+                  {person.photoSrc ? (
+                    <img
+                      src={person.photoSrc}
+                      alt={person.name}
+                      className="absolute inset-0 size-full object-cover"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  ) : (
+                    <>
+                      <span className="font-mono text-[10px] opacity-70 tabular-nums sm:text-xs">
+                        {`0${index + 1}`}
+                      </span>
+
+                      <span className="font-display text-xl font-medium tracking-tight sm:text-3xl lg:text-4xl">
+                        {person.initials}
+                      </span>
+
+                      <span className="w-full truncate font-mono text-[10px] opacity-85 sm:text-xs">
+                        {person.name.split(" ")[0]}
+                      </span>
+                    </>
+                  )}
+                </motion.button>
+              )
+            })}
+          </div>
+
+          <p className="mb-8 font-mono text-xs text-foreground/65">
+            {isId
+              ? "Arahkan kursor atau klik kartu untuk membaca testimoni"
+              : "Hover or click a card to read their testimonial"}
+          </p>
+
+          {/* Centered Contact Headline + Subhead */}
+          <div className="mb-8 flex max-w-2xl flex-col items-center gap-3">
+            <EditorialLabel accent="terracotta">
+              {isId ? "Epilog — Berkolaborasi" : "Epilogue — Build Together"}
+            </EditorialLabel>
+            <SectionHeading as="h2" id="contact-epilogue-heading">
+              {isId ? "Dibangun untuk Kolaborasi" : "Built with People in Mind"}
+            </SectionHeading>
+            <BodyCopy className="text-foreground/85">
+              {isId
+                ? "Tertarik mendiskusikan peran rekayasa, arsitektur sistem, atau proyek bermakna? Geser bilah di bawah untuk menulis email langsung."
+                : "Interested in discussing engineering leadership, system architecture, or meaningful products? Slide below to start a direct email."}
+            </BodyCopy>
+          </div>
+
+          {/* Apple-Style Swipe CTA -> Email Composer */}
+          <div className="w-full text-left">
+            <EmailSwipeComposer align="center" />
+          </div>
+        </div>
+      </PageContainer>
+    </section>
+  )
+}

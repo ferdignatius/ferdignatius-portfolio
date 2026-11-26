@@ -78,6 +78,7 @@ function validateContactValues(
 
 interface SwipeToComposeBarProps {
   isId: boolean
+  align?: "left" | "center"
   shouldReduceMotion: boolean
   knobRef: React.RefObject<HTMLButtonElement | null>
   onUnlock: () => void
@@ -85,6 +86,7 @@ interface SwipeToComposeBarProps {
 
 function SwipeToComposeBar({
   isId,
+  align = "left",
   shouldReduceMotion,
   knobRef,
   onUnlock,
@@ -178,7 +180,10 @@ function SwipeToComposeBar({
       initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
       transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-      className="flex flex-col gap-3"
+      className={cn(
+        "flex flex-col gap-3",
+        align === "center" && "w-full items-center",
+      )}
     >
       <div
         ref={trackRef}
@@ -226,11 +231,19 @@ function SwipeToComposeBar({
         </motion.button>
       </div>
 
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+      <div
+        className={cn(
+          "flex flex-wrap items-center gap-x-4 gap-y-1",
+          align === "center" && "justify-center",
+        )}
+      >
         <button
           type="button"
           onClick={onUnlock}
-          className="-ml-2 inline-flex min-h-11 items-center gap-2 rounded-lg px-2 font-mono text-xs text-foreground/75 underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:outline-none"
+          className={cn(
+            "inline-flex min-h-11 items-center gap-2 rounded-lg px-2 font-mono text-xs text-foreground/75 underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:outline-none",
+            align === "left" && "-ml-2",
+          )}
         >
           {isId
             ? "Atau klik di sini untuk membuka komposer langsung"
@@ -524,7 +537,11 @@ function EmailComposerCard({
   )
 }
 
-export function ContactForm() {
+export function EmailSwipeComposer({
+  align = "left",
+}: {
+  align?: "left" | "center"
+}) {
   const { locale } = useLocale()
   const isId = locale === "id"
   const shouldReduceMotion = Boolean(useReducedMotion())
@@ -612,6 +629,44 @@ export function ContactForm() {
     setIsComposerOpen(false)
   }
 
+  if (!isComposerOpen) {
+    return (
+      <SwipeToComposeBar
+        isId={isId}
+        align={align}
+        shouldReduceMotion={shouldReduceMotion}
+        knobRef={knobRef}
+        onUnlock={() => setIsComposerOpen(true)}
+      />
+    )
+  }
+
+  return (
+    <div className="w-full text-left">
+      <EmailComposerCard
+        isId={isId}
+        shouldReduceMotion={shouldReduceMotion}
+        values={values}
+        errors={errors}
+        launchedMailtoUrl={launchedMailtoUrl}
+        refs={{
+          nameInputRef,
+          emailInputRef,
+          subjectInputRef,
+          messageTextareaRef,
+        }}
+        onChange={handleFieldChange}
+        onSubmit={handleSubmit}
+        onCollapse={handleCollapse}
+      />
+    </div>
+  )
+}
+
+export function ContactForm() {
+  const { locale } = useLocale()
+  const isId = locale === "id"
+
   return (
     <section
       id="about-contact"
@@ -630,31 +685,7 @@ export function ContactForm() {
         </BodyCopy>
       </div>
 
-      {!isComposerOpen ? (
-        <SwipeToComposeBar
-          isId={isId}
-          shouldReduceMotion={shouldReduceMotion}
-          knobRef={knobRef}
-          onUnlock={() => setIsComposerOpen(true)}
-        />
-      ) : (
-        <EmailComposerCard
-          isId={isId}
-          shouldReduceMotion={shouldReduceMotion}
-          values={values}
-          errors={errors}
-          launchedMailtoUrl={launchedMailtoUrl}
-          refs={{
-            nameInputRef,
-            emailInputRef,
-            subjectInputRef,
-            messageTextareaRef,
-          }}
-          onChange={handleFieldChange}
-          onSubmit={handleSubmit}
-          onCollapse={handleCollapse}
-        />
-      )}
+      <EmailSwipeComposer />
     </section>
   )
 }

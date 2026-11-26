@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { Hero } from "@/features/home/components"
+import { ContactSection, Hero } from "@/features/home/components"
 import { AboutSection } from "@/features/about/components"
 import {
   Card,
@@ -114,25 +114,7 @@ function App() {
             </section>
 
             {/* Epilogue / Contact */}
-            <section id="contact" data-guide="epilogue" className="scroll-mt-24">
-              <PageContainer>
-                <Card className="mx-auto max-w-2xl space-y-4 p-8 text-center sm:p-12">
-                  <EditorialLabel accent="terracotta">
-                    Epilogue — Leave a Legacy
-                  </EditorialLabel>
-                  <SectionHeading as="h2">Mari Berkolaborasi</SectionHeading>
-                  <BodyCopy>
-                    Tertarik mendiskusikan peluang kepemimpinan teknik, rekayasa
-                    produk, atau proyek bermakna?
-                  </BodyCopy>
-                  <div className="pt-2">
-                    <Button variant="default" size="lg" asChild>
-                      <a href="mailto:contact@ferdignatius.com">Kirim Pesan</a>
-                    </Button>
-                  </div>
-                </Card>
-              </PageContainer>
-            </section>
+            <ContactSection />
           </div>
       </div>
       )
