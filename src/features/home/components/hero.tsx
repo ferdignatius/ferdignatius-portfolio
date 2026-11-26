@@ -30,11 +30,11 @@ export function Hero() {
       <HeroSkyMotion />
 
       {/* Centered Sky Headline & Bottom-Center Desk Foreground (z-20 sits above docked mascot at z-[15] when at top) */}
-      <PageContainer className="pointer-events-none relative z-20 flex min-h-[100dvh] flex-col justify-between pt-20 pb-0 sm:pt-28">
+      <PageContainer className="pointer-events-none relative z-20 flex min-h-[100dvh] flex-col justify-between pt-28 pb-0 sm:pt-36 lg:pt-40">
         <HeroContent />
 
         {/* Lower Center Stage: Anchor marker for CompanionDock GPU transform + Minimalist Nusantara Desk */}
-        <div className="relative mx-auto mt-16 w-full max-w-[360px] sm:mt-20 sm:max-w-[540px] md:max-w-[640px] lg:max-w-[680px]">
+        <div className="relative mx-auto mt-12 w-full max-w-[360px] sm:mt-16 sm:max-w-[540px] md:max-w-[640px] lg:max-w-[680px]">
           <div
             data-hero-mascot-anchor="true"
             aria-hidden="true"
