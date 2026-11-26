@@ -187,7 +187,7 @@ export function Hero04({
 
         <motion.div
           className={cn(
-            "relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-center px-6 lg:grid-cols-2",
+            "relative z-10 mx-auto grid max-w-[1440px] grid-cols-1 items-center px-4 sm:px-6 lg:grid-cols-2 lg:px-10 xl:px-12",
             vs.section,
             vs.grid
           )}

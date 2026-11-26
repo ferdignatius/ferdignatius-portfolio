@@ -88,7 +88,7 @@ export function Navbar() {
         visible
           ? "translate-y-0 opacity-100"
           : "-translate-y-full opacity-0 pointer-events-none",
-        "w-[calc(100%-1.5rem)] sm:w-[calc(100%-2rem)] max-w-6xl",
+        "w-[calc(100%-1.5rem)] sm:w-[calc(100%-2rem)] max-w-[1440px]",
         "mx-auto overflow-hidden",
       )}
     >

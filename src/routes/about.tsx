@@ -58,7 +58,7 @@ function AboutPage() {
 
   return (
     <div className="pt-28 pb-24 sm:pt-32">
-      <div className="relative mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="relative mx-auto w-full max-w-[1440px] px-4 sm:px-6 lg:px-10 xl:px-12">
         <div className="grid items-start gap-10 xl:grid-cols-[minmax(0,1fr)_200px]">
           <main className="w-full min-w-0 space-y-20">
             <header

@@ -12,14 +12,14 @@ export function PageContainer({
   ...props
 }: PageContainerProps) {
   const sizeClasses = {
-    narrow: "max-w-4xl",
-    default: "max-w-6xl",
-    wide: "max-w-7xl",
+    narrow: "max-w-5xl",
+    default: "max-w-[1440px]",
+    wide: "max-w-[1600px]",
   }[size]
 
   return (
     <div
-      className={cn("mx-auto w-full px-4 sm:px-6 lg:px-8", sizeClasses, className)}
+      className={cn("mx-auto w-full px-4 sm:px-6 lg:px-10 xl:px-12", sizeClasses, className)}
       {...props}
     >
       {children}

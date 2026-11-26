@@ -1,128 +1,100 @@
 import * as React from "react"
-import {
-  motion,
-  useMotionValue,
-  useMotionValueEvent,
-  useReducedMotion,
-  type MotionValue,
-} from "motion/react"
-import { BodyCopy, MagneticButton } from "@/components/refined"
-import { ScrollFillHeadline } from "@/components/ui/scroll-fill"
-import { useLocale } from "@/components/providers/locale-provider"
+import { motion, useReducedMotion } from "motion/react"
 import { ArrowDown } from "lucide-react"
+import { MagneticButton } from "@/components/refined"
+import { useLocale } from "@/components/providers/locale-provider"
 
-interface HeroContentProps {
-  progress?: MotionValue<number>
-}
+const EASE_OUT = [0.22, 1, 0.36, 1] as const
 
-const HEADLINE_FILL_END = 0.62
-
-export function HeroContent({ progress }: HeroContentProps) {
+export function HeroContent() {
   const shouldReduceMotion = useReducedMotion()
   const { locale } = useLocale()
-  const fallbackProgress = useMotionValue(1)
-  const activeProgress = progress ?? fallbackProgress
+  const isId = locale === "id"
 
-  const [isHeadlineComplete, setIsHeadlineComplete] = React.useState(
-    () => Boolean(shouldReduceMotion) || activeProgress.get() >= HEADLINE_FILL_END,
-  )
-
-  useMotionValueEvent(activeProgress, "change", (latest) => {
-    if (shouldReduceMotion) return
-    const complete = latest >= HEADLINE_FILL_END
-    setIsHeadlineComplete((prev) => (prev === complete ? prev : complete))
-  })
-
-  const showRest = Boolean(shouldReduceMotion) || isHeadlineComplete
-
+  // Notify CompanionDock that hero content is immediately visible on load.
   React.useEffect(() => {
     window.dispatchEvent(
-      new CustomEvent("hero:headline-complete", { detail: showRest }),
+      new CustomEvent("hero:headline-complete", { detail: true }),
     )
-  }, [showRest])
+  }, [])
+
+  const enterInitial = shouldReduceMotion ? false : { opacity: 0, y: 10 }
+  const enterAnimate = { opacity: 1, y: 0 }
 
   return (
     <div className="relative z-10 flex w-full max-w-3xl flex-col items-start text-left">
-      {/* Monumental Scroll-Fill Headline */}
-      <div className="mb-4 sm:mb-6 w-full">
-        <ScrollFillHeadline
-          as="h1"
-          align="left"
-          lines={["Ferdinand", "Ignatius Surya"]}
-          progress={activeProgress}
-          progressRange={[0.02, HEADLINE_FILL_END]}
-        />
-      </div>
-
-      {/* Brand Narrative & Professional Archetype — revealed once headline is 100% filled */}
-      <motion.div
-        initial={false}
-        animate={
-          showRest
-            ? { opacity: 1, y: 0 }
-            : { opacity: 0, y: shouldReduceMotion ? 0 : 14 }
-        }
-        transition={
-          shouldReduceMotion
-            ? { duration: 0 }
-            : { duration: 0.45, ease: [0.16, 1, 0.3, 1] }
-        }
-        className="mb-8 sm:mb-10 max-w-2xl space-y-1.5 sm:space-y-2 will-change-[opacity,transform]"
-        style={{ pointerEvents: showRest ? "auto" : "none" }}
-        aria-hidden={!showRest}
+      {/* Brand Philosophy Line */}
+      <motion.p
+        initial={enterInitial}
+        animate={enterAnimate}
+        transition={{ duration: shouldReduceMotion ? 0 : 0.36, ease: EASE_OUT }}
+        className="mb-4 font-mono text-xs leading-4 tracking-[0.01em] text-foreground/75"
       >
-        <p className="font-display text-lg sm:text-2xl md:text-3xl italic text-antique-gold leading-snug">
-          Rooted in Wisdom, Shaped by Creation
-        </p>
-        <BodyCopy
-          size="lg"
-          className="text-sm sm:text-base md:text-lg text-foreground/85 font-medium"
-        >
-          Software Engineer &amp; System Builder
-        </BodyCopy>
-      </motion.div>
+        Rooted in wisdom, shaped by creation
+      </motion.p>
 
-      {/* Dual Action CTAs — revealed once headline is 100% filled */}
+      {/* Display Serif Headline */}
+      <motion.h1
+        initial={enterInitial}
+        animate={enterAnimate}
+        transition={{
+          duration: shouldReduceMotion ? 0 : 0.42,
+          delay: shouldReduceMotion ? 0 : 0.05,
+          ease: EASE_OUT,
+        }}
+        className="font-display text-5xl font-normal leading-[1.04] tracking-[-0.02em] text-foreground sm:text-6xl lg:text-7xl"
+      >
+        <span className="block">Ferdinand</span>
+        <span className="block">Ignatius Surya</span>
+      </motion.h1>
+
+      {/* Clear Role & Craft Subhead (WCAG AA contrast, no italic emphasis) */}
+      <motion.p
+        initial={enterInitial}
+        animate={enterAnimate}
+        transition={{
+          duration: shouldReduceMotion ? 0 : 0.42,
+          delay: shouldReduceMotion ? 0 : 0.1,
+          ease: EASE_OUT,
+        }}
+        className="mt-6 max-w-2xl font-sans text-base leading-7 font-normal text-foreground/85 sm:text-lg"
+      >
+        {isId
+          ? "Software engineer dan system builder yang merancang platform web dan sistem terdistribusi yang tangguh"
+          : "Software engineer and system builder crafting resilient web platforms and distributed systems"}
+      </motion.p>
+
+      {/* Primary & Secondary Actions */}
       <motion.div
-        initial={false}
-        animate={
-          showRest
-            ? { opacity: 1, y: 0 }
-            : { opacity: 0, y: shouldReduceMotion ? 0 : 18 }
-        }
-        transition={
-          shouldReduceMotion
-            ? { duration: 0 }
-            : {
-                duration: 0.5,
-                delay: showRest ? 0.08 : 0,
-                ease: [0.16, 1, 0.3, 1],
-              }
-        }
-        className="flex flex-col sm:flex-row items-stretch sm:items-center justify-start gap-3 sm:gap-4 w-full sm:w-auto will-change-[opacity,transform]"
-        style={{ pointerEvents: showRest ? "auto" : "none" }}
-        aria-hidden={!showRest}
+        initial={enterInitial}
+        animate={enterAnimate}
+        transition={{
+          duration: shouldReduceMotion ? 0 : 0.42,
+          delay: shouldReduceMotion ? 0 : 0.15,
+          ease: EASE_OUT,
+        }}
+        className="mt-8 flex w-full flex-col items-stretch justify-start gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4"
       >
         <MagneticButton
           variant="default"
           size="lg"
-          className="w-full sm:w-auto justify-center"
+          className="w-full justify-center sm:w-auto"
           asChild
         >
-          <a href="#about" tabIndex={showRest ? 0 : -1}>
-            {locale === "id" ? "Jelajahi Perjalanan" : "Explore Journey"}
-            <ArrowDown className="size-4" aria-hidden="true" />
+          <a href="#about">
+            {isId ? "Jelajahi perjalanan" : "Explore journey"}
+            <ArrowDown className="size-4" strokeWidth={1.5} aria-hidden="true" />
           </a>
         </MagneticButton>
 
         <MagneticButton
           variant="outline"
           size="lg"
-          className="w-full sm:w-auto justify-center"
+          className="w-full justify-center sm:w-auto"
           asChild
         >
-          <a href="#projects" tabIndex={showRest ? 0 : -1}>
-            {locale === "id" ? "Karya Rekayasa" : "Engineering Works"}
+          <a href="#projects">
+            {isId ? "Lihat karya" : "View works"}
           </a>
         </MagneticButton>
       </motion.div>
