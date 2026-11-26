@@ -1,4 +1,3 @@
-import * as React from "react"
 import { motion, useReducedMotion } from "motion/react"
 import { ArrowDown } from "lucide-react"
 import { MagneticButton } from "@/components/refined"
@@ -11,18 +10,11 @@ export function HeroContent() {
   const { locale } = useLocale()
   const isId = locale === "id"
 
-  // Notify CompanionDock that hero content is immediately visible on load.
-  React.useEffect(() => {
-    window.dispatchEvent(
-      new CustomEvent("hero:headline-complete", { detail: true }),
-    )
-  }, [])
-
   const enterInitial = shouldReduceMotion ? false : { opacity: 0, y: 10 }
   const enterAnimate = { opacity: 1, y: 0 }
 
   return (
-    <div className="relative z-10 flex w-full max-w-3xl flex-col items-start text-left">
+    <div className="pointer-events-auto relative z-10 mx-auto flex w-full max-w-3xl flex-col items-center text-center">
       {/* Brand Philosophy Line */}
       <motion.p
         initial={enterInitial}
@@ -44,11 +36,10 @@ export function HeroContent() {
         }}
         className="font-display text-5xl font-normal leading-[1.04] tracking-[-0.02em] text-foreground sm:text-6xl lg:text-7xl"
       >
-        <span className="block">Ferdinand</span>
-        <span className="block">Ignatius Surya</span>
+        Ferdinand Ignatius Surya
       </motion.h1>
 
-      {/* Clear Role & Craft Subhead (WCAG AA contrast, no italic emphasis) */}
+      {/* Clear Role & Craft Subhead */}
       <motion.p
         initial={enterInitial}
         animate={enterAnimate}
@@ -57,7 +48,7 @@ export function HeroContent() {
           delay: shouldReduceMotion ? 0 : 0.1,
           ease: EASE_OUT,
         }}
-        className="mt-6 max-w-2xl font-sans text-base leading-7 font-normal text-foreground/85 sm:text-lg"
+        className="mt-4 max-w-xl font-sans text-base leading-7 font-normal text-foreground/85 sm:text-lg"
       >
         {isId
           ? "Software engineer dan system builder yang merancang platform web dan sistem terdistribusi yang tangguh"
@@ -73,7 +64,7 @@ export function HeroContent() {
           delay: shouldReduceMotion ? 0 : 0.15,
           ease: EASE_OUT,
         }}
-        className="mt-8 flex w-full flex-col items-stretch justify-start gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4"
+        className="mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4"
       >
         <MagneticButton
           variant="default"

@@ -1,51 +1,61 @@
+import * as React from "react"
 import { PageContainer } from "@/components/layout"
+import { HeroClouds } from "./hero-clouds"
 import { HeroContent } from "./hero-content"
-
-const ARTWORK_PATH =
-  "/Raden_Sarief_Bustaman_Saleh_-_Javanese_Landscape_with_Gunung_Merapi_and_Horseman_(ca._1867).jpg"
+import { HeroDesk } from "./hero-desk"
 
 export function Hero() {
+  const [isMobile, setIsMobile] = React.useState(false)
+  const [showDeskShadow, setShowDeskShadow] = React.useState(true)
+
+  React.useEffect(() => {
+    const syncSize = () => {
+      setIsMobile(window.innerWidth < 768)
+      window.dispatchEvent(new CustomEvent("hero:anchor-ready"))
+    }
+    const onBehindDesk = (e: Event) => {
+      setShowDeskShadow(Boolean((e as CustomEvent<boolean>).detail))
+    }
+    syncSize()
+    window.addEventListener("resize", syncSize, { passive: true })
+    window.addEventListener("companion:behind-desk", onBehindDesk)
+    return () => {
+      window.removeEventListener("resize", syncSize)
+      window.removeEventListener("companion:behind-desk", onBehindDesk)
+    }
+  }, [])
+
+  const mascotSlotSize = isMobile ? 144 : 216
+
   return (
     <section
       id="landscape"
       data-guide="act-1"
       aria-label="Act I: The Living Landscape"
-      className="relative flex min-h-[100dvh] w-full flex-col overflow-hidden bg-background"
+      className="relative flex min-h-[100dvh] w-full flex-col overflow-hidden bg-gradient-to-b from-[#EDE7DA] via-[#DFE5E1] to-warm-parchment dark:from-[#1B211E] dark:via-[#212824] dark:to-deep-charcoal"
     >
-      {/* Master Artwork Scene — Raden Saleh (ca. 1867), full bleed without synthetic blur blobs */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 select-none overflow-hidden"
-      >
-        <img
-          src={ARTWORK_PATH}
-          alt=""
-          className="h-full w-full object-cover object-[58%_bottom] sm:object-bottom filter saturate-[0.96] contrast-[1.03]"
-          loading="eager"
-          decoding="async"
-        />
-        {/* Localized scrim behind the upper-left text zone so Gunung Merapi & sky stay vivid */}
-        <div className="absolute inset-0 bg-gradient-to-b from-background/90 via-background/55 to-background/20 sm:bg-gradient-to-r sm:from-background/85 sm:via-background/40 sm:to-transparent" />
-        {/* Soft horizon transition into page background */}
-        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-background via-background/65 to-transparent" />
-      </div>
+      {/* Centered Sky Headline & Bottom-Center Desk Foreground (z-20 sits above docked mascot at z-[15] when at top) */}
+      <PageContainer className="pointer-events-none relative z-20 flex min-h-[100dvh] flex-col justify-between pt-20 pb-0 sm:pt-28">
+        <HeroContent />
 
-      {/* Composed First Screen: Vertically centered headline & actions, archival plate credit at bottom-left */}
-      <PageContainer className="relative z-10 flex min-h-[100dvh] flex-col pt-24 pb-12 sm:pt-28 sm:pb-16">
-        <div className="flex flex-1 items-center">
-          <HeroContent />
-        </div>
-
-        <div className="flex items-center gap-3 self-start pt-8">
-          <span
+        {/* Lower Center Stage: Anchor marker for CompanionDock GPU transform + Minimalist Nusantara Desk */}
+        <div className="relative mx-auto mt-16 w-full max-w-[360px] sm:mt-20 sm:max-w-[540px] md:max-w-[640px] lg:max-w-[680px]">
+          <div
+            data-hero-mascot-anchor="true"
             aria-hidden="true"
-            className="h-px w-6 bg-terracotta/70 dark:bg-antique-gold/70"
+            style={{ width: mascotSlotSize, height: mascotSlotSize }}
+            className="pointer-events-none absolute bottom-[59%] left-1/2 -translate-x-1/2"
           />
-          <p className="font-mono text-xs leading-4 tracking-[0.01em] text-foreground/75">
-            Javanese Landscape with Gunung Merapi, Raden Saleh, ca. 1867
-          </p>
+
+          {/* Minimalist Nusantara Workbench Foreground (sits in front of Wira while at Hero) */}
+          <div className="pointer-events-none relative z-20">
+            <HeroDesk showMascotShadow={showDeskShadow} />
+          </div>
         </div>
       </PageContainer>
+
+      {/* Bottom Nusantara Clouds seamlessly blending into the next section */}
+      <HeroClouds />
     </section>
   )
 }

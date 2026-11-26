@@ -177,16 +177,16 @@ function SwipeToComposeBar({
     <motion.div
       initial={shouldReduceMotion ? false : { opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.2 }}
+      transition={shouldReduceMotion ? { duration: 0 } : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
       className="flex flex-col gap-3"
     >
       <div
         ref={trackRef}
-        className="relative flex h-16 w-full max-w-md items-center rounded-full border border-antique-gold/40 bg-card/80 p-1.5 shadow-inner backdrop-blur-xl"
+        className="relative flex h-16 w-full max-w-md items-center rounded-full border border-antique-gold/40 bg-card/80 p-2 shadow-inner backdrop-blur-xl"
       >
         <motion.span
           style={shouldReduceMotion ? undefined : { opacity: hintOpacity }}
-          className="pointer-events-none absolute inset-y-0 right-4 left-16 flex items-center justify-center text-center font-mono text-xs tracking-wide text-foreground/75 select-none"
+          className="pointer-events-none absolute inset-y-0 right-4 left-16 flex items-center justify-center text-center font-mono text-xs tracking-[0.01em] text-foreground/75 select-none"
         >
           {isId ? "Geser untuk menulis email" : "Slide to compose email"}
         </motion.span>
@@ -204,22 +204,23 @@ function SwipeToComposeBar({
           onDragEnd={handleDragEnd}
           onClick={handleKnobClick}
           onKeyDown={handleKnobKeyDown}
-          whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
+          whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
           aria-label={
             isId
               ? "Geser ke kanan atau tekan Enter untuk menulis email"
               : "Slide right or press Enter to compose email"
           }
           className={cn(
-            "relative z-10 flex size-13 shrink-0 touch-pan-y items-center justify-center rounded-full shadow-sm",
+            "relative z-10 flex size-12 shrink-0 touch-pan-y items-center justify-center rounded-full shadow-sm",
             "bg-forest-ink text-soft-ivory dark:bg-antique-gold dark:text-deep-charcoal",
             "cursor-grab active:cursor-grabbing",
             "focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
           )}
         >
-          <Mail className="size-4" aria-hidden="true" />
+          <Mail className="size-4" strokeWidth={1.5} aria-hidden="true" />
           <ArrowRight
-            className="ml-0.5 size-3.5 opacity-80"
+            className="ml-1 size-3.5 opacity-80"
+            strokeWidth={1.5}
             aria-hidden="true"
           />
         </motion.button>
@@ -229,7 +230,7 @@ function SwipeToComposeBar({
         <button
           type="button"
           onClick={onUnlock}
-          className="-ml-2 inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 font-mono text-xs text-foreground/75 underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:outline-none"
+          className="-ml-2 inline-flex min-h-11 items-center gap-2 rounded-lg px-2 font-mono text-xs text-foreground/75 underline-offset-4 transition-colors hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:outline-none"
         >
           {isId
             ? "Atau klik di sini untuk membuka komposer langsung"
@@ -237,7 +238,7 @@ function SwipeToComposeBar({
         </button>
         <a
           href={`mailto:${RECIPIENT_EMAIL}`}
-          className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 font-mono text-xs text-terracotta underline-offset-4 transition-colors hover:underline focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:outline-none dark:text-antique-gold"
+          className="inline-flex min-h-11 items-center gap-2 rounded-lg px-2 font-mono text-xs text-terracotta underline-offset-4 transition-colors hover:underline focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:outline-none dark:text-antique-gold"
         >
           {RECIPIENT_EMAIL}
         </a>
@@ -281,12 +282,12 @@ function EmailComposerCard({
 
   return (
     <motion.div
-      initial={shouldReduceMotion ? false : { opacity: 0, y: 12, scale: 0.985 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
       transition={
         shouldReduceMotion
           ? { duration: 0 }
-          : { duration: 0.24, ease: "easeOut" }
+          : { duration: 0.24, ease: [0.22, 1, 0.36, 1] }
       }
     >
       <Card variant="glass" className="overflow-hidden p-0">
@@ -298,7 +299,7 @@ function EmailComposerCard({
             <span className="size-2.5 rounded-full bg-moss-green/65" />
           </div>
 
-          <span className="font-mono text-xs font-medium tracking-wide text-foreground/85">
+          <span className="font-mono text-xs font-medium tracking-[0.01em] text-foreground/85">
             {isId ? "Pesan Baru" : "New Message"}
           </span>
 
@@ -308,9 +309,9 @@ function EmailComposerCard({
             aria-label={
               isId ? "Tutup komposer email" : "Collapse email composer"
             }
-            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-1.5 rounded-lg px-2.5 font-mono text-xs text-foreground/75 transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:outline-none"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-3 font-mono text-xs text-foreground/75 transition-colors hover:bg-foreground/5 hover:text-foreground focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:outline-none"
           >
-            <X className="size-3.5" aria-hidden="true" />
+            <X className="size-4" strokeWidth={1.5} aria-hidden="true" />
             <span className="hidden sm:inline">{isId ? "Tutup" : "Close"}</span>
           </button>
         </div>
@@ -318,8 +319,8 @@ function EmailComposerCard({
         <form onSubmit={onSubmit} noValidate>
           <FieldGroup className="gap-0">
             {/* To: row */}
-            <div className="flex flex-wrap items-center gap-3 border-b border-border/60 px-5 py-3.5 sm:px-6">
-              <span className="w-16 shrink-0 font-mono text-xs tracking-wider text-foreground/75 uppercase">
+            <div className="flex flex-wrap items-center gap-3 border-b border-border/60 px-5 py-4 sm:px-6">
+              <span className="w-16 shrink-0 font-mono text-xs tracking-[0.01em] text-foreground/75">
                 {isId ? "Kepada" : "To"}
               </span>
               <Badge
@@ -332,17 +333,17 @@ function EmailComposerCard({
 
             {/* From: row */}
             <div className="flex flex-col gap-3 border-b border-border/60 px-5 py-4 sm:flex-row sm:items-start sm:px-6">
-              <span className="w-16 shrink-0 font-mono text-xs tracking-wider text-foreground/75 uppercase sm:pt-2">
+              <span className="w-16 shrink-0 font-mono text-xs tracking-[0.01em] text-foreground/75 sm:pt-2">
                 {isId ? "Dari" : "From"}
               </span>
               <div className="grid flex-1 grid-cols-1 gap-4 sm:grid-cols-2">
                 <Field
                   data-invalid={errors.name ? true : undefined}
-                  className="gap-1.5"
+                  className="gap-2"
                 >
                   <FieldLabel
                     htmlFor={nameId}
-                    className="font-mono text-[11px] tracking-wider text-foreground/75 uppercase"
+                    className="font-mono text-xs tracking-[0.01em] text-foreground/75"
                   >
                     {isId ? "Nama" : "Name"}
                   </FieldLabel>
@@ -365,11 +366,11 @@ function EmailComposerCard({
 
                 <Field
                   data-invalid={errors.email ? true : undefined}
-                  className="gap-1.5"
+                  className="gap-2"
                 >
                   <FieldLabel
                     htmlFor={emailId}
-                    className="font-mono text-[11px] tracking-wider text-foreground/75 uppercase"
+                    className="font-mono text-xs tracking-[0.01em] text-foreground/75"
                   >
                     Email
                   </FieldLabel>
@@ -402,11 +403,11 @@ function EmailComposerCard({
               >
                 <FieldLabel
                   htmlFor={subjectId}
-                  className="shrink-0 font-mono text-xs tracking-wider text-foreground/75 uppercase sm:w-16 sm:pt-2.5"
+                  className="shrink-0 font-mono text-xs tracking-[0.01em] text-foreground/75 sm:w-16 sm:pt-3"
                 >
                   {isId ? "Subjek" : "Subject"}
                 </FieldLabel>
-                <FieldContent className="flex-1 gap-1.5">
+                <FieldContent className="flex-1 gap-2">
                   <Input
                     ref={refs.subjectInputRef}
                     id={subjectId}
@@ -416,8 +417,8 @@ function EmailComposerCard({
                     onChange={(e) => onChange("subject", e.target.value)}
                     placeholder={
                       isId
-                        ? "Kolaborasi rekayasa, peluang karir, atau diskusi..."
-                        : "Engineering collaboration, role opportunity, or inquiry..."
+                        ? "Kolaborasi rekayasa, peluang karir, atau diskusi"
+                        : "Engineering collaboration, role opportunity, or inquiry"
                     }
                     aria-invalid={errors.subject ? true : undefined}
                     aria-describedby={
@@ -449,14 +450,14 @@ function EmailComposerCard({
                   onChange={(e) => onChange("message", e.target.value)}
                   placeholder={
                     isId
-                      ? "Tulis pesan Anda di sini selayaknya menulis email..."
-                      : "Write your message here just like composing a regular email..."
+                      ? "Tulis pesan Anda di sini selayaknya menulis email"
+                      : "Write your message here just like composing a regular email"
                   }
                   aria-invalid={errors.message ? true : undefined}
                   aria-describedby={
                     errors.message ? `${messageId}-error` : undefined
                   }
-                  className="min-h-36 rounded-xl border-transparent bg-transparent px-2 py-1.5 focus-visible:border-ring/50 focus-visible:ring-2 focus-visible:ring-ring/25"
+                  className="min-h-36 rounded-xl border-transparent bg-transparent px-2 py-2 focus-visible:border-ring/50 focus-visible:ring-2 focus-visible:ring-ring/25"
                 />
                 <FieldError id={`${messageId}-error`}>
                   {errors.message}

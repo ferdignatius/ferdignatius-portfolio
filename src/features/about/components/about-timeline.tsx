@@ -96,12 +96,12 @@ export function AboutTimeline() {
                 className="min-h-11 gap-2 rounded-full px-4 text-xs font-medium"
               >
                 {FilterIcon && (
-                  <FilterIcon className="size-3.5" aria-hidden="true" />
+                  <FilterIcon className="size-4" strokeWidth={1.5} aria-hidden="true" />
                 )}
                 <span>{option.label[locale]}</span>
                 <span
                   className={cn(
-                    "font-mono text-[11px] tabular-nums",
+                    "font-mono text-xs tabular-nums",
                     isSelected ? "opacity-85" : "text-foreground/65",
                   )}
                 >
@@ -148,14 +148,14 @@ export function AboutTimeline() {
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "absolute top-6 -left-[30.5px] size-3 rounded-full border-2 border-background ring-1 ring-antique-gold/50 sm:-left-[38.5px]",
+                    "absolute top-6 -left-[31px] size-3 rounded-full border-2 border-background ring-1 ring-antique-gold/50 sm:-left-[39px]",
                     isCareer ? "bg-terracotta" : "bg-antique-gold",
                   )}
                 />
 
                 <Card
                   variant="bordered"
-                  className="flex flex-col gap-4 p-6 transition-colors hover:border-antique-gold/60"
+                  className="flex flex-col gap-4 p-6"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="flex items-start gap-3">
@@ -163,7 +163,7 @@ export function AboutTimeline() {
                         aria-hidden="true"
                         className="mt-0.5 inline-flex size-10 shrink-0 items-center justify-center rounded-xl border border-border/80 bg-background/70 text-terracotta dark:text-antique-gold"
                       >
-                        <CategoryIcon className="size-4" />
+                        <CategoryIcon className="size-4" strokeWidth={1.5} />
                       </span>
 
                       <div className="flex flex-col gap-1">
@@ -182,14 +182,14 @@ export function AboutTimeline() {
                           </span>
                         </div>
 
-                        <h3 className="font-heading text-xl font-medium tracking-tight text-foreground sm:text-2xl">
+                        <h3 className="font-heading text-xl font-medium text-foreground sm:text-2xl">
                           {entry.title[locale]}
                         </h3>
                       </div>
                     </div>
 
-                    <span className="inline-flex items-center gap-1.5 font-mono text-xs text-foreground/75">
-                      <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
+                    <span className="inline-flex items-center gap-2 font-mono text-xs text-foreground/75">
+                      <MapPin className="size-3.5 shrink-0" strokeWidth={1.5} aria-hidden="true" />
                       <span>{entry.location}</span>
                     </span>
                   </div>
@@ -208,7 +208,7 @@ export function AboutTimeline() {
                       {highlights.map((highlight, idx) => (
                         <li
                           key={`${entry.id}-highlight-${idx}`}
-                          className="flex items-start gap-2.5 font-sans text-sm leading-relaxed text-foreground/85"
+                          className="flex items-start gap-3 font-sans text-sm leading-relaxed text-foreground/85"
                         >
                           <span
                             aria-hidden="true"

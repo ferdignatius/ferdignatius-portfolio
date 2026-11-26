@@ -53,16 +53,16 @@ export function AboutPhilosophy() {
             <Card
               key={pillar.id}
               variant="bordered"
-              className="flex flex-col justify-between space-y-3 p-6 transition-colors hover:border-antique-gold/60"
+              className="flex flex-col justify-between gap-4 p-6"
             >
               <div className="flex flex-col gap-3">
                 <div className="flex items-start justify-between gap-3">
-                  <div className="flex flex-col gap-0.5">
+                  <div className="flex flex-col gap-1">
                     <EditorialLabel accent="terracotta">
                       {`0${index + 1} · ${primaryTerm}`}
                     </EditorialLabel>
                     {secondaryTerm && (
-                      <span className="font-mono text-[11px] text-foreground/65">
+                      <span className="font-mono text-xs text-foreground/65">
                         {secondaryTerm}
                       </span>
                     )}
@@ -71,11 +71,11 @@ export function AboutPhilosophy() {
                     aria-hidden="true"
                     className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-border/80 bg-background/70 text-terracotta dark:text-antique-gold"
                   >
-                    <Icon className="size-4" />
+                    <Icon className="size-4" strokeWidth={1.5} />
                   </span>
                 </div>
 
-                <h3 className="font-heading text-xl font-medium tracking-tight text-foreground">
+                <h3 className="font-heading text-xl font-medium text-foreground">
                   {pillar.title[locale]}
                 </h3>
               </div>

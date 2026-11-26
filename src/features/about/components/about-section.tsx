@@ -16,7 +16,7 @@ export function AboutSection() {
       id="about"
       className="scroll-mt-16"
       title={isId ? "Harmoni Rekayasa" : "Harmony of Systems"}
-      titleLine2={isId ? "dan Kebijaksanaan Nusantara." : "and Archipelago Wisdom."}
+      titleLine2={isId ? "dan Kebijaksanaan Nusantara" : "and Archipelago Wisdom"}
       description={
         isId
           ? "Merancang arsitektur sistem skala tinggi dengan kepekaan rasa Nusantara. Kode dibangun untuk keandalan jangka panjang, sistem tangguh, dan antarmuka presisi."

@@ -38,16 +38,16 @@ export function AboutAchievements() {
           <Card
             key={item.id}
             variant="bordered"
-            className="flex flex-col justify-between gap-5 p-6 transition-colors hover:border-antique-gold/60"
+            className="flex flex-col justify-between gap-4 p-6"
           >
             <div className="flex flex-col gap-3">
               <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-2.5">
+                <div className="flex items-center gap-3">
                   <span
                     aria-hidden="true"
                     className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-antique-gold/40 bg-antique-gold/10 text-terracotta dark:text-antique-gold"
                   >
-                    <Award className="size-4" />
+                    <Award className="size-4" strokeWidth={1.5} />
                   </span>
                   <span className="font-mono text-xs font-medium text-foreground/75 tabular-nums">
                     {item.year}
@@ -65,7 +65,7 @@ export function AboutAchievements() {
                 {item.category[locale]}
               </EditorialLabel>
 
-              <h3 className="font-heading text-xl font-medium tracking-tight text-foreground">
+              <h3 className="font-heading text-xl font-medium text-foreground">
                 {item.title[locale]}
               </h3>
             </div>

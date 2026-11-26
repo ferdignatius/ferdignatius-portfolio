@@ -48,8 +48,30 @@ export function CompanionDock() {
   const [bubble, setBubble] = React.useState<ActiveBubble | null>(null)
   const [travelTilt, setTravelTilt] = React.useState(0)
   const [isMobileViewport, setIsMobileViewport] = React.useState(false)
-  const [isHeadlineComplete, setIsHeadlineComplete] = React.useState(false)
+  const [isBehindDesk, setIsBehindDesk] = React.useState(false)
+  const [isAtHeroDesk, setIsAtHeroDesk] = React.useState(false)
   const [viewportSize, setViewportSize] = React.useState({ w: 1280, h: 800 })
+
+  const heroAnchorRef = React.useRef<{
+    docCenterX: number
+    docCenterY: number
+    anchorSize: number
+    dockCenterX: number
+    dockCenterY: number
+    scrollRange: number
+  } | null>(null)
+  const currentOffsetXRef = React.useRef(0)
+
+  const heroX = useMotionValue(0)
+  const heroY = useMotionValue(0)
+  const heroScale = useMotionValue(1)
+  const springHeroX = useSpring(heroX, { stiffness: 420, damping: 38, mass: 0.25 })
+  const springHeroY = useSpring(heroY, { stiffness: 420, damping: 38, mass: 0.25 })
+  const springHeroScale = useSpring(heroScale, {
+    stiffness: 420,
+    damping: 38,
+    mass: 0.25,
+  })
 
   const dockRef = React.useRef<HTMLDivElement | null>(null)
   const dragMovedRef = React.useRef(false)
@@ -64,34 +86,120 @@ export function CompanionDock() {
 
   const isId = locale === "id"
 
-  React.useEffect(() => {
-    setMounted(true)
-    const syncViewport = () => {
-      setIsMobileViewport(window.innerWidth < 768)
-      setViewportSize({ w: window.innerWidth, h: window.innerHeight })
-    }
-    const onHeadlineComplete = (e: Event) => {
-      setIsHeadlineComplete(Boolean((e as CustomEvent<boolean>).detail))
-    }
-    syncViewport()
-    if (!document.getElementById("landscape")) {
-      setIsHeadlineComplete(true)
-    }
-    window.addEventListener("resize", syncViewport, { passive: true })
-    window.addEventListener("hero:headline-complete", onHeadlineComplete)
-    return () => {
-      window.removeEventListener("resize", syncViewport)
-      window.removeEventListener("hero:headline-complete", onHeadlineComplete)
-    }
-  }, [])
-
-  const isHeroShowcase =
-    !isHeadlineComplete && !isOpen && activity !== "guiding"
-  const heroScale = isHeroShowcase ? (isMobileViewport ? 1.6 : 2.1) : 1
   const baseSize = isMobileViewport ? 72 : 124
   const mascotSizePx = Math.round(baseSize * prefs.size)
   const dockMargin = isMobileViewport ? 16 : 24
   const minY = -Math.max(0, viewportSize.h - mascotSizePx - dockMargin * 2)
+
+  React.useEffect(() => {
+    setMounted(true)
+
+    const measureAnchor = () => {
+      const mobile = window.innerWidth < 768
+      setIsMobileViewport(mobile)
+      setViewportSize({ w: window.innerWidth, h: window.innerHeight })
+
+      const anchor = document.querySelector<HTMLElement>(
+        "[data-hero-mascot-anchor='true']",
+      )
+      if (!anchor) {
+        heroAnchorRef.current = null
+        return
+      }
+
+      const rect = anchor.getBoundingClientRect()
+      const rightM = mobile ? 16 : 24
+      const bottomM = mobile ? 16 : 20
+      const dockBase = mobile ? 72 : 124
+      const dockSize = Math.round(dockBase * prefs.size)
+
+      heroAnchorRef.current = {
+        docCenterX: rect.left + window.scrollX + rect.width / 2,
+        docCenterY: rect.top + window.scrollY + rect.height / 2,
+        anchorSize: rect.width,
+        dockCenterX: window.innerWidth - rightM - dockSize / 2,
+        dockCenterY: window.innerHeight - bottomM - dockSize / 2,
+        scrollRange: Math.max(240, Math.min(440, window.innerHeight * 0.48)),
+      }
+    }
+
+    const onCompanionOpen = () => {
+      setIsOpen(true)
+    }
+
+    measureAnchor()
+    window.addEventListener("resize", measureAnchor, { passive: true })
+    window.addEventListener("hero:anchor-ready", measureAnchor)
+    window.addEventListener("companion:open", onCompanionOpen)
+    return () => {
+      window.removeEventListener("resize", measureAnchor)
+      window.removeEventListener("hero:anchor-ready", measureAnchor)
+      window.removeEventListener("companion:open", onCompanionOpen)
+    }
+  }, [prefs.size])
+
+  // Single 60fps GPU-composited scroll-scrubbed controller (zero unmount/remount or layout reads on scroll)
+  React.useEffect(() => {
+    let rafId = 0
+
+    const syncTransform = () => {
+      rafId = 0
+      const anchor = heroAnchorRef.current
+      if (!anchor || isOpen || activity === "guiding" || prefs.isHidden) {
+        heroX.set(0)
+        heroY.set(0)
+        heroScale.set(1)
+        setIsBehindDesk((prev) => (prev ? false : prev))
+        setIsAtHeroDesk((prev) => (prev ? false : prev))
+        return
+      }
+
+      const raw = Math.max(0, Math.min(1, window.scrollY / anchor.scrollRange))
+      const t = raw * raw * (3 - 2 * raw)
+      const targetScale = anchor.anchorSize / Math.max(1, mascotSizePx)
+      const startX = anchor.docCenterX - anchor.dockCenterX - currentOffsetXRef.current
+      const startY = anchor.docCenterY - window.scrollY - anchor.dockCenterY
+
+      heroX.set(startX * (1 - t))
+      heroY.set(startY * (1 - t))
+      heroScale.set(1 + (targetScale - 1) * (1 - t))
+
+      const behind = t < 0.08
+      const inHero = t < 0.85
+      setIsBehindDesk((prev) => (prev === behind ? prev : behind))
+      setIsAtHeroDesk((prev) => (prev === inHero ? prev : inHero))
+    }
+
+    const scheduleSync = () => {
+      if (rafId !== 0) return
+      rafId = window.requestAnimationFrame(syncTransform)
+    }
+
+    syncTransform()
+    window.addEventListener("scroll", scheduleSync, { passive: true })
+    window.addEventListener("resize", scheduleSync, { passive: true })
+    window.addEventListener("hero:anchor-ready", scheduleSync)
+    return () => {
+      if (rafId !== 0) window.cancelAnimationFrame(rafId)
+      window.removeEventListener("scroll", scheduleSync)
+      window.removeEventListener("resize", scheduleSync)
+      window.removeEventListener("hero:anchor-ready", scheduleSync)
+    }
+  }, [
+    activity,
+    heroScale,
+    heroX,
+    heroY,
+    isOpen,
+    mascotSizePx,
+    prefs.isHidden,
+  ])
+
+  React.useEffect(() => {
+    window.dispatchEvent(
+      new CustomEvent("companion:behind-desk", { detail: isBehindDesk }),
+    )
+  }, [isBehindDesk])
 
   const rawY = useMotionValue(0)
   const springY = useSpring(rawY, {
@@ -136,7 +244,7 @@ export function CompanionDock() {
       isDragging ||
       activity === "sleepy" ||
       activity === "guiding" ||
-      isHeroShowcase,
+      isAtHeroDesk,
     reducedMotion,
     mascotWidth: mascotSizePx,
     dockRef,
@@ -145,6 +253,10 @@ export function CompanionDock() {
       window.setTimeout(() => setTravelTilt(0), 500)
     },
   })
+
+  React.useEffect(() => {
+    currentOffsetXRef.current = currentOffsetX
+  }, [currentOffsetX])
 
   const moveToPosition = React.useCallback(
     (targetOffsetX: number, targetOffsetY: number) => {
@@ -522,7 +634,7 @@ export function CompanionDock() {
       <motion.div
         ref={dockRef}
         style={{ x: springX, y: springY }}
-        drag={isOpen || isHeroShowcase ? false : true}
+        drag={!isOpen && !isAtHeroDesk}
         dragConstraints={{
           left: bounds.minX,
           right: bounds.maxX,
@@ -534,29 +646,15 @@ export function CompanionDock() {
         onDragStart={handleDragStart}
         onDrag={handleDrag}
         onDragEnd={handleDragEnd}
-        className="fixed right-4 bottom-4 z-40 touch-none select-none sm:right-6 sm:bottom-5"
+        className={`fixed right-4 bottom-4 touch-none select-none sm:right-6 sm:bottom-5 ${isBehindDesk ? "z-[15]" : "z-40"}`}
       >
         <motion.div
-          animate={{
-            x: isHeroShowcase
-                ? isMobileViewport
-                  ? -(viewportSize.w / 2 - dockMargin - mascotSizePx / 2) -
-                  currentOffsetX
-                  : -Math.max(24, (viewportSize.w - 1152) / 2 + 40) -
-                  currentOffsetX
-                : 0,
-            y: isHeroShowcase
-                ? isMobileViewport
-                  ? -(viewportSize.h * 0.74 - (mascotSizePx / 2 + dockMargin))
-                  : -(viewportSize.h * 0.5 - (mascotSizePx / 2 + 20))
-                : 0,
-          }}
-          transition={
+          style={
             reducedMotion
-              ? { duration: 0 }
-              : { type: "spring", stiffness: 210, damping: 26, mass: 0.9 }
+              ? { x: heroX, y: heroY, scale: heroScale }
+              : { x: springHeroX, y: springHeroY, scale: springHeroScale }
           }
-          className="relative"
+          className="relative will-change-transform"
         >
           {/* Chat Panel anchored cleanly above Wira on desktop */}
           {isOpen && !isMobileViewport && (
@@ -586,16 +684,15 @@ export function CompanionDock() {
             </div>
           )}
 
-          {/* Speech Bubble when chat is closed */}
-          {!isOpen && (
+          {/* Speech Bubble when chat is closed (suppressed while tucked behind Hero desk) */}
+          {!isOpen && !isAtHeroDesk && (
             <CompanionBubble
               visible={Boolean(bubble)}
               text={bubble?.text ?? ""}
-              align={isHeroShowcase && isMobileViewport ? "center" : bubbleAlign}
+              align={bubbleAlign}
               locale={locale}
               actionLabel={bubble?.actionLabel}
               reducedMotion={reducedMotion}
-              elevated={isHeroShowcase}
               onAction={
                 bubble?.actionQuery
                   ? () => {
@@ -624,8 +721,8 @@ export function CompanionDock() {
             onMouseLeave={() => setIsHovered(false)}
             onDoubleClick={handleGentlePet}
           >
-            {/* Quick Hide pill shown gently on hover when chat is closed */}
-            {!isOpen && (
+            {/* Quick Hide pill shown gently on hover when docked & chat is closed */}
+            {!isOpen && !isAtHeroDesk && (
               <button
                 type="button"
                 onClick={(e) => {
@@ -646,10 +743,9 @@ export function CompanionDock() {
               onKeyDown={handleKeyDown}
               animate={
                 reducedMotion
-                    ? { scale: heroScale }
-                    : {
+                  ? undefined
+                  : {
                       rotate: travelTilt,
-                      scale: heroScale,
                     }
               }
               transition={
@@ -663,16 +759,17 @@ export function CompanionDock() {
                   ? "Wira — Asisten Wayang Nusantara. Klik untuk obrolan, geser atau gunakan panah kiri kanan untuk bergerak horizontal."
                   : "Wira — Nusantara Wayang Companion. Click to chat, drag or use left/right arrows to move horizontally."
               }
-              className="flex min-h-[44px] min-w-[44px] cursor-grab items-center justify-center rounded-full active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta"
+              className={`flex min-h-[44px] min-w-[44px] items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta ${isAtHeroDesk ? "cursor-pointer" : "cursor-grab active:cursor-grabbing"}`}
             >
               <CompanionMascotRive
-                mood={effectiveMood}
+                mood={isAtHeroDesk && !isOpen ? 8 : effectiveMood}
                 emotion={soul.emotion}
                 microMotion={microMotion}
                 isSpeaking={activity === "speaking"}
                 isHovered={isHovered}
                 sizePx={mascotSizePx}
                 reducedMotion={reducedMotion}
+                hideShadow={isBehindDesk}
               />
             </motion.button>
           </div>

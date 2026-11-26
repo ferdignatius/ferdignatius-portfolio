@@ -110,8 +110,8 @@ export function AboutToc() {
         aria-label={isId ? "Daftar Isi" : "Table of Contents"}
         className="sticky top-28 space-y-3 rounded-xl border border-border/40 bg-background/50 p-4 backdrop-blur-md"
       >
-        <p className="font-mono text-[11px] uppercase tracking-widest text-foreground/70">
-          {isId ? "Daftar Isi" : "On This Page"}
+        <p className="font-mono text-xs tracking-[0.01em] text-foreground/70">
+          {isId ? "Daftar isi" : "On this page"}
         </p>
 
         <ul className="flex flex-col border-l border-border/60">
@@ -125,7 +125,7 @@ export function AboutToc() {
                   onClick={(event) => handleSelect(event, item.id)}
                   aria-current={isActive ? "location" : undefined}
                   className={cn(
-                    "-ml-px flex min-h-10 items-center gap-2 rounded-r-md border-l-2 py-2 pl-3.5 font-mono text-xs transition-colors outline-none",
+                    "-ml-px flex min-h-10 items-center gap-2 rounded-r-md border-l-2 py-2 pl-4 font-mono text-xs transition-colors outline-none",
                     "focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                     "motion-reduce:transition-none",
                     isActive
