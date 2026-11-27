@@ -1,3 +1,23 @@
+export const TESTIMONIALS_UI_COPY = {
+  defaultPinnedIndex: 1,
+  groupAriaLabel: {
+    id: "Testimoni rekan kerja dan kolaborator",
+    en: "Testimonials from colleagues and collaborators",
+  },
+  epilogue: {
+    heading: {
+      id: "Dibangun untuk Kolaborasi",
+      en: "Built with People in Mind",
+    },
+    description: {
+      id: "Tertarik mendiskusikan peran rekayasa, arsitektur sistem, atau proyek bermakna? Geser bilah di bawah untuk langsung mengirim email.",
+      en: "Interested in discussing engineering leadership, system architecture, or meaningful products? Slide below to open an email directly.",
+    },
+    backdropSrc:
+      "/Raden_Sarief_Bustaman_Saleh_-_Javanese_Landscape_with_Gunung_Merapi_and_Horseman_(ca._1867).jpg",
+  },
+} as const
+
 export interface CollaboratorTestimonial {
   id: string
   name: string

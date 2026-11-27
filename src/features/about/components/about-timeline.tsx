@@ -10,28 +10,18 @@ import {
 } from "@/components/refined"
 import { TimelineComponent05, type Release } from "@/components/ui/timeline"
 import { cn } from "@/lib/utils"
-import { TIMELINE_ENTRIES, type TimelineCategory } from "../data/about-data"
-
-type TimelineFilter = "all" | TimelineCategory
-
-interface FilterOption {
-  value: TimelineFilter
-  label: {
-    id: string
-    en: string
-  }
-}
-
-const FILTER_OPTIONS: FilterOption[] = [
-  { value: "all", label: { id: "Semua", en: "All" } },
-  { value: "career", label: { id: "Karir", en: "Career" } },
-  { value: "education", label: { id: "Edukasi", en: "Education" } },
-]
+import {
+  ABOUT_UI_COPY,
+  TIMELINE_ENTRIES,
+  TIMELINE_FILTER_OPTIONS,
+  type TimelineFilterCategory,
+} from "../data/about-data"
 
 export function AboutTimeline() {
   const { locale } = useLocale()
-  const isId = locale === "id"
-  const [activeFilter, setActiveFilter] = React.useState<TimelineFilter>("all")
+  const copy = ABOUT_UI_COPY.timeline
+  const [activeFilter, setActiveFilter] =
+    React.useState<TimelineFilterCategory>("all")
 
   const counts = React.useMemo(
     () => ({
@@ -54,13 +44,7 @@ export function AboutTimeline() {
     () =>
       filteredEntries.map((entry, index) => {
         const isCareer = entry.category === "career"
-        const categoryLabel = isCareer
-          ? isId
-            ? "Karir"
-            : "Career"
-          : isId
-            ? "Edukasi"
-            : "Education"
+        const categoryLabel = copy.categoryLabels[entry.category][locale]
         const highlights = entry.highlights[locale]
 
         return {
@@ -73,7 +57,7 @@ export function AboutTimeline() {
               ? [
                   {
                     kind: isCareer ? "new" : "updates",
-                    label: isId ? "Sorotan & Dampak" : "Highlights & Impact",
+                    label: copy.highlightsLabel[locale],
                     items: highlights,
                     defaultOpen: index === 0,
                   },
@@ -81,7 +65,7 @@ export function AboutTimeline() {
               : undefined,
         }
       }),
-    [filteredEntries, isId, locale],
+    [copy.categoryLabels, copy.highlightsLabel, filteredEntries, locale],
   )
 
   return (
@@ -93,24 +77,22 @@ export function AboutTimeline() {
       <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
         <div className="flex max-w-xl flex-col gap-3">
           <EditorialLabel accent="terracotta">
-            {isId ? "03 · Karir & Edukasi" : "03 · Career & Education"}
+            {copy.label[locale]}
           </EditorialLabel>
           <SectionHeading as="h2" id="timeline-heading">
-            {isId ? "Perjalanan Karir & Edukasi" : "Career & Education"}
+            {copy.heading[locale]}
           </SectionHeading>
           <BodyCopy className="text-foreground/85">
-            {isId
-              ? "Linimasa kronologis pengalaman rekayasa perangkat lunak dan landasan akademik."
-              : "Chronological record of engineering roles and academic computer science foundations."}
+            {copy.description[locale]}
           </BodyCopy>
         </div>
 
         <div
           role="group"
-          aria-label={isId ? "Filter lini masa" : "Filter timeline"}
+          aria-label={copy.filterAriaLabel[locale]}
           className="flex flex-wrap items-center gap-2"
         >
-          {FILTER_OPTIONS.map((option) => {
+          {TIMELINE_FILTER_OPTIONS.map((option) => {
             const isSelected = activeFilter === option.value
             const FilterIcon =
               option.value === "career"
@@ -152,9 +134,10 @@ export function AboutTimeline() {
       </div>
 
       <p className="sr-only" aria-live="polite">
-        {isId
-          ? `Menampilkan ${filteredEntries.length} entri lini masa.`
-          : `Showing ${filteredEntries.length} timeline entries.`}
+        {copy.countTemplate[locale].replace(
+          "{count}",
+          String(filteredEntries.length),
+        )}
       </p>
 
       {filteredEntries.length === 0 ? (
@@ -163,9 +146,7 @@ export function AboutTimeline() {
           className="flex flex-col items-center gap-4 p-8 text-center"
         >
           <BodyCopy size="sm" className="text-foreground/80">
-            {isId
-              ? "Belum ada entri untuk kategori ini."
-              : "No timeline entries match this category."}
+            {copy.emptyMessage[locale]}
           </BodyCopy>
           <MagneticButton
             type="button"
@@ -174,7 +155,7 @@ export function AboutTimeline() {
             onClick={() => setActiveFilter("all")}
             className="min-h-11 rounded-full px-5"
           >
-            {isId ? "Tampilkan Semua" : "Show All"}
+            {copy.showAllLabel[locale]}
           </MagneticButton>
         </Card>
       ) : (

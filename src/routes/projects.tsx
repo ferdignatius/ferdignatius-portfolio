@@ -8,7 +8,6 @@ import {
   DisplayHeading,
   EditorialLabel,
   MagneticButton,
-  OrnamentalDivider,
 } from "@/components/refined"
 import { Badge } from "@/components/ui/badge"
 import {
@@ -16,22 +15,16 @@ import {
   type GalleryAccordionItem,
 } from "@/components/ui/gallery-modal-accordion"
 import {
+  getCaseFlowLabels,
+  toGalleryAccordionItem,
+} from "@/features/works/components/projects-section"
+import {
+  PROJECT_FILTER_OPTIONS,
   PROJECTS,
-  type ProjectCategory,
+  WORKS_UI_COPY,
+  type ProjectFilterCategory,
 } from "@/features/works/data/projects-data"
 import { cn } from "@/lib/utils"
-
-type CategoryFilter = "all" | ProjectCategory
-
-const FILTER_OPTIONS: {
-  value: CategoryFilter
-  label: { id: string; en: string }
-}[] = [
-  { value: "all", label: { id: "Semua", en: "All" } },
-  { value: "systems", label: { id: "Sistem", en: "Systems" } },
-  { value: "frontend", label: { id: "Frontend", en: "Frontend" } },
-  { value: "platform", label: { id: "Platform", en: "Platform" } },
-]
 
 export const Route = createFileRoute("/projects")({
   head: () => ({
@@ -46,8 +39,8 @@ export const Route = createFileRoute("/projects")({
 
 function ProjectsPage() {
   const { locale } = useLocale()
-  const isId = locale === "id"
-  const [activeFilter, setActiveFilter] = React.useState<CategoryFilter>("all")
+  const [activeFilter, setActiveFilter] =
+    React.useState<ProjectFilterCategory>("all")
   const [selectedItem, setSelectedItem] =
     React.useState<GalleryAccordionItem | null>(null)
 
@@ -66,19 +59,8 @@ function ProjectsPage() {
     return PROJECTS.filter((p) => p.category === activeFilter)
   }, [activeFilter])
 
-  const toModalItem = (project: (typeof PROJECTS)[number]): GalleryAccordionItem => ({
-    id: project.id,
-    title: project.title,
-    subtitle: project.subtitle[locale],
-    description: project.description[locale],
-    imageSrc: project.imageSrc,
-    imageAlt: project.imageAlt,
-    meta: `${project.categoryLabel[locale]} · ${project.year}`,
-    tags: project.tags,
-    highlights: project.highlights[locale],
-    liveUrl: project.liveUrl,
-    repoUrl: project.repoUrl,
-  })
+  const toModalItem = (project: (typeof PROJECTS)[number]): GalleryAccordionItem =>
+    toGalleryAccordionItem(project, locale)
 
   return (
     <div className="pt-28 pb-24 sm:pt-32">
@@ -86,24 +68,22 @@ function ProjectsPage() {
         <header className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl space-y-3">
             <EditorialLabel accent="moss-green">
-              {isId ? "Arsip Karya" : "Engineering Archive"}
+              {WORKS_UI_COPY.archivePage.label[locale]}
             </EditorialLabel>
             <DisplayHeading as="h1">
-              {isId ? "Semua Proyek & Eksplorasi" : "All Works & Explorations"}
+              {WORKS_UI_COPY.archivePage.heading[locale]}
             </DisplayHeading>
             <BodyCopy size="lg" className="text-foreground/85">
-              {isId
-                ? "Kumpulan arsitektur sistem terdistribusi, platform produksi, dan sistem desain yang dibangun dengan ketelitian teknis."
-                : "Selected distributed architectures, production platforms, and design systems built for long-term resilience."}
+              {WORKS_UI_COPY.archivePage.description[locale]}
             </BodyCopy>
           </div>
 
           <div
             role="group"
-            aria-label={isId ? "Filter kategori proyek" : "Filter project category"}
+            aria-label={WORKS_UI_COPY.archivePage.filterAriaLabel[locale]}
             className="flex flex-wrap items-center gap-2"
           >
-            {FILTER_OPTIONS.map((option) => {
+            {PROJECT_FILTER_OPTIONS.map((option) => {
               const isSelected = activeFilter === option.value
               return (
                 <MagneticButton
@@ -129,8 +109,6 @@ function ProjectsPage() {
             })}
           </div>
         </header>
-
-        <OrnamentalDivider symbol="diamond" />
 
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filteredProjects.map((project) => (
@@ -187,7 +165,8 @@ function ProjectsPage() {
 
       <ProjectDetailModal
         item={selectedItem}
-        closeLabel={isId ? "Tutup detail proyek" : "Close project details"}
+        closeLabel={WORKS_UI_COPY.archivePage.closeLabel[locale]}
+        caseFlowLabels={getCaseFlowLabels(locale)}
         onClose={() => setSelectedItem(null)}
       />
     </div>

@@ -5,7 +5,10 @@ import { BodyCopy, SectionAtmosphere, SectionHeading } from "@/components/refine
 import { useLocale } from "@/components/providers/locale-provider"
 import { EmailSwipeComposer } from "@/features/about/components/contact-form"
 import { cn } from "@/lib/utils"
-import { COLLABORATOR_TESTIMONIALS } from "../data/testimonials"
+import {
+  COLLABORATOR_TESTIMONIALS,
+  TESTIMONIALS_UI_COPY,
+} from "../data/testimonials"
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const
 
@@ -34,10 +37,11 @@ const BUBBLE_SLOT_CLASSES = [
 
 export function ContactSection() {
   const { locale } = useLocale()
-  const isId = locale === "id"
   const shouldReduceMotion = Boolean(useReducedMotion())
 
-  const [pinnedIndex, setPinnedIndex] = React.useState<number>(1)
+  const [pinnedIndex, setPinnedIndex] = React.useState<number>(
+    TESTIMONIALS_UI_COPY.defaultPinnedIndex,
+  )
   const [hoveredIndex, setHoveredIndex] = React.useState<number | null>(null)
 
   const activeIndex = hoveredIndex ?? pinnedIndex
@@ -105,11 +109,7 @@ export function ContactSection() {
           {/* Fanned 5-Card Portrait Deck spanning standard max-w-[1440px] container */}
           <div
             role="group"
-            aria-label={
-              isId
-                ? "Testimoni rekan kerja dan kolaborator"
-                : "Testimonials from colleagues and collaborators"
-            }
+            aria-label={TESTIMONIALS_UI_COPY.groupAriaLabel[locale]}
             className="flex w-full items-end justify-center -space-x-3 pt-4 pb-8 sm:-space-x-5 sm:pb-10 lg:-space-x-6"
           >
             {COLLABORATOR_TESTIMONIALS.map((person, index) => {
@@ -181,7 +181,7 @@ export function ContactSection() {
           {/* Epilogue CTA Banner with Raden Saleh Landscape Backdrop */}
           <div className="relative mt-8 w-full overflow-hidden rounded-3xl border border-border/60 px-6 py-12 shadow-sm sm:px-10 sm:py-16">
             <img
-              src="/Raden_Sarief_Bustaman_Saleh_-_Javanese_Landscape_with_Gunung_Merapi_and_Horseman_(ca._1867).jpg"
+              src={TESTIMONIALS_UI_COPY.epilogue.backdropSrc}
               alt=""
               aria-hidden="true"
               loading="lazy"
@@ -197,12 +197,10 @@ export function ContactSection() {
               {/* Centered Contact Headline + Subhead */}
               <div className="mb-8 flex max-w-2xl flex-col items-center gap-3">
                 <SectionHeading as="h2" id="contact-epilogue-heading">
-                  {isId ? "Dibangun untuk Kolaborasi" : "Built with People in Mind"}
+                  {TESTIMONIALS_UI_COPY.epilogue.heading[locale]}
                 </SectionHeading>
                 <BodyCopy className="text-foreground/85">
-                  {isId
-                    ? "Tertarik mendiskusikan peran rekayasa, arsitektur sistem, atau proyek bermakna? Geser bilah di bawah untuk langsung mengirim email."
-                    : "Interested in discussing engineering leadership, system architecture, or meaningful products? Slide below to open an email directly."}
+                  {TESTIMONIALS_UI_COPY.epilogue.description[locale]}
                 </BodyCopy>
               </div>
 

@@ -7,11 +7,11 @@ import {
   SectionHeading,
 } from "@/components/refined"
 import { Badge } from "@/components/ui/badge"
-import { ACHIEVEMENTS } from "../data/about-data"
+import { ABOUT_UI_COPY, ACHIEVEMENTS } from "../data/about-data"
 
 export function AboutAchievements() {
   const { locale } = useLocale()
-  const isId = locale === "id"
+  const copy = ABOUT_UI_COPY.achievements
 
   return (
     <section
@@ -21,15 +21,13 @@ export function AboutAchievements() {
     >
       <div className="flex max-w-2xl flex-col gap-3">
         <EditorialLabel accent="moss-green">
-          {isId ? "02 · Pencapaian" : "02 · Achievements"}
+          {copy.label[locale]}
         </EditorialLabel>
         <SectionHeading as="h2" id="achievements-heading">
-          {isId ? "Pencapaian & Dampak" : "Achievements & Impact"}
+          {copy.heading[locale]}
         </SectionHeading>
         <BodyCopy className="text-foreground/85">
-          {isId
-            ? "Tonggak kontribusi arsitektur sistem, standar aksesibilitas, serta pengakuan rekayasa produk digital."
-            : "Selected milestones in distributed system scale, accessibility craftsmanship, and technical leadership."}
+          {copy.description[locale]}
         </BodyCopy>
       </div>
 

@@ -17,7 +17,10 @@ import {
   AboutToc,
   ContactForm,
 } from "@/features/about/components"
-import { PHILOSOPHY_PILLARS } from "@/features/about/data/about-data"
+import {
+  ABOUT_UI_COPY,
+  PHILOSOPHY_PILLARS,
+} from "@/features/about/data/about-data"
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -33,7 +36,7 @@ export const Route = createFileRoute("/about")({
 function AboutPage() {
   const { locale } = useLocale()
   const prefersReducedMotion = useReducedMotion()
-  const isId = locale === "id"
+  const copy = ABOUT_UI_COPY.aboutPage
 
   const handleScrollToContact = (
     event: React.MouseEvent<HTMLAnchorElement>
@@ -69,20 +72,18 @@ function AboutPage() {
 
               <div className="space-y-3">
                 <EditorialLabel accent="terracotta" className="block">
-                  {isId ? "Tentang Saya" : "About Me"}
+                  {copy.label[locale]}
                 </EditorialLabel>
                 <DisplayHeading as="h1">
-                  Ferdinand Ignatius Surya
+                  {copy.name}
                 </DisplayHeading>
                 <p className="font-display text-xl tracking-tight text-terracotta italic sm:text-2xl dark:text-antique-gold">
-                  Rooted in Wisdom, Shaped by Creation
+                  {copy.tagline[locale]}
                 </p>
               </div>
 
               <BodyCopy size="lg" className="text-foreground/85">
-                {isId
-                  ? "Software engineer yang merancang sistem web skala tinggi, fondasi fullstack yang tangguh, serta antarmuka presisi bernapaskan kepekaan rasa Nusantara."
-                  : "Software engineer building high-throughput web systems, resilient fullstack architectures, and precise interfaces inspired by Nusantara craftsmanship."}
+                {copy.bio[locale]}
               </BodyCopy>
 
               <div className="flex w-full flex-col items-stretch gap-3 pt-2 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
@@ -93,13 +94,13 @@ function AboutPage() {
                   asChild
                 >
                   <a
-                    href="/resume.pdf"
+                    href={copy.resumeHref}
                     target="_blank"
                     rel="noopener noreferrer"
                     download
                   >
                     <Download className="size-4" strokeWidth={1.5} aria-hidden="true" />
-                    <span>{isId ? "Unduh CV" : "Download CV"}</span>
+                    <span>{copy.downloadCv[locale]}</span>
                   </a>
                 </MagneticButton>
 
@@ -111,7 +112,7 @@ function AboutPage() {
                 >
                   <a href="#about-contact" onClick={handleScrollToContact}>
                     <Mail className="size-4" strokeWidth={1.5} aria-hidden="true" />
-                    <span>{isId ? "Hubungi Saya" : "Contact Me"}</span>
+                    <span>{copy.contactMe[locale]}</span>
                   </a>
                 </MagneticButton>
               </div>
@@ -122,7 +123,7 @@ function AboutPage() {
                     variant="outline"
                     className="rounded-full border-antique-gold/40 bg-background/60 px-3 py-1 font-mono text-xs font-normal text-foreground/85"
                   >
-                    {isId && pillar.sanskritOrNusantara
+                    {locale === "id" && pillar.sanskritOrNusantara
                       ? pillar.sanskritOrNusantara
                       : pillar.name}
                   </Badge>

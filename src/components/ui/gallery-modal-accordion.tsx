@@ -11,6 +11,10 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from "@/components/ui/drawer"
+import {
+  ProjectCaseFlow,
+  type CaseFlowData,
+} from "@/features/works/components/project-case-flow"
 import { cn } from "@/lib/utils"
 
 export interface GalleryAccordionItem {
@@ -23,8 +27,17 @@ export interface GalleryAccordionItem {
   meta?: string
   tags?: string[]
   highlights?: string[]
+  caseFlow?: CaseFlowData
   liveUrl?: string
   repoUrl?: string
+}
+
+export interface GalleryCaseFlowLabels {
+  heading?: string
+  subheading?: string
+  closeTooltipLabel?: string
+  liveDemoLabel?: string
+  sourceCodeLabel?: string
 }
 
 export interface GalleryModalAccordionProps {
@@ -32,6 +45,7 @@ export interface GalleryModalAccordionProps {
   hint?: string
   detailLabel?: string
   closeLabel?: string
+  caseFlowLabels?: GalleryCaseFlowLabels
   className?: string
 }
 
@@ -40,6 +54,7 @@ export function GalleryModalAccordion({
   hint,
   detailLabel = "View details",
   closeLabel = "Close details",
+  caseFlowLabels,
   className,
 }: GalleryModalAccordionProps) {
   const [activeIndex, setActiveIndex] = React.useState(0)
@@ -181,6 +196,7 @@ export function GalleryModalAccordion({
       <ProjectDetailModal
         item={selectedItem}
         closeLabel={closeLabel}
+        caseFlowLabels={caseFlowLabels}
         onClose={() => setSelectedIndex(null)}
       />
     </div>
@@ -192,10 +208,12 @@ const PROJECT_DRAWER_SNAP_POINTS: number[] = [0.8, 1]
 export function ProjectDetailModal({
   item,
   closeLabel = "Close details",
+  caseFlowLabels,
   onClose,
 }: {
   item: GalleryAccordionItem | null
   closeLabel?: string
+  caseFlowLabels?: GalleryCaseFlowLabels
   onClose: () => void
 }) {
   const [snapPoint, setSnapPoint] = React.useState<number | null>(0.8)
@@ -301,40 +319,40 @@ export function ProjectDetailModal({
         className={cn(isFullScreen && "data-[swipe-axis=y]:rounded-t-none")}
       >
         {item && (
-          <div className="mx-auto flex min-h-0 w-full max-w-[1440px] flex-1 flex-col px-4 sm:px-6 lg:px-10 xl:px-12">
-            <DrawerHeader className="flex-row items-start justify-between gap-4 border-b border-border/50 px-0 pt-2 pb-4 text-left">
-              <div className="min-w-0 space-y-1">
-                {item.meta && (
-                  <span className="block font-mono text-xs text-terracotta dark:text-antique-gold">
-                    {item.meta}
-                  </span>
-                )}
-                <DrawerTitle className="font-display text-2xl font-medium text-foreground sm:text-3xl">
-                  {item.title}
-                </DrawerTitle>
-                {item.subtitle && (
-                  <DrawerDescription className="text-sm text-foreground/75">
-                    {item.subtitle}
-                  </DrawerDescription>
-                )}
-              </div>
+          <div
+            ref={scrollContainerRef}
+            onWheel={handleContentWheel}
+            onScroll={handleContentScroll}
+            onTouchStart={handleTouchStart}
+            onTouchMove={handleTouchMove}
+            className="min-h-0 w-full flex-1 overflow-y-auto overscroll-contain"
+          >
+            <div className="mx-auto w-full max-w-[1440px] px-4 pt-2 pb-[calc(2rem+var(--drawer-snap-point-offset,0px))] sm:px-6 lg:px-10 xl:px-12">
+              <DrawerHeader className="mb-6 flex-row items-start justify-between gap-4 border-b border-border/50 px-0 pt-0 pb-4 text-left lg:mb-8">
+                <div className="min-w-0 space-y-1">
+                  {item.meta && (
+                    <span className="block font-mono text-xs text-terracotta dark:text-antique-gold">
+                      {item.meta}
+                    </span>
+                  )}
+                  <DrawerTitle className="font-display text-2xl font-medium text-foreground sm:text-3xl">
+                    {item.title}
+                  </DrawerTitle>
+                  {item.subtitle && (
+                    <DrawerDescription className="text-sm text-foreground/75">
+                      {item.subtitle}
+                    </DrawerDescription>
+                  )}
+                </div>
 
-              <DrawerClose
-                aria-label={closeLabel}
-                className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border/70 bg-background/60 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:outline-none active:scale-[0.98]"
-              >
-                <X className="size-4" strokeWidth={1.5} aria-hidden="true" />
-              </DrawerClose>
-            </DrawerHeader>
+                <DrawerClose
+                  aria-label={closeLabel}
+                  className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border/70 bg-background/60 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:outline-none active:scale-[0.98]"
+                >
+                  <X className="size-4" strokeWidth={1.5} aria-hidden="true" />
+                </DrawerClose>
+              </DrawerHeader>
 
-            <div
-              ref={scrollContainerRef}
-              onWheel={handleContentWheel}
-              onScroll={handleContentScroll}
-              onTouchStart={handleTouchStart}
-              onTouchMove={handleTouchMove}
-              className="min-h-0 flex-1 overflow-y-auto overscroll-contain pt-6 pb-[calc(2rem+var(--drawer-snap-point-offset,0px))] lg:pt-8"
-            >
               <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
                 {/* Left: Large Dribbble-style Showcase Visual */}
                 <div className="lg:col-span-7">
@@ -393,7 +411,7 @@ export function ProjectDetailModal({
                           rel="noopener noreferrer"
                           className="inline-flex min-h-10 items-center gap-2 rounded-full bg-forest-ink px-4 py-2 font-sans text-xs font-medium text-soft-ivory transition-colors hover:bg-forest-ink/90"
                         >
-                          <span>Live Demo</span>
+                          <span>{caseFlowLabels?.liveDemoLabel ?? "Live Demo"}</span>
                           <ArrowUpRight className="size-4" strokeWidth={1.5} aria-hidden="true" />
                         </a>
                       )}
@@ -404,14 +422,26 @@ export function ProjectDetailModal({
                           rel="noopener noreferrer"
                           className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border px-4 py-2 font-sans text-xs font-medium text-foreground transition-colors hover:bg-muted"
                         >
-                          <span>Source Code</span>
+                          <span>{caseFlowLabels?.sourceCodeLabel ?? "Source Code"}</span>
                           <ArrowUpRight className="size-4" strokeWidth={1.5} aria-hidden="true" />
                         </a>
                       )}
                     </div>
                   )}
                 </div>
-              </div>
+                </div>
+
+                {item.caseFlow && (
+                  <div className="mt-8">
+                    <ProjectCaseFlow
+                      projectId={item.id}
+                      flowData={item.caseFlow}
+                      heading={caseFlowLabels?.heading}
+                      subheading={caseFlowLabels?.subheading}
+                      closeTooltipLabel={caseFlowLabels?.closeTooltipLabel}
+                    />
+                  </div>
+                )}
             </div>
           </div>
         )}

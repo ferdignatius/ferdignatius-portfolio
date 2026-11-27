@@ -11,20 +11,14 @@ import {
   SectionHeading,
 } from "@/components/refined"
 import { ImgStack } from "@/components/ui/stack-image"
+import { ABOUT_UI_COPY } from "../data/about-data"
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const
 
-const ABOUT_DUMMY_IMAGES = [
-  "/Raden_Sarief_Bustaman_Saleh_-_Javanese_Landscape_with_Gunung_Merapi_and_Horseman_(ca._1867).jpg",
-  "/mascot/build/mood0_happy.png",
-  "/mascot/build/mood8_greeting.png",
-  "/mascot/build/look_test.png",
-]
-
 export function AboutSection() {
   const { locale } = useLocale()
-  const isId = locale === "id"
   const shouldReduceMotion = Boolean(useReducedMotion())
+  const copy = ABOUT_UI_COPY.homeSection
 
   return (
     <section
@@ -46,19 +40,15 @@ export function AboutSection() {
             className="order-2 flex flex-col items-center gap-4 text-center lg:order-1 lg:col-span-7 lg:items-start lg:text-left"
           >
             <EditorialLabel accent="terracotta">
-              {isId ? "Tentang" : "About"}
+              {copy.label[locale]}
             </EditorialLabel>
 
             <SectionHeading as="h2" id="about-home-heading">
-              {isId
-                ? "Harmoni Rekayasa dan Kebijaksanaan Nusantara"
-                : "Harmony of Systems and Archipelago Wisdom"}
+              {copy.heading[locale]}
             </SectionHeading>
 
             <BodyCopy className="max-w-2xl text-foreground/85">
-              {isId
-                ? "Merancang arsitektur sistem skala tinggi dengan kepekaan rasa Nusantara. Kode dibangun untuk keandalan jangka panjang, sistem tangguh, dan antarmuka presisi."
-                : "Engineering high-throughput distributed systems anchored in Nusantara craftsmanship. Built for production resilience, maintainability, and tactile interfaces."}
+              {copy.description[locale]}
             </BodyCopy>
 
             <div className="mt-4 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4 lg:justify-start">
@@ -69,7 +59,7 @@ export function AboutSection() {
                 asChild
               >
                 <Link to="/about">
-                  <span>{isId ? "Selengkapnya" : "See More"}</span>
+                  <span>{copy.seeMore[locale]}</span>
                   <ArrowRight
                     className="size-4"
                     strokeWidth={1.5}
@@ -85,11 +75,11 @@ export function AboutSection() {
                 asChild
               >
                 <a
-                  href="/resume.pdf"
+                  href={copy.resumeHref}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  {isId ? "Unduh CV" : "Download CV"}
+                  {copy.downloadCv[locale]}
                 </a>
               </MagneticButton>
             </div>
@@ -107,9 +97,8 @@ export function AboutSection() {
             className="order-1 flex justify-center lg:order-2 lg:col-span-5 lg:justify-end"
           >
             <ImgStack
-              images={ABOUT_DUMMY_IMAGES}
-              hint="Ferdinand Ignatius Surya"
-
+              images={[...copy.images]}
+              hint={copy.imageHint}
             />
           </motion.div>
         </div>
