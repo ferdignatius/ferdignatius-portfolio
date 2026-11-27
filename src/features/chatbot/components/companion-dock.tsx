@@ -604,7 +604,7 @@ export function CompanionDock() {
 
   if (prefs.isHidden) {
     return (
-      <div className="fixed right-4 bottom-4 z-40 sm:right-6 sm:bottom-5">
+      <div className="fixed right-4 bottom-4 z-[999] sm:right-6 sm:bottom-5">
         <CompanionRestorePill
           onClick={() => {
             updatePrefs({ isHidden: false })
@@ -735,7 +735,7 @@ export function CompanionDock() {
             animate={reducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.98 }}
             transition={{ duration: reducedMotion ? 0.05 : 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-3 bottom-24 z-50 flex justify-center"
+            className="fixed inset-x-3 bottom-24 z-[999] flex justify-center"
           >
             <CompanionChatPanel
               locale={locale}
@@ -770,7 +770,7 @@ export function CompanionDock() {
         onDragStart={handleDragStart}
         onDrag={handleDrag}
         onDragEnd={handleDragEnd}
-        className={`fixed right-4 bottom-4 touch-none select-none sm:right-6 sm:bottom-5 ${isBehindDesk ? "z-[15]" : "z-40"}`}
+        className={`fixed right-4 bottom-4 touch-none select-none sm:right-6 sm:bottom-5 ${isBehindDesk ? "z-[15]" : "z-[999]"}`}
       >
         <motion.div
           style={{ x: heroX, y: heroY, scale: heroScale }}

@@ -1,7 +1,7 @@
 import * as React from "react"
-import { createFileRoute, Link } from "@tanstack/react-router"
+import { createFileRoute } from "@tanstack/react-router"
 import { useReducedMotion } from "motion/react"
-import { ArrowLeft, Download, Mail } from "lucide-react"
+import { Download, Mail } from "lucide-react"
 import { useLocale } from "@/components/providers/locale-provider"
 import {
   BodyCopy,
@@ -10,13 +10,14 @@ import {
   MagneticButton,
   OrnamentalDivider,
 } from "@/components/refined"
+import { Badge } from "@/components/ui/badge"
 import {
   AboutAchievements,
-  AboutPhilosophy,
   AboutTimeline,
   AboutToc,
   ContactForm,
 } from "@/features/about/components"
+import { PHILOSOPHY_PILLARS } from "@/features/about/data/about-data"
 
 export const Route = createFileRoute("/about")({
   head: () => ({
@@ -65,17 +66,10 @@ function AboutPage() {
               id="about-intro"
               className="scroll-mt-28 space-y-6"
             >
-              <Link
-                to="/"
-                className="-ml-2 inline-flex min-h-11 items-center gap-2 rounded-lg px-2 font-mono text-xs tracking-wider text-foreground/75 uppercase transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none"
-              >
-                <ArrowLeft className="size-4" aria-hidden="true" />
-                <span>{isId ? "Kembali ke Beranda" : "Back to Home"}</span>
-              </Link>
 
               <div className="space-y-3">
                 <EditorialLabel accent="terracotta" className="block">
-                  {isId ? "01 · Tentang Saya" : "01 · About Me"}
+                  {isId ? "Tentang Saya" : "About Me"}
                 </EditorialLabel>
                 <DisplayHeading as="h1">
                   Ferdinand Ignatius Surya
@@ -91,31 +85,50 @@ function AboutPage() {
                   : "Software engineer building high-throughput web systems, resilient fullstack architectures, and precise interfaces inspired by Nusantara craftsmanship."}
               </BodyCopy>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <MagneticButton variant="default" size="lg" asChild>
+              <div className="flex w-full flex-col items-stretch gap-3 pt-2 sm:w-auto sm:flex-row sm:items-center sm:gap-4">
+                <MagneticButton
+                  variant="default"
+                  size="lg"
+                  className="w-full justify-center sm:w-auto"
+                  asChild
+                >
                   <a
                     href="/resume.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
                     download
                   >
-                    <Download className="size-4" aria-hidden="true" />
-                    <span>{isId ? "Unduh CV Saya" : "Download My CV"}</span>
+                    <Download className="size-4" strokeWidth={1.5} aria-hidden="true" />
+                    <span>{isId ? "Unduh CV" : "Download CV"}</span>
                   </a>
                 </MagneticButton>
 
-                <MagneticButton variant="outline" size="lg" asChild>
+                <MagneticButton
+                  variant="outline"
+                  size="lg"
+                  className="w-full justify-center sm:w-auto"
+                  asChild
+                >
                   <a href="#about-contact" onClick={handleScrollToContact}>
-                    <Mail className="size-4" aria-hidden="true" />
+                    <Mail className="size-4" strokeWidth={1.5} aria-hidden="true" />
                     <span>{isId ? "Hubungi Saya" : "Contact Me"}</span>
                   </a>
                 </MagneticButton>
               </div>
+              <div className="flex flex-wrap items-center gap-2 pt-2">
+                {PHILOSOPHY_PILLARS.map((pillar) => (
+                  <Badge
+                    key={pillar.id}
+                    variant="outline"
+                    className="rounded-full border-antique-gold/40 bg-background/60 px-3 py-1 font-mono text-xs font-normal text-foreground/85"
+                  >
+                    {isId && pillar.sanskritOrNusantara
+                      ? pillar.sanskritOrNusantara
+                      : pillar.name}
+                  </Badge>
+                ))}
+              </div>
             </header>
-
-            <OrnamentalDivider />
-
-            <AboutPhilosophy />
 
             <OrnamentalDivider />
 

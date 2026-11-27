@@ -272,7 +272,7 @@ export function ContactForm() {
       className="flex scroll-mt-28 flex-col gap-8"
     >
       <div className="flex max-w-2xl flex-col gap-3">
-        <EditorialLabel accent="terracotta">05 · Contact Me</EditorialLabel>
+        <EditorialLabel accent="terracotta">04 · Contact Me</EditorialLabel>
         <SectionHeading as="h2" id="contact-form-heading">
           {isId ? "Kirim Pesan Langsung" : "Direct Correspondence"}
         </SectionHeading>

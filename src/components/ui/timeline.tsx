@@ -308,12 +308,12 @@ const ReleaseContent = ({ release }: { release: Release }) => (
       <h3 className='text-xl font-semibold'>{release.title}</h3>
       {release.summary && <p className='text-muted-foreground text-sm'>{release.summary}</p>}
     </div>
-    {release.blocks?.map((block, index) => (
+    {release.blocks?.map((block: ReleaseBlock, index: number) => (
       <ReleaseBlockView key={index} block={block} />
     ))}
     {release.changes && release.changes.length > 0 && (
       <div className='-mt-4 mb-0 flex w-full flex-col'>
-        {release.changes.map(group => (
+        {release.changes.map((group: ChangeGroup) => (
           <ChangeAccordionItem key={group.kind + (group.label ?? '')} group={group} defaultOpen={group.defaultOpen} />
         ))}
       </div>
@@ -325,21 +325,23 @@ const ReleaseContent = ({ release }: { release: Release }) => (
 /*                                  Component                                 */
 /* -------------------------------------------------------------------------- */
 
-const TimelineComponent05 = ({
+export const TimelineComponent05 = ({
   releases,
-  title = 'Changelog Origin Update',
-  description = 'Discover what’s been added, changed, fixed, improved, and updated in this release.',
+  title,
+  description,
   className
 }: TimelineComponent05Props) => {
   return (
-    <section className={cn('flex flex-col items-start', className)} aria-label={title}>
-      <div className='mb-8 w-full space-y-4 text-center md:mb-10 lg:mb-18'>
-        <h2 className='text-2xl font-semibold tracking-tight md:text-3xl lg:text-4xl'>{title}</h2>
-        <p className='text-muted-foreground text-xl'>{description}</p>
-      </div>
+    <section className={cn('flex flex-col items-start', className)} aria-label={title ?? 'Timeline'}>
+      {(title || description) && (
+        <div className='mb-8 w-full space-y-4 text-center md:mb-10 lg:mb-18'>
+          {title && <h2 className='text-2xl font-semibold tracking-tight md:text-3xl lg:text-4xl'>{title}</h2>}
+          {description && <p className='text-muted-foreground text-xl'>{description}</p>}
+        </div>
+      )}
       <ol className='w-full'>
         {releases.map((release, index) => (
-          <li key={release.version} id={String(index + 1)} className='relative flex scroll-mt-18 justify-end gap-2'>
+          <li key={`${release.version}-${index}`} id={String(index + 1)} className='relative flex scroll-mt-18 justify-end gap-2'>
             <div className='sticky top-24 flex w-36 flex-col items-end gap-2 self-start pb-4 max-md:hidden'>
               <span className='bg-primary text-primary-foreground inline-flex h-6 items-center justify-end rounded-sm px-2 text-sm font-medium whitespace-nowrap'>
                 {release.version}
@@ -372,208 +374,4 @@ const TimelineComponent05 = ({
 
 export default TimelineComponent05
 
-
-// --- Demo ---
-import TimelineComponent05 from '@/components/ui/shadcn-studio-timeline-component-05'
-import type { Release } from '@/components/ui/shadcn-studio-timeline-component-05'
-
-const releases: Release[] = [
-  {
-    version: 'v 1.3.0',
-    date: 'November 7, 2025',
-    title: 'Component Sync Unified Library Management (Beta)',
-    summary:
-      'We’re launching Component Sync, a new way to manage, version, and update all your shadcn components across projects with a single click.',
-    blocks: [
-      {
-        type: 'list',
-        title: 'Now you can :',
-        items: [
-          'Sync shared components instantly between multiple apps',
-          'Track version diffs and apply updates selectively',
-          'Automatically resolve dependency conflicts'
-        ]
-      },
-      {
-        type: 'image',
-        src: 'https://cdn.21st.dev/assets/mirror/3e/3efe75ab3931dde43cd49071cefc7b555fea2d24d4691506bb0bccf7ff551969.png',
-        alt: 'Component Sync Demo'
-      }
-    ],
-    changes: [
-      {
-        kind: 'new',
-        defaultOpen: true,
-        items: [
-          '“Sync All” button for project-wide updates.',
-          'Component diff viewer with inline changelog.',
-          'Scoped sync choose which namespaces or folders to update'
-        ]
-      },
-      {
-        kind: 'updates',
-        items: [
-          'Faster load times in component explorer (-30%)',
-          'Auto-preview for dark/light theme variants',
-          'TypeScript types now update automatically when syncing'
-        ]
-      },
-      {
-        kind: 'fixes',
-        items: [
-          'Fixed sync conflicts with large component libraries',
-          'Resolved memory leak in diff viewer',
-          'Fixed incorrect version detection for nested components'
-        ],
-        tags: ['/v1/components/sync', '/v1/components/pull', '--interactive']
-      }
-    ]
-  },
-  {
-    version: 'v 1.2.0',
-    date: 'March 22, 2025',
-    title: 'Studio Dashboard Live Preview & Deployment',
-    summary:
-      'The new Studio Dashboard brings together everything you need to preview, test, and deploy your component library right from your browser.',
-    blocks: [
-      {
-        type: 'list',
-        items: [
-          'Preview components in any framework (Next.js, Remix, Vite)',
-          'One-click deploy to Vercel',
-          'Real-time preview links for teams'
-        ]
-      },
-      {
-        type: 'chips',
-        items: [
-          {
-            label: 'Vite',
-            tone: 'secondary',
-            icon: { src: 'https://cdn.21st.dev/assets/mirror/05/05c89422aa86381c4e386c2f49f4c41cd9c06d5b631e0f239bca543567f70bf5.png', alt: 'Vite' }
-          },
-          {
-            label: 'React',
-            tone: 'primary',
-            icon: { src: 'https://cdn.21st.dev/assets/mirror/27/27406c8d1dbde6c0ce8f91c4d3bcfb0ab1637d478bebee16017994269475433f.png', alt: 'React' }
-          },
-          {
-            label: 'Astro',
-            tone: 'destructive',
-            icon: {
-              src: 'https://cdn.21st.dev/assets/mirror/58/58448c308c6906d32d89aaeffb74c3eda2f91d71572723ba9cbe3dd9263459b3.png',
-              darkSrc: 'https://cdn.21st.dev/assets/mirror/b2/b2f6bcb5aa80bff460a375ea631cf7d450b08ec06c9b541c11575977f9d0af25.png',
-              alt: 'Astro'
-            }
-          }
-        ]
-      },
-      {
-        type: 'code',
-        code: `// Example of updated API usage
-const agent = new AIAgent({
-  model: "Shadcn/studio",
-  reasoning: "enhanced",
-  multiModal: true,
-});`
-      },
-      {
-        type: 'paragraph',
-        text: 'The Studio Dashboard is a powerful tool within shadcnstudio that streamlines the process of designing, previewing, and deploying your component library. It allows you to instantly preview components in different frameworks (like Next.js, Remix, and Vite) directly from the dashboard.'
-      }
-    ],
-    changes: [
-      {
-        kind: 'new',
-        defaultOpen: true,
-        items: [
-          'Live Preview mode instantly test UI changes inside the dashboard.',
-          'One-click Deployment push updates to production without leaving Studio.',
-          'Multi-environment support manage dev, staging, and production easily.',
-          'New semantic tokens cleaner mapping for UI states (hover, active, focus)'
-        ]
-      },
-      {
-        kind: 'updates',
-        items: [
-          'Improved preview performance for heavy UI blocks (+40% faster).',
-          'Smarter auto-refresh reloads only the updated section, not the full screen.'
-        ]
-      },
-      {
-        kind: 'fixes',
-        items: [
-          'Fixed deployment logs not showing real-time events',
-          'Corrected spacing token mismatch in forms, modals, and bento blocks',
-          'Fixed incorrect color export in some frameworks (React / Vue)',
-          'Resolved UI flicker when switching between preview modes',
-          'Corrected environment variables not syncing in some workspaces'
-        ]
-      }
-    ]
-  },
-  {
-    version: 'v 1.1.0',
-    date: 'January 15, 2025',
-    title: 'Design Tokens 2.0 Global Theme Rebuild',
-    summary:
-      'We’ve completely redesigned the theme system for Design Tokens 2.0. Tokens are now hierarchical, semantic, and fully type-safe — built for scaling design systems.',
-    blocks: [
-      {
-        type: 'image',
-        src: 'https://cdn.21st.dev/assets/mirror/7c/7c98dd5529bcf0be558f3cc2378757743795d40f1683ef617ac80ab993de1477.png',
-        alt: 'Design Tokens 2.0 preview',
-        bordered: true
-      },
-      {
-        type: 'paragraph',
-        text: 'Design Tokens 2.0 introduces a complete overhaul of how themes are managed within shadcnstudio. With this update, design tokens are now hierarchical and semantic, offering greater flexibility and scalability for your design system.'
-      },
-      {
-        type: 'paragraph',
-        text: 'The new system supports automatic dark/light theme pairing, making it easier than ever to maintain consistent visuals across all environments. Tokens for colors, spacing, typography, and more are now fully type-safe and easily customizable, ensuring that your design system can grow alongside your projects.'
-      }
-    ],
-    changes: [
-      {
-        kind: 'new',
-        defaultOpen: true,
-        items: [
-          'Complete token overhaul unified color, spacing & typography system.',
-          'Preset Themes instantly apply predefined light/dark palettes.',
-          'Global token inspector view & edit all tokens in one place.',
-          'Preview share links generate temporary links to share progress with your team'
-        ]
-      },
-      {
-        kind: 'updates',
-        items: [
-          'Smarter token fallback logic for consistent theming across components',
-          'Improved OKLCH color handling for better contrast & accessibility',
-          'Faster token rendering in the design preview (25% boost)',
-          'Better error handling during build failures with clearer actions',
-          'Updated environment variable manager for easier key/value edits'
-        ]
-      },
-      {
-        kind: 'fixes',
-        items: [
-          'Fixed broken references causing inconsistent button colors',
-          'Corrected spacing token mismatch in forms and modals',
-          'Resolved theme switching lag in large projects'
-        ]
-      }
-    ]
-  }
-]
-
-const TimelineComponent05Page = () => {
-  return (
-    <div className='flex min-h-screen flex-col'>
-      <div className='mx-auto w-full max-w-4xl px-4 py-10 md:px-8 md:py-16'>
-        <TimelineComponent05 releases={releases} />
-      </div>
-    </div>
-  )
-}
 

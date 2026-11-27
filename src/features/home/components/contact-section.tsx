@@ -49,7 +49,7 @@ export function ContactSection() {
       id="contact"
       data-guide="epilogue"
       aria-labelledby="contact-epilogue-heading"
-      className="scroll-mt-24 pt-8"
+      className="scroll-mt-24"
     >
       <PageContainer>
         <div className="flex w-full flex-col items-center text-center">
@@ -150,7 +150,7 @@ export function ContactSection() {
                     />
                   ) : (
                     <>
-                      <span className="font-mono text-[10px] opacity-70 tabular-nums sm:text-xs">
+                      <span className="font-mono text-xs opacity-70 tabular-nums">
                         {`0${index + 1}`}
                       </span>
 
@@ -158,7 +158,7 @@ export function ContactSection() {
                         {person.initials}
                       </span>
 
-                      <span className="w-full truncate font-mono text-[10px] opacity-85 sm:text-xs">
+                      <span className="w-full truncate font-mono text-xs opacity-85">
                         {person.name.split(" ")[0]}
                       </span>
                     </>

@@ -1,18 +1,6 @@
-import { Compass, ShieldCheck, Sprout, type LucideIcon } from "lucide-react"
 import { useLocale } from "@/components/providers/locale-provider"
-import {
-  BodyCopy,
-  Card,
-  EditorialLabel,
-  SectionHeading,
-} from "@/components/refined"
+import { BodyCopy, EditorialLabel, SectionHeading } from "@/components/refined"
 import { PHILOSOPHY_PILLARS } from "../data/about-data"
-
-const PILLAR_ICONS: Record<string, LucideIcon> = {
-  responsibility: ShieldCheck,
-  wisdom: Compass,
-  sustainability: Sprout,
-}
 
 export function AboutPhilosophy() {
   const { locale } = useLocale()
@@ -22,68 +10,36 @@ export function AboutPhilosophy() {
     <section
       id="about-philosophy"
       aria-labelledby="philosophy-heading"
-      className="scroll-mt-28 space-y-8"
+      className="scroll-mt-24 space-y-6"
     >
-      <div className="flex max-w-2xl flex-col gap-3">
+      <div className="flex max-w-2xl flex-col gap-2">
         <EditorialLabel accent="terracotta">
           {isId ? "02 · Filosofi Rekayasa" : "02 · Engineering Philosophy"}
         </EditorialLabel>
         <SectionHeading as="h2" id="philosophy-heading">
           {isId ? "Filosofi yang Dianut" : "Guiding Philosophy"}
         </SectionHeading>
-        <BodyCopy className="text-foreground/85">
-          {isId
-            ? "Tiga nilai utama dari tradisi Nusantara yang menjadi pijakan dalam setiap keputusan arsitektur dan tanggung jawab produksi."
-            : "Three core Nusantara principles that anchor every architectural trade-off and production engineering decision."}
-        </BodyCopy>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-3">
+      <div className="grid gap-8 border-t border-border/60 pt-6 md:grid-cols-3">
         {PHILOSOPHY_PILLARS.map((pillar, index) => {
-          const Icon = PILLAR_ICONS[pillar.id] ?? Compass
           const primaryTerm =
             isId && pillar.sanskritOrNusantara
               ? pillar.sanskritOrNusantara
               : pillar.name
-          const secondaryTerm = isId
-            ? pillar.name
-            : pillar.sanskritOrNusantara
 
           return (
-            <Card
-              key={pillar.id}
-              variant="bordered"
-              className="flex flex-col justify-between gap-4 p-6"
-            >
-              <div className="flex flex-col gap-3">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex flex-col gap-1">
-                    <EditorialLabel accent="terracotta">
-                      {`0${index + 1} · ${primaryTerm}`}
-                    </EditorialLabel>
-                    {secondaryTerm && (
-                      <span className="font-mono text-xs text-foreground/65">
-                        {secondaryTerm}
-                      </span>
-                    )}
-                  </div>
-                  <span
-                    aria-hidden="true"
-                    className="inline-flex size-9 shrink-0 items-center justify-center rounded-lg border border-border/80 bg-background/70 text-terracotta dark:text-antique-gold"
-                  >
-                    <Icon className="size-4" strokeWidth={1.5} />
-                  </span>
-                </div>
-
-                <h3 className="font-heading text-xl font-medium text-foreground">
-                  {pillar.title[locale]}
-                </h3>
-              </div>
-
-              <BodyCopy size="sm" className="text-foreground/85">
+            <div key={pillar.id} className="flex flex-col gap-2">
+              <EditorialLabel accent="terracotta">
+                {`0${index + 1} · ${primaryTerm}`}
+              </EditorialLabel>
+              <h3 className="font-heading text-lg font-medium text-foreground">
+                {pillar.title[locale]}
+              </h3>
+              <BodyCopy size="sm" className="text-foreground/80">
                 {pillar.description[locale]}
               </BodyCopy>
-            </Card>
+            </div>
           )
         })}
       </div>

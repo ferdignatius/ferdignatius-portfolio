@@ -1,0 +1,387 @@
+"use client"
+
+import * as React from "react"
+import { ArrowUpRight, X } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
+import {
+  Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerDescription,
+  DrawerHeader,
+  DrawerTitle,
+} from "@/components/ui/drawer"
+import { cn } from "@/lib/utils"
+
+export interface GalleryAccordionItem {
+  id: string
+  title: string
+  subtitle?: string
+  description: string
+  imageSrc: string
+  imageAlt: string
+  meta?: string
+  tags?: string[]
+  highlights?: string[]
+  liveUrl?: string
+  repoUrl?: string
+}
+
+export interface GalleryModalAccordionProps {
+  items: GalleryAccordionItem[]
+  hint?: string
+  closeLabel?: string
+  className?: string
+}
+
+export function GalleryModalAccordion({
+  items,
+  hint,
+  closeLabel = "Close details",
+  className,
+}: GalleryModalAccordionProps) {
+  const [activeIndex, setActiveIndex] = React.useState(0)
+  const [selectedIndex, setSelectedIndex] = React.useState<number | null>(null)
+
+  const selectedItem =
+    selectedIndex !== null ? items[selectedIndex] ?? null : null
+
+  if (items.length === 0) return null
+
+  return (
+    <div className={cn("w-full", className)}>
+      {/* Responsive Expanding Accordion Gallery */}
+      <div className="flex w-full flex-col gap-3 md:h-[380px] md:flex-row lg:h-[420px]">
+        {items.map((item, index) => {
+          const isActive = index === activeIndex
+
+          return (
+            <button
+              key={item.id}
+              type="button"
+              onMouseEnter={() => setActiveIndex(index)}
+              onFocus={() => setActiveIndex(index)}
+              onClick={() => {
+                setActiveIndex(index)
+                setSelectedIndex(index)
+              }}
+              aria-label={`${item.title}${item.meta ? ` — ${item.meta}` : ""}`}
+              className={cn(
+                "group relative flex w-full cursor-pointer flex-col justify-end overflow-hidden rounded-2xl border text-left transition-[flex-grow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none",
+                "h-56 md:h-full",
+                isActive
+                  ? "border-antique-gold/60 md:flex-[2.4]"
+                  : "border-border/70 md:flex-1",
+              )}
+            >
+              <img
+                src={item.imageSrc}
+                alt={item.imageAlt}
+                loading="lazy"
+                decoding="async"
+                className="pointer-events-none absolute inset-0 size-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+              />
+
+              {/* Readable dark scrim over artwork */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#191D19]/92 via-[#191D19]/45 to-[#191D19]/15"
+              />
+
+              <div className="relative z-10 flex w-full flex-col gap-2 p-5 sm:p-6">
+                {item.meta && (
+                  <span className="font-mono text-xs text-antique-gold">
+                    {item.meta}
+                  </span>
+                )}
+
+                <h3 className="font-display text-xl font-medium leading-snug text-soft-ivory sm:text-2xl">
+                  {item.title}
+                </h3>
+
+                {item.subtitle && (
+                  <p
+                    className={cn(
+                      "line-clamp-2 max-w-xl font-sans text-sm leading-relaxed text-soft-ivory/85 transition-opacity duration-200",
+                      isActive
+                        ? "opacity-100"
+                        : "opacity-100 md:pointer-events-none md:opacity-0",
+                    )}
+                  >
+                    {item.subtitle}
+                  </p>
+                )}
+
+                {item.tags && item.tags.length > 0 && (
+                  <div
+                    className={cn(
+                      "flex flex-wrap gap-1.5 pt-1 transition-opacity duration-200",
+                      isActive
+                        ? "opacity-100"
+                        : "opacity-100 md:pointer-events-none md:opacity-0",
+                    )}
+                  >
+                    {item.tags.slice(0, 3).map((tag) => (
+                      <span
+                        key={tag}
+                        className="rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 font-mono text-xs text-soft-ivory/90 backdrop-blur-sm"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </button>
+          )
+        })}
+      </div>
+
+      {hint && (
+        <p className="mt-3 font-mono text-xs text-foreground/65">{hint}</p>
+      )}
+
+      {/* Apple HIG Draggable Bottom Drawer */}
+      <ProjectDetailModal
+        item={selectedItem}
+        closeLabel={closeLabel}
+        onClose={() => setSelectedIndex(null)}
+      />
+    </div>
+  )
+}
+
+const PROJECT_DRAWER_SNAP_POINTS: number[] = [0.8, 1]
+
+export function ProjectDetailModal({
+  item,
+  closeLabel = "Close details",
+  onClose,
+}: {
+  item: GalleryAccordionItem | null
+  closeLabel?: string
+  onClose: () => void
+}) {
+  const [snapPoint, setSnapPoint] = React.useState<number | null>(0.8)
+  const scrollContainerRef = React.useRef<HTMLDivElement | null>(null)
+  const lastSnapTransitionRef = React.useRef(0)
+  const touchStartYRef = React.useRef<number | null>(null)
+
+  React.useEffect(() => {
+    if (item) {
+      setSnapPoint(0.8)
+      if (scrollContainerRef.current) {
+        scrollContainerRef.current.scrollTop = 0
+      }
+    }
+  }, [item?.id])
+
+  const transitionSnapPoint = React.useCallback((next: number) => {
+    const now = performance.now()
+    if (now - lastSnapTransitionRef.current < 280) return false
+    lastSnapTransitionRef.current = now
+    setSnapPoint(next)
+    return true
+  }, [])
+
+  const handleContentWheel = React.useCallback(
+    (e: React.WheelEvent<HTMLDivElement>) => {
+      const el = scrollContainerRef.current
+      if (!el) return
+
+      if (snapPoint === 0.8 && e.deltaY > 8) {
+        if (transitionSnapPoint(1)) {
+          e.preventDefault()
+        }
+        return
+      }
+
+      if (snapPoint === 1 && e.deltaY < -8 && el.scrollTop <= 2) {
+        if (transitionSnapPoint(0.8)) {
+          e.preventDefault()
+        }
+      }
+    },
+    [snapPoint, transitionSnapPoint]
+  )
+
+  const handleContentScroll = React.useCallback(
+    (e: React.UIEvent<HTMLDivElement>) => {
+      if (snapPoint === 0.8 && e.currentTarget.scrollTop > 4) {
+        transitionSnapPoint(1)
+      }
+    },
+    [snapPoint, transitionSnapPoint]
+  )
+
+  const handleTouchStart = React.useCallback(
+    (e: React.TouchEvent<HTMLDivElement>) => {
+      touchStartYRef.current = e.touches[0]?.clientY ?? null
+    },
+    []
+  )
+
+  const handleTouchMove = React.useCallback(
+    (e: React.TouchEvent<HTMLDivElement>) => {
+      const el = scrollContainerRef.current
+      const startY = touchStartYRef.current
+      const currentY = e.touches[0]?.clientY
+      if (!el || startY == null || currentY == null) return
+
+      const deltaY = startY - currentY
+      if (snapPoint === 0.8 && deltaY > 18) {
+        transitionSnapPoint(1)
+        touchStartYRef.current = currentY
+        return
+      }
+
+      if (snapPoint === 1 && el.scrollTop <= 2 && deltaY < -24) {
+        transitionSnapPoint(0.8)
+        touchStartYRef.current = currentY
+      }
+    },
+    [snapPoint, transitionSnapPoint]
+  )
+
+  const isFullScreen = snapPoint === 1
+
+  return (
+    <Drawer
+      open={Boolean(item)}
+      onOpenChange={(open) => {
+        if (!open) onClose()
+      }}
+      snapPoints={PROJECT_DRAWER_SNAP_POINTS}
+      snapPoint={snapPoint}
+      onSnapPointChange={(next) => {
+        if (typeof next === "number") {
+          setSnapPoint(next)
+        }
+      }}
+      showSwipeHandle
+      swipeDirection="down"
+    >
+      <DrawerContent
+        className={cn(isFullScreen && "data-[swipe-axis=y]:rounded-t-none")}
+      >
+        {item && (
+          <div className="mx-auto flex min-h-0 w-full max-w-[1440px] flex-1 flex-col px-4 sm:px-6 lg:px-10 xl:px-12">
+            <DrawerHeader className="flex-row items-start justify-between gap-4 border-b border-border/50 px-0 pt-2 pb-4 text-left">
+              <div className="min-w-0 space-y-1">
+                {item.meta && (
+                  <span className="block font-mono text-xs text-terracotta dark:text-antique-gold">
+                    {item.meta}
+                  </span>
+                )}
+                <DrawerTitle className="font-display text-2xl font-medium text-foreground sm:text-3xl">
+                  {item.title}
+                </DrawerTitle>
+                {item.subtitle && (
+                  <DrawerDescription className="text-sm text-foreground/75">
+                    {item.subtitle}
+                  </DrawerDescription>
+                )}
+              </div>
+
+              <DrawerClose
+                aria-label={closeLabel}
+                className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border/70 bg-background/60 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:outline-none active:scale-[0.98]"
+              >
+                <X className="size-4" strokeWidth={1.5} aria-hidden="true" />
+              </DrawerClose>
+            </DrawerHeader>
+
+            <div
+              ref={scrollContainerRef}
+              onWheel={handleContentWheel}
+              onScroll={handleContentScroll}
+              onTouchStart={handleTouchStart}
+              onTouchMove={handleTouchMove}
+              className="min-h-0 flex-1 overflow-y-auto overscroll-contain pt-6 pb-[calc(2rem+var(--drawer-snap-point-offset,0px))] lg:pt-8"
+            >
+              <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-start">
+                {/* Left: Large Dribbble-style Showcase Visual */}
+                <div className="lg:col-span-7">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-border/70 bg-muted shadow-sm">
+                    <img
+                      src={item.imageSrc}
+                      alt={item.imageAlt}
+                      className="size-full object-cover"
+                    />
+                  </div>
+                </div>
+
+                {/* Right: Project Details, Highlights, Tags & Links */}
+                <div className="flex flex-col gap-5 lg:col-span-5">
+                  <p className="font-sans text-sm leading-relaxed text-foreground/85 sm:text-base">
+                    {item.description}
+                  </p>
+
+                  {item.highlights && item.highlights.length > 0 && (
+                    <ul className="flex flex-col gap-2 border-t border-border/60 pt-4">
+                      {item.highlights.map((point, idx) => (
+                        <li
+                          key={`${item.id}-pt-${idx}`}
+                          className="flex items-start gap-3 font-sans text-sm leading-relaxed text-foreground/85"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="mt-2 size-1.5 shrink-0 rounded-full bg-antique-gold"
+                          />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  {item.tags && item.tags.length > 0 && (
+                    <div className="flex flex-wrap gap-2">
+                      {item.tags.map((tag) => (
+                        <Badge
+                          key={tag}
+                          variant="outline"
+                          className="rounded-full border-border/80 font-mono text-xs font-normal"
+                        >
+                          {tag}
+                        </Badge>
+                      ))}
+                    </div>
+                  )}
+
+                  {(item.liveUrl || item.repoUrl) && (
+                    <div className="flex flex-wrap gap-3 border-t border-border/60 pt-4">
+                      {item.liveUrl && (
+                        <a
+                          href={item.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-10 items-center gap-2 rounded-full bg-forest-ink px-4 py-2 font-sans text-xs font-medium text-soft-ivory transition-colors hover:bg-forest-ink/90"
+                        >
+                          <span>Live Demo</span>
+                          <ArrowUpRight className="size-4" strokeWidth={1.5} aria-hidden="true" />
+                        </a>
+                      )}
+                      {item.repoUrl && (
+                        <a
+                          href={item.repoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex min-h-10 items-center gap-2 rounded-full border border-border px-4 py-2 font-sans text-xs font-medium text-foreground transition-colors hover:bg-muted"
+                        >
+                          <span>Source Code</span>
+                          <ArrowUpRight className="size-4" strokeWidth={1.5} aria-hidden="true" />
+                        </a>
+                      )}
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </DrawerContent>
+    </Drawer>
+  )
+}
+
+export default GalleryModalAccordion

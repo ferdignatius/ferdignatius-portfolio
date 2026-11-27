@@ -36,8 +36,10 @@ export function Navbar() {
   const { locale, toggleLocale } = useLocale()
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const isAboutRoute = pathname === "/about"
+  const isProjectsRoute = pathname === "/projects"
+  const isSubRoute = isAboutRoute || isProjectsRoute
   const [activeSection, setActiveSection] = React.useState("")
-  const [isVisible, setIsVisible] = React.useState(isAboutRoute)
+  const [isVisible, setIsVisible] = React.useState(isSubRoute)
   const [refract, setRefract] = React.useState(false)
 
   React.useEffect(() => {
@@ -45,7 +47,7 @@ export function Navbar() {
   }, [])
 
   React.useEffect(() => {
-    if (isAboutRoute) {
+    if (isSubRoute) {
       setIsVisible(true)
       return
     }
@@ -73,11 +75,15 @@ export function Navbar() {
     handleScroll()
     window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
-  }, [isAboutRoute])
+  }, [isSubRoute])
 
   const tone = theme === "dark" ? "dark" : "light"
-  const activeIndex = isAboutRoute ? 1 : (SECTION_TO_INDEX[activeSection] ?? 0)
-  const visible = isAboutRoute || isVisible
+  const activeIndex = isAboutRoute
+    ? 1
+    : isProjectsRoute
+      ? 2
+      : (SECTION_TO_INDEX[activeSection] ?? 0)
+  const visible = isSubRoute || isVisible
 
   return (
     <header

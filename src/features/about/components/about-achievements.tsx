@@ -21,7 +21,7 @@ export function AboutAchievements() {
     >
       <div className="flex max-w-2xl flex-col gap-3">
         <EditorialLabel accent="moss-green">
-          {isId ? "03 · Pencapaian" : "03 · Achievements"}
+          {isId ? "02 · Pencapaian" : "02 · Achievements"}
         </EditorialLabel>
         <SectionHeading as="h2" id="achievements-heading">
           {isId ? "Pencapaian & Dampak" : "Achievements & Impact"}

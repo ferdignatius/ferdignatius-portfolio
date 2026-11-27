@@ -226,16 +226,8 @@ export const ABOUT_TOC_ITEMS: AboutTocItem[] = [
     },
   },
   {
-    id: "about-philosophy",
-    code: "02",
-    label: {
-      id: "Filosofi",
-      en: "Philosophy",
-    },
-  },
-  {
     id: "about-achievements",
-    code: "03",
+    code: "02",
     label: {
       id: "Pencapaian",
       en: "Achievements",
@@ -243,7 +235,7 @@ export const ABOUT_TOC_ITEMS: AboutTocItem[] = [
   },
   {
     id: "about-timeline",
-    code: "04",
+    code: "03",
     label: {
       id: "Karir & Edukasi",
       en: "Career & Education",
@@ -251,7 +243,7 @@ export const ABOUT_TOC_ITEMS: AboutTocItem[] = [
   },
   {
     id: "about-contact",
-    code: "05",
+    code: "04",
     label: {
       id: "Contact Me",
       en: "Contact Me",

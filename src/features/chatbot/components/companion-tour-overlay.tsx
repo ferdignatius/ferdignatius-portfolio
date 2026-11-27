@@ -51,7 +51,7 @@ export function CompanionTourOverlay({
 
   return (
     <div
-      className="pointer-events-none fixed inset-0 z-40"
+      className="pointer-events-none fixed inset-0 z-[998]"
       role="dialog"
       aria-label={isId ? "Tur Terpandu Wira" : "Wira Guided Tour"}
     >

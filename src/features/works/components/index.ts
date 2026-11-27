@@ -1,3 +1,1 @@
-// Works / Journey of Creation components (Act III)
-export {}
-
+export * from "./projects-section"
