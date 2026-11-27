@@ -30,6 +30,7 @@ export interface GalleryAccordionItem {
 export interface GalleryModalAccordionProps {
   items: GalleryAccordionItem[]
   hint?: string
+  detailLabel?: string
   closeLabel?: string
   className?: string
 }
@@ -37,6 +38,7 @@ export interface GalleryModalAccordionProps {
 export function GalleryModalAccordion({
   items,
   hint,
+  detailLabel = "View details",
   closeLabel = "Close details",
   className,
 }: GalleryModalAccordionProps) {
@@ -48,10 +50,25 @@ export function GalleryModalAccordion({
 
   if (items.length === 0) return null
 
+  const handleCardClick = (index: number) => {
+    const isActive = index === activeIndex
+    const hasDesktopHover =
+      typeof window !== "undefined" &&
+      window.matchMedia("(min-width: 768px) and (hover: hover)").matches
+
+    if (!hasDesktopHover && !isActive) {
+      setActiveIndex(index)
+      return
+    }
+
+    setActiveIndex(index)
+    setSelectedIndex(index)
+  }
+
   return (
     <div className={cn("w-full", className)}>
-      {/* Responsive Expanding Accordion Gallery */}
-      <div className="flex w-full flex-col gap-3 md:h-[380px] md:flex-row lg:h-[420px]">
+      {/* Responsive Expanding Accordion Gallery (vertical on <md, horizontal on md+) */}
+      <div className="flex h-[460px] w-full flex-col gap-3 sm:h-[500px] md:h-[380px] md:flex-row lg:h-[420px]">
         {items.map((item, index) => {
           const isActive = index === activeIndex
 
@@ -59,19 +76,24 @@ export function GalleryModalAccordion({
             <button
               key={item.id}
               type="button"
-              onMouseEnter={() => setActiveIndex(index)}
-              onFocus={() => setActiveIndex(index)}
-              onClick={() => {
-                setActiveIndex(index)
-                setSelectedIndex(index)
+              onPointerEnter={(e) => {
+                if (e.pointerType === "mouse") {
+                  setActiveIndex(index)
+                }
               }}
+              onFocus={(e) => {
+                if (e.currentTarget.matches(":focus-visible")) {
+                  setActiveIndex(index)
+                }
+              }}
+              onClick={() => handleCardClick(index)}
+              aria-expanded={isActive}
               aria-label={`${item.title}${item.meta ? ` — ${item.meta}` : ""}`}
               className={cn(
-                "group relative flex w-full cursor-pointer flex-col justify-end overflow-hidden rounded-2xl border text-left transition-[flex-grow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none",
-                "h-56 md:h-full",
+                "group relative flex min-h-0 w-full cursor-pointer flex-col justify-end overflow-hidden rounded-2xl border text-left transition-[flex-grow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:ring-offset-2 focus-visible:ring-offset-background focus-visible:outline-none md:min-w-0",
                 isActive
-                  ? "border-antique-gold/60 md:flex-[2.4]"
-                  : "border-border/70 md:flex-1",
+                  ? "flex-[2.4] border-antique-gold/60"
+                  : "flex-1 border-border/70",
               )}
             >
               <img
@@ -88,14 +110,19 @@ export function GalleryModalAccordion({
                 className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#191D19]/92 via-[#191D19]/45 to-[#191D19]/15"
               />
 
-              <div className="relative z-10 flex w-full flex-col gap-2 p-5 sm:p-6">
+              <div
+                className={cn(
+                  "relative z-10 flex w-full flex-col transition-all duration-200",
+                  isActive ? "gap-2 p-5 sm:p-6" : "gap-1 px-5 py-3.5 md:p-6",
+                )}
+              >
                 {item.meta && (
                   <span className="font-mono text-xs text-antique-gold">
                     {item.meta}
                   </span>
                 )}
 
-                <h3 className="font-display text-xl font-medium leading-snug text-soft-ivory sm:text-2xl">
+                <h3 className="font-display text-lg font-medium leading-snug text-soft-ivory sm:text-xl md:text-2xl">
                   {item.title}
                 </h3>
 
@@ -105,7 +132,7 @@ export function GalleryModalAccordion({
                       "line-clamp-2 max-w-xl font-sans text-sm leading-relaxed text-soft-ivory/85 transition-opacity duration-200",
                       isActive
                         ? "opacity-100"
-                        : "opacity-100 md:pointer-events-none md:opacity-0",
+                        : "pointer-events-none hidden opacity-0 md:block",
                     )}
                   >
                     {item.subtitle}
@@ -115,20 +142,29 @@ export function GalleryModalAccordion({
                 {item.tags && item.tags.length > 0 && (
                   <div
                     className={cn(
-                      "flex flex-wrap gap-1.5 pt-1 transition-opacity duration-200",
+                      "flex flex-wrap items-center justify-between gap-2 pt-1 transition-opacity duration-200",
                       isActive
                         ? "opacity-100"
-                        : "opacity-100 md:pointer-events-none md:opacity-0",
+                        : "pointer-events-none hidden opacity-0 md:flex",
                     )}
                   >
-                    {item.tags.slice(0, 3).map((tag) => (
-                      <span
-                        key={tag}
-                        className="rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 font-mono text-xs text-soft-ivory/90 backdrop-blur-sm"
-                      >
-                        {tag}
+                    <div className="flex flex-wrap gap-1.5">
+                      {item.tags.slice(0, 3).map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-full border border-white/20 bg-white/10 px-2.5 py-0.5 font-mono text-xs text-soft-ivory/90 backdrop-blur-sm"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+
+                    {isActive && (
+                      <span className="inline-flex items-center gap-1 rounded-full border border-antique-gold/45 bg-antique-gold/15 px-3 py-1 font-mono text-xs text-soft-ivory md:hidden">
+                        <span>{detailLabel}</span>
+                        <ArrowUpRight className="size-3.5" strokeWidth={1.5} aria-hidden="true" />
                       </span>
-                    ))}
+                    )}
                   </div>
                 )}
               </div>

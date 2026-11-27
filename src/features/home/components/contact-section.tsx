@@ -1,7 +1,7 @@
 import * as React from "react"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { PageContainer } from "@/components/layout"
-import { BodyCopy, SectionHeading } from "@/components/refined"
+import { BodyCopy, SectionAtmosphere, SectionHeading } from "@/components/refined"
 import { useLocale } from "@/components/providers/locale-provider"
 import { EmailSwipeComposer } from "@/features/about/components/contact-form"
 import { cn } from "@/lib/utils"
@@ -49,9 +49,10 @@ export function ContactSection() {
       id="contact"
       data-guide="epilogue"
       aria-labelledby="contact-epilogue-heading"
-      className="flex min-h-[100dvh] snap-start flex-col justify-center py-24 sm:py-28"
+      className="relative flex min-h-[100dvh] snap-start flex-col justify-center overflow-hidden py-24 sm:py-28"
     >
-      <PageContainer>
+      <SectionAtmosphere variant="currents" />
+      <PageContainer className="relative z-10">
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}

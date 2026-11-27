@@ -7,6 +7,7 @@ import {
   BodyCopy,
   EditorialLabel,
   MagneticButton,
+  SectionAtmosphere,
   SectionHeading,
 } from "@/components/refined"
 import { ImgStack } from "@/components/ui/stack-image"
@@ -29,9 +30,10 @@ export function AboutSection() {
     <section
       id="about"
       aria-labelledby="about-home-heading"
-      className="flex min-h-[100dvh] snap-start flex-col justify-center py-24 sm:py-28"
+      className="relative flex min-h-[100dvh] snap-start flex-col justify-center overflow-hidden py-24 sm:py-28"
     >
-      <PageContainer>
+      <SectionAtmosphere variant="topography" />
+      <PageContainer className="relative z-10">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, y: 10 }}

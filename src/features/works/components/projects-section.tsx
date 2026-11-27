@@ -8,6 +8,7 @@ import {
   Button,
   EditorialLabel,
   OrnamentalDivider,
+  SectionAtmosphere,
   SectionHeading,
 } from "@/components/refined"
 import {
@@ -47,9 +48,10 @@ export function ProjectsSection() {
     <section
       id="projects"
       data-guide="act-3"
-      className="flex min-h-[100dvh] snap-start flex-col justify-center py-24 sm:py-28"
+      className="relative flex min-h-[100dvh] snap-start flex-col justify-center overflow-hidden border-y border-border/55 bg-soft-ivory/80 py-24 sm:py-28 dark:bg-[#1D211D]/85"
     >
-      <PageContainer>
+      <SectionAtmosphere variant="blueprint" />
+      <PageContainer className="relative z-10">
         <motion.div
           initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -91,6 +93,7 @@ export function ProjectsSection() {
 
           <GalleryModalAccordion
             items={featuredItems}
+            detailLabel={isId ? "Lihat detail" : "View details"}
             closeLabel={isId ? "Tutup detail proyek" : "Close project details"}
           />
         </motion.div>
