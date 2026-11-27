@@ -29,7 +29,7 @@ export function AboutSection() {
     <section
       id="about"
       aria-labelledby="about-home-heading"
-      className="scroll-mt-24 pt-16 sm:pt-20"
+      className="flex min-h-[100dvh] snap-start flex-col justify-center py-24 sm:py-28"
     >
       <PageContainer>
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">

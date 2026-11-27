@@ -7,22 +7,20 @@ export const Route = createFileRoute("/")({ component: App })
 
 function App() {
   return (
-    <div className="pb-24">
-      {/* Act I — Living Landscape Hero */}
+    <div data-home-snap="true">
+      {/* Act I — Living Landscape Hero (min-h-[100dvh]) */}
       <Hero />
 
-      {/* About Section — Editorial Collage */}
+      {/* About Section — Centered 100dvh Focus Stage */}
       <div data-guide="about">
         <AboutSection />
       </div>
 
-      <div className="space-y-20 pt-16 sm:space-y-24 sm:pt-24">
-        {/* Selected Works (Top 3 Featured + See More -> /projects) */}
-        <ProjectsSection />
+      {/* Selected Works — Centered 100dvh Focus Stage */}
+      <ProjectsSection />
 
-        {/* Epilogue / Contact */}
-        <ContactSection />
-      </div>
+      {/* Epilogue / Contact — Centered 100dvh Focus Stage */}
+      <ContactSection />
     </div>
   )
 }

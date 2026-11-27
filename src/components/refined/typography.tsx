@@ -67,7 +67,7 @@ export function EditorialLabel({
   return (
     <span
       className={cn(
-        "font-mono text-xs uppercase tracking-widest font-medium select-none",
+        "font-mono text-xs tracking-[0.01em] font-medium select-none",
         accentClasses,
         className
       )}

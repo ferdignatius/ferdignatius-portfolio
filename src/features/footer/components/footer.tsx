@@ -9,7 +9,7 @@ export function Footer() {
   return (
     <footer
       id="footer"
-      className="relative w-full text-sm text-soft-ivory/80 transition-colors duration-200"
+      className="relative w-full snap-end text-sm text-soft-ivory/80 transition-colors duration-200"
     >
       {/* 4K-crisp Nusantara Ocean Motion Graphic Horizon */}
       <FooterOcean />

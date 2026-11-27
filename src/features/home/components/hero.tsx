@@ -24,7 +24,7 @@ export function Hero() {
       id="landscape"
       data-guide="act-1"
       aria-label="Act I: The Living Landscape"
-      className="relative flex min-h-[100dvh] w-full flex-col overflow-hidden bg-gradient-to-b from-[#EDE7DA] via-[#DFE5E1] to-warm-parchment dark:from-[#1B211E] dark:via-[#212824] dark:to-deep-charcoal"
+      className="relative flex min-h-[100dvh] w-full snap-start flex-col overflow-hidden bg-gradient-to-b from-[#EDE7DA] via-[#DFE5E1] to-warm-parchment dark:from-[#1B211E] dark:via-[#212824] dark:to-deep-charcoal"
     >
       {/* Wira-styled Nusantara Sky Motion Graphic (clouds, sun disc, sparkles) */}
       <HeroSkyMotion />

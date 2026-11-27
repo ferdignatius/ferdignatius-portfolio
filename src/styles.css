@@ -150,6 +150,10 @@
     @apply border-border outline-ring/50;
   }
 
+  html:has([data-home-snap]) {
+    scroll-snap-type: y proximity;
+  }
+
   body {
     @apply bg-background text-foreground font-sans antialiased selection:bg-terracotta/20 selection:text-forest-ink;
   }

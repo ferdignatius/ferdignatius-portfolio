@@ -1,6 +1,7 @@
 import * as React from "react"
 import { Link } from "@tanstack/react-router"
 import { ArrowRight } from "lucide-react"
+import { motion, useReducedMotion } from "motion/react"
 import { PageContainer } from "@/components/layout"
 import { useLocale } from "@/components/providers/locale-provider"
 import {
@@ -15,9 +16,12 @@ import {
 } from "@/components/ui/gallery-modal-accordion"
 import { PROJECTS } from "../data/projects-data"
 
+const EASE_OUT = [0.22, 1, 0.36, 1] as const
+
 export function ProjectsSection() {
   const { locale } = useLocale()
   const isId = locale === "id"
+  const shouldReduceMotion = Boolean(useReducedMotion())
 
   const featuredItems: GalleryAccordionItem[] = React.useMemo(
     () =>
@@ -40,9 +44,22 @@ export function ProjectsSection() {
   )
 
   return (
-    <section id="projects" data-guide="act-3" className="scroll-mt-24">
+    <section
+      id="projects"
+      data-guide="act-3"
+      className="flex min-h-[100dvh] snap-start flex-col justify-center py-24 sm:py-28"
+    >
       <PageContainer>
-        <div className="space-y-6">
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{
+            duration: shouldReduceMotion ? 0 : 0.38,
+            ease: EASE_OUT,
+          }}
+          className="space-y-6"
+        >
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <EditorialLabel accent="moss-green">
@@ -70,11 +87,13 @@ export function ProjectsSection() {
             </Button>
           </div>
 
+          <OrnamentalDivider symbol="diamond" />
+
           <GalleryModalAccordion
             items={featuredItems}
             closeLabel={isId ? "Tutup detail proyek" : "Close project details"}
           />
-        </div>
+        </motion.div>
       </PageContainer>
     </section>
   )

@@ -49,10 +49,19 @@ export function ContactSection() {
       id="contact"
       data-guide="epilogue"
       aria-labelledby="contact-epilogue-heading"
-      className="scroll-mt-24"
+      className="flex min-h-[100dvh] snap-start flex-col justify-center py-24 sm:py-28"
     >
       <PageContainer>
-        <div className="flex w-full flex-col items-center text-center">
+        <motion.div
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{
+            duration: shouldReduceMotion ? 0 : 0.38,
+            ease: EASE_OUT,
+          }}
+          className="flex w-full flex-col items-center text-center"
+        >
           {/* Active Testimonial Speech Bubble (follows active card column; reserved min-height prevents CLS) */}
           <div className="mb-5 flex min-h-28 w-full items-end sm:min-h-32">
             <AnimatePresence mode="wait">
@@ -169,14 +178,14 @@ export function ContactSection() {
           </div>
 
           {/* Epilogue CTA Banner with Raden Saleh Landscape Backdrop */}
-          <div className="relative w-full overflow-hidden rounded-3xl border border-border/60 px-6 py-12 shadow-sm sm:px-10 sm:py-16 mt-8">
+          <div className="relative mt-8 w-full overflow-hidden rounded-3xl border border-border/60 px-6 py-12 shadow-sm sm:px-10 sm:py-16">
             <img
               src="/Raden_Sarief_Bustaman_Saleh_-_Javanese_Landscape_with_Gunung_Merapi_and_Horseman_(ca._1867).jpg"
               alt=""
               aria-hidden="true"
               loading="lazy"
               decoding="async"
-              className="pointer-events-none absolute inset-0 size-full scale-[1.03] object-cover object-center blur-[2px]"
+              className="pointer-events-none absolute inset-0 size-full object-cover object-center"
             />
             <div
               aria-hidden="true"
@@ -202,7 +211,7 @@ export function ContactSection() {
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
       </PageContainer>
     </section>
   )

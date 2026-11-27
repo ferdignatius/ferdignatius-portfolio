@@ -22,7 +22,9 @@ export function HeroContent() {
         transition={{ duration: shouldReduceMotion ? 0 : 0.36, ease: EASE_OUT }}
         className="mb-4 font-mono text-xs leading-4 tracking-[0.01em] text-foreground/75"
       >
-        Rooted in wisdom, shaped by creation
+        {isId
+          ? "Berakar pada kearifan, dibentuk oleh karya"
+          : "Rooted in wisdom, shaped by creation"}
       </motion.p>
 
       {/* Display Serif Headline */}
