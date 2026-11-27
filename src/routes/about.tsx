@@ -20,7 +20,7 @@ import {
 import {
   ABOUT_UI_COPY,
   PHILOSOPHY_PILLARS,
-} from "@/features/about/data/about-data"
+} from "@/data/about"
 
 export const Route = createFileRoute("/about")({
   head: () => ({

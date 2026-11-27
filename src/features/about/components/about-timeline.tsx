@@ -15,7 +15,7 @@ import {
   TIMELINE_ENTRIES,
   TIMELINE_FILTER_OPTIONS,
   type TimelineFilterCategory,
-} from "../data/about-data"
+} from "@/data/about"
 
 export function AboutTimeline() {
   const { locale } = useLocale()

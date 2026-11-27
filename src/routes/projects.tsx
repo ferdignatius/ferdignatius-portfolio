@@ -23,7 +23,7 @@ import {
   PROJECTS,
   WORKS_UI_COPY,
   type ProjectFilterCategory,
-} from "@/features/works/data/projects-data"
+} from "@/data/works"
 import { cn } from "@/lib/utils"
 
 export const Route = createFileRoute("/projects")({

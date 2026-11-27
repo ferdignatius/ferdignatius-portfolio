@@ -1,10 +1,24 @@
 "use client"
 
 import * as React from "react"
-import { Compass, EyeOff, Send, X } from "lucide-react"
+import { Compass, EyeOff, Maximize2, Minimize2, Send, X } from "lucide-react"
 import { CompanionPanelSurface } from "@/components/refined"
+import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import { ScrollArea } from "@/components/ui/scroll-area"
+import {
+  Message,
+  MessageAvatar,
+  MessageContent,
+  MessageGroup,
+} from "@/components/ui/message"
+import {
+  MessageScroller,
+  MessageScrollerButton,
+  MessageScrollerContent,
+  MessageScrollerItem,
+  MessageScrollerProvider,
+  MessageScrollerViewport,
+} from "@/components/ui/message-scroller"
 import { Textarea } from "@/components/ui/textarea"
 import type { ChatMessage, CompanionPrefs } from "../types/companion"
 import { WiraFaceIcon } from "./companion-mascot-rive"
@@ -14,6 +28,8 @@ export interface CompanionChatPanelProps {
   messages: ChatMessage[]
   isLoading: boolean
   prefs: CompanionPrefs
+  isExpanded?: boolean
+  onToggleExpand?: () => void
   onSendMessage: (text: string) => void
   onStartTour: () => void
   onUpdatePrefs: (patch: Partial<CompanionPrefs>) => void
@@ -25,6 +41,8 @@ export function CompanionChatPanel({
   locale,
   messages,
   isLoading,
+  isExpanded: controlledExpanded,
+  onToggleExpand,
   onSendMessage,
   onStartTour,
   onUpdatePrefs,
@@ -32,11 +50,10 @@ export function CompanionChatPanel({
 }: CompanionChatPanelProps) {
   const isId = locale === "id"
   const [input, setInput] = React.useState("")
-  const endRef = React.useRef<HTMLDivElement | null>(null)
-
-  React.useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" })
-  }, [messages, isLoading])
+  const [internalExpanded, setInternalExpanded] = React.useState(false)
+  const isExpanded = controlledExpanded ?? internalExpanded
+  const handleToggleExpand =
+    onToggleExpand ?? (() => setInternalExpanded((prev) => !prev))
 
   const quickPrompts = isId
     ? [
@@ -63,7 +80,12 @@ export function CompanionChatPanel({
     <CompanionPanelSurface
       role="dialog"
       aria-label={isId ? "Percakapan dengan Wira" : "Chat with Wira"}
-      className="h-[min(520px,72dvh)] w-[min(380px,calc(100vw-24px))]"
+      className={cn(
+        "transition-[width,height] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
+        isExpanded
+          ? "h-full w-full"
+          : "h-[min(480px,calc(100dvh-200px))] w-[min(380px,calc(100vw-24px))]",
+      )}
     >
       {/* Header */}
       <div className="flex items-center justify-between gap-2 border-b border-foreground/10 px-4 py-3">
@@ -98,6 +120,37 @@ export function CompanionChatPanel({
             variant="ghost"
             size="icon-sm"
             className="size-11 sm:size-9"
+            onClick={handleToggleExpand}
+            aria-expanded={isExpanded}
+            aria-label={
+              isExpanded
+                ? isId
+                  ? "Perkecil jendela obrolan"
+                  : "Collapse chat"
+                : isId
+                  ? "Perbesar jendela obrolan"
+                  : "Expand chat"
+            }
+            title={
+              isExpanded
+                ? isId
+                  ? "Perkecil jendela obrolan"
+                  : "Collapse chat"
+                : isId
+                  ? "Perbesar jendela obrolan"
+                  : "Expand chat"
+            }
+          >
+            {isExpanded ? (
+              <Minimize2 className="size-4 text-muted-foreground" strokeWidth={1.5} />
+            ) : (
+              <Maximize2 className="size-4 text-muted-foreground" strokeWidth={1.5} />
+            )}
+          </Button>
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            className="size-11 sm:size-9"
             onClick={onClose}
             aria-label={isId ? "Tutup obrolan" : "Close chat"}
           >
@@ -107,54 +160,72 @@ export function CompanionChatPanel({
       </div>
 
       {/* Messages */}
-      <ScrollArea className="min-h-0 flex-1 overflow-hidden px-4 py-3">
-        <div className="flex flex-col gap-3">
-          {/* Quick Guided Tour bar — shown at the start of the chat, scrolls with messages */}
-          <div className="flex items-center justify-between gap-3 rounded-xl border border-foreground/10 bg-muted/40 px-3 py-2">
-            <span className="font-mono text-xs text-muted-foreground">
-              {isId ? "Tur Portofolio" : "Portfolio Tour"}
-            </span>
-            <Button
-              variant="outline"
-              size="xs"
-              onClick={onStartTour}
-              className="h-8 gap-2 rounded-full border-foreground/15 px-3 text-xs font-normal text-foreground"
-            >
-              <Compass className="size-4 text-muted-foreground" strokeWidth={1.5} />
-              <span>{isId ? "Ajak Keliling" : "Guided Tour"}</span>
-            </Button>
-          </div>
-
-          {messages.map((msg) => {
-            const isUser = msg.role === "user"
-            return (
-              <div
-                key={msg.id}
-                className={
-                  isUser ? "flex justify-end" : "flex justify-start"
-                }
-              >
-                <div
-                  className={
-                    isUser
-                      ? "max-w-[85%] rounded-2xl rounded-br-sm bg-forest-ink px-4 py-3 text-[13px] leading-relaxed text-soft-ivory"
-                      : "max-w-[88%] rounded-2xl rounded-bl-sm border border-foreground/10 bg-background/70 px-4 py-3 text-[13px] leading-relaxed text-foreground"
-                  }
-                >
-                  {msg.content ? (
-                    <FormattedMessage text={msg.content} />
-                  ) : (
-                    <span className="font-mono text-xs text-muted-foreground">
-                      {isId ? "Menyusun jawaban" : "Thinking"}
-                    </span>
-                  )}
+      <MessageScrollerProvider>
+        <MessageScroller className="min-h-0 flex-1">
+          <MessageScrollerViewport className="px-4 py-3">
+            <MessageScrollerContent className="gap-3">
+              {/* Quick Guided Tour bar — shown at the start of the chat, scrolls with messages */}
+              <MessageScrollerItem>
+                <div className="flex items-center justify-between gap-3 rounded-xl border border-foreground/10 bg-muted/40 px-3 py-2">
+                  <span className="font-mono text-xs text-muted-foreground">
+                    {isId ? "Tur Portofolio" : "Portfolio Tour"}
+                  </span>
+                  <Button
+                    variant="outline"
+                    size="xs"
+                    onClick={onStartTour}
+                    className="h-8 gap-2 rounded-full border-foreground/15 px-3 text-xs font-normal text-foreground"
+                  >
+                    <Compass className="size-4 text-muted-foreground" strokeWidth={1.5} />
+                    <span>{isId ? "Ajak Keliling" : "Guided Tour"}</span>
+                  </Button>
                 </div>
-              </div>
-            )
-          })}
-          <div ref={endRef} />
-        </div>
-      </ScrollArea>
+              </MessageScrollerItem>
+
+              <MessageGroup className="gap-3">
+                {messages.map((msg, index) => {
+                  const isUser = msg.role === "user"
+                  const isLast = index === messages.length - 1
+                  return (
+                    <MessageScrollerItem key={msg.id} scrollAnchor={isLast}>
+                      <Message align={isUser ? "end" : "start"}>
+                        {!isUser && (
+                          <MessageAvatar className="size-8 border border-foreground/10 bg-soft-ivory/80 dark:bg-deep-charcoal/80">
+                            <WiraFaceIcon className="size-6" />
+                          </MessageAvatar>
+                        )}
+                        <MessageContent>
+                          <div
+                            data-slot="message-bubble"
+                            className={
+                              isUser
+                                ? "max-w-[85%] rounded-2xl rounded-br-sm bg-forest-ink px-4 py-3 text-[13px] leading-relaxed text-soft-ivory"
+                                : "max-w-[92%] rounded-2xl rounded-bl-sm border border-foreground/10 bg-background/70 px-4 py-3 text-[13px] leading-relaxed text-foreground"
+                            }
+                          >
+                            {msg.content ? (
+                              <FormattedMessage text={msg.content} />
+                            ) : (
+                              <span className="font-mono text-xs text-muted-foreground">
+                                {isId ? "Menyusun jawaban" : "Thinking"}
+                              </span>
+                            )}
+                          </div>
+                        </MessageContent>
+                      </Message>
+                    </MessageScrollerItem>
+                  )
+                })}
+              </MessageGroup>
+            </MessageScrollerContent>
+          </MessageScrollerViewport>
+
+          <MessageScrollerButton
+            direction="end"
+            className="border-foreground/15 bg-soft-ivory/95 shadow-md backdrop-blur-md dark:bg-deep-charcoal/95"
+          />
+        </MessageScroller>
+      </MessageScrollerProvider>
 
       {/* Quick Prompts */}
       <div className="flex flex-nowrap items-center gap-2 overflow-x-auto border-t border-foreground/10 px-4 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">

@@ -16,13 +16,37 @@ import {
   type NodeProps,
 } from "@xyflow/react"
 import "@xyflow/react/dist/style.css"
-import { X } from "lucide-react"
+import {
+  Activity,
+  AlertTriangle,
+  Boxes,
+  CheckCircle2,
+  Clock,
+  Cpu,
+  Database,
+  Eye,
+  GitBranch,
+  Keyboard,
+  Layers,
+  Lock,
+  MessageSquare,
+  Radio,
+  RefreshCw,
+  Rocket,
+  ShieldCheck,
+  Sparkles,
+  X,
+  Zap,
+  type LucideIcon,
+} from "lucide-react"
+import type { CaseFlowIconKey } from "@/data"
 import { cn } from "@/lib/utils"
 
 export type CaseFlowStep = "problem" | "solution" | "result"
 
 export interface CaseFlowActionItem {
   id: string
+  icon: CaseFlowIconKey
   step: CaseFlowStep
   stepLabel: string
   title: string
@@ -44,13 +68,12 @@ export interface CaseFlowData {
   feedbackEdgeLabel?: string
 }
 
-type SwimlaneBandData = {
+type StageGroupData = {
   step: CaseFlowStep
   stepNumber: string
   label: string
   width: number
   height: number
-  isDesktop: boolean
   [key: string]: unknown
 }
 
@@ -65,9 +88,9 @@ type ActionNodeData = CaseFlowActionItem & {
   [key: string]: unknown
 }
 
-type SwimlaneBandNode = Node<SwimlaneBandData, "swimlaneBand">
+type StageGroupNode = Node<StageGroupData, "stageGroup">
 type ActionFlowNode = Node<ActionNodeData, "actionNode">
-type AnyCaseFlowNode = SwimlaneBandNode | ActionFlowNode
+type AnyCaseFlowNode = StageGroupNode | ActionFlowNode
 
 type CaseFlowEdgeData = {
   label?: string
@@ -83,137 +106,144 @@ interface ActiveTooltipState {
   anchorTop: number
 }
 
+const ACTION_ICONS: Record<CaseFlowIconKey, LucideIcon> = {
+  activity: Activity,
+  alert: AlertTriangle,
+  boxes: Boxes,
+  check: CheckCircle2,
+  clock: Clock,
+  cpu: Cpu,
+  database: Database,
+  eye: Eye,
+  "git-branch": GitBranch,
+  keyboard: Keyboard,
+  layers: Layers,
+  lock: Lock,
+  message: MessageSquare,
+  radio: Radio,
+  refresh: RefreshCw,
+  rocket: Rocket,
+  shield: ShieldCheck,
+  sparkles: Sparkles,
+  zap: Zap,
+}
+
 const STEP_STYLES: Record<
   CaseFlowStep,
   {
-    laneBg: string
-    badgeBg: string
-    badgeText: string
+    groupBox: string
+    groupHeader: string
     dot: string
-    cardHoverBorder: string
+    iconColor: string
+    tileBorder: string
+    activeRing: string
     edgeStroke: string
   }
 > = {
   problem: {
-    laneBg: "bg-terracotta/[0.06] dark:bg-terracotta/[0.09]",
-    badgeBg: "bg-terracotta text-soft-ivory",
-    badgeText: "text-terracotta dark:text-[#E29A7C]",
+    groupBox:
+      "border-terracotta/35 bg-terracotta/[0.05] dark:border-terracotta/40 dark:bg-terracotta/[0.08]",
+    groupHeader: "text-terracotta dark:text-[#E29A7C]",
     dot: "bg-terracotta",
-    cardHoverBorder: "hover:border-terracotta/70",
+    iconColor: "text-terracotta dark:text-[#E29A7C]",
+    tileBorder: "border-terracotta/30 group-hover:border-terracotta/70",
+    activeRing: "ring-2 ring-terracotta/45 ring-offset-2 ring-offset-background",
     edgeStroke: "#A96548",
   },
   solution: {
-    laneBg: "bg-moss-green/[0.07] dark:bg-sage-mist/[0.09]",
-    badgeBg: "bg-moss-green text-soft-ivory",
-    badgeText: "text-moss-green dark:text-sage-mist",
+    groupBox:
+      "border-moss-green/35 bg-moss-green/[0.06] dark:border-sage-mist/40 dark:bg-sage-mist/[0.08]",
+    groupHeader: "text-moss-green dark:text-sage-mist",
     dot: "bg-moss-green",
-    cardHoverBorder: "hover:border-moss-green/70",
+    iconColor: "text-moss-green dark:text-sage-mist",
+    tileBorder: "border-moss-green/30 group-hover:border-moss-green/70",
+    activeRing: "ring-2 ring-moss-green/45 ring-offset-2 ring-offset-background",
     edgeStroke: "#74816C",
   },
   result: {
-    laneBg: "bg-antique-gold/[0.08] dark:bg-antique-gold/[0.1]",
-    badgeBg: "bg-antique-gold text-deep-charcoal",
-    badgeText: "text-[#8F6F36] dark:text-antique-gold",
+    groupBox:
+      "border-antique-gold/45 bg-antique-gold/[0.07] dark:border-antique-gold/45 dark:bg-antique-gold/[0.09]",
+    groupHeader: "text-[#8F6F36] dark:text-antique-gold",
     dot: "bg-antique-gold",
-    cardHoverBorder: "hover:border-antique-gold/80",
+    iconColor: "text-[#8F6F36] dark:text-antique-gold",
+    tileBorder: "border-antique-gold/40 group-hover:border-antique-gold/80",
+    activeRing: "ring-2 ring-antique-gold/55 ring-offset-2 ring-offset-background",
     edgeStroke: "#C4A875",
   },
 }
 
-function SwimlaneBand({ data }: NodeProps<SwimlaneBandNode>) {
+function StageGroupBox({ data }: NodeProps<StageGroupNode>) {
   const styles = STEP_STYLES[data.step]
-
-  if (!data.isDesktop) {
-    return (
-      <div
-        style={{ width: data.width, height: data.height }}
-        className={cn(
-          "pointer-events-none flex flex-col rounded-xl border border-border/50",
-          styles.laneBg,
-        )}
-      >
-        <div className="flex items-center gap-2 border-b border-border/45 px-3.5 py-2">
-          <span
-            className={cn(
-              "inline-flex size-5 items-center justify-center rounded-full font-mono text-[11px] font-medium",
-              styles.badgeBg,
-            )}
-          >
-            {data.stepNumber}
-          </span>
-          <span className="font-sans text-xs font-medium text-foreground/90">
-            {data.label}
-          </span>
-        </div>
-      </div>
-    )
-  }
 
   return (
     <div
       style={{ width: data.width, height: data.height }}
       className={cn(
-        "pointer-events-none flex items-center rounded-xl border border-border/50",
-        styles.laneBg,
+        "pointer-events-none flex flex-col rounded-2xl border border-dashed px-3.5 pt-2.5",
+        styles.groupBox,
       )}
     >
-      <div className="flex h-full w-[132px] shrink-0 flex-col justify-center gap-1.5 rounded-l-xl border-r border-border/50 bg-card/55 px-3.5">
-        <span
-          className={cn(
-            "inline-flex size-6 items-center justify-center rounded-full font-mono text-[11px] font-medium",
-            styles.badgeBg,
-          )}
-        >
-          {data.stepNumber}
-        </span>
-        <span className="font-sans text-xs font-medium leading-tight text-foreground">
-          {data.label}
-        </span>
-      </div>
+      <span
+        className={cn(
+          "font-mono text-[11px] font-medium tracking-[0.02em]",
+          styles.groupHeader,
+        )}
+      >
+        {data.stepNumber} · {data.label}
+      </span>
     </div>
   )
 }
 
-function ActionCardNode({ data }: NodeProps<ActionFlowNode>) {
+function ActionIconNode({ data }: NodeProps<ActionFlowNode>) {
   const styles = STEP_STYLES[data.step]
+  const Icon = ACTION_ICONS[data.icon] ?? Activity
 
   return (
-    <div style={{ width: data.width }} className="relative">
-      <Handle
-        type="target"
-        position={data.isDesktop ? Position.Left : Position.Top}
-        className="pointer-events-none !size-2 !border-0 !bg-transparent !opacity-0"
-      />
-
+    <div
+      style={{ width: data.width }}
+      className="relative flex flex-col items-center"
+    >
       <button
         type="button"
         onClick={(e) => {
           e.stopPropagation()
           data.onSelect(data, e.currentTarget)
         }}
-        className={cn(
-          "nodrag nopan flex w-full cursor-pointer flex-col gap-1 rounded-xl border border-border/80 bg-card px-3.5 py-2.5 text-left shadow-xs transition-[border-color,box-shadow,transform] duration-150 hover:shadow-sm focus-visible:ring-2 focus-visible:ring-antique-gold focus-visible:outline-none active:scale-[0.98]",
-          styles.cardHoverBorder,
-          data.isActive && "border-antique-gold ring-1 ring-antique-gold/45",
-        )}
+        className="nodrag nopan group flex cursor-pointer flex-col items-center gap-2 focus-visible:outline-none"
       >
-        <span className="truncate font-sans text-xs font-medium text-foreground sm:text-sm">
+        {/* Square Icon Tile with edge port handles */}
+        <div
+          className={cn(
+            "relative flex size-14 items-center justify-center rounded-2xl border bg-card shadow-xs transition-[border-color,box-shadow,transform] duration-150 group-hover:shadow-sm group-focus-visible:ring-2 group-focus-visible:ring-antique-gold group-active:scale-[0.96]",
+            styles.tileBorder,
+            data.isActive && styles.activeRing,
+          )}
+        >
+          <Handle
+            type="target"
+            position={data.isDesktop ? Position.Left : Position.Top}
+            className="pointer-events-none !size-2 !rounded-full !border !border-border/80 !bg-card"
+          />
+
+          <Icon
+            className={cn("size-5", styles.iconColor)}
+            strokeWidth={1.6}
+            aria-hidden="true"
+          />
+
+          <Handle
+            type="source"
+            position={data.isDesktop ? Position.Right : Position.Bottom}
+            className="pointer-events-none !size-2 !rounded-full !border !border-border/80 !bg-card"
+          />
+        </div>
+
+        {/* Centered Label Below Icon */}
+        <span className="max-w-full px-1 text-center font-sans text-xs font-medium leading-snug text-foreground/90">
           {data.title}
         </span>
-        <span className="flex items-center gap-1.5 truncate font-mono text-[11px] text-foreground/70">
-          <span
-            aria-hidden="true"
-            className={cn("size-1.5 shrink-0 rounded-full", styles.dot)}
-          />
-          <span className="truncate">{data.metric}</span>
-        </span>
       </button>
-
-      <Handle
-        type="source"
-        position={data.isDesktop ? Position.Right : Position.Bottom}
-        className="pointer-events-none !size-2 !border-0 !bg-transparent !opacity-0"
-      />
     </div>
   )
 }
@@ -236,7 +266,7 @@ function CaseFlowEdge({
     targetY,
     targetPosition,
     borderRadius: 12,
-    offset: 18,
+    offset: 16,
   })
 
   return (
@@ -246,8 +276,8 @@ function CaseFlowEdge({
         path={edgePath}
         style={{
           stroke: data?.strokeColor ?? "#A96548",
-          strokeWidth: 1.75,
-          strokeDasharray: "5 4",
+          strokeWidth: 1.5,
+          strokeDasharray: "4 4",
         }}
       />
       {data?.label && (
@@ -256,7 +286,7 @@ function CaseFlowEdge({
             style={{
               transform: `translate(-50%, -50%) translate(${labelX}px,${labelY}px)`,
             }}
-            className="nodrag nopan pointer-events-none absolute rounded-full border border-antique-gold/55 bg-card/95 px-2.5 py-0.5 font-mono text-[11px] leading-none text-foreground/85 shadow-2xs"
+            className="nodrag nopan pointer-events-none absolute rounded-full border border-antique-gold/55 bg-card/95 px-2 py-0.5 font-mono text-[10px] leading-none text-foreground/85 shadow-2xs"
           >
             {data.label}
           </div>
@@ -267,8 +297,8 @@ function CaseFlowEdge({
 }
 
 const NODE_TYPES = {
-  swimlaneBand: SwimlaneBand,
-  actionNode: ActionCardNode,
+  stageGroup: StageGroupBox,
+  actionNode: ActionIconNode,
 }
 
 const EDGE_TYPES = {
@@ -304,60 +334,66 @@ function CaseFlowCanvas({
 
   const { nodes, edges, mobileHeight } = React.useMemo(() => {
     const flatActions = flowData.lanes.flatMap((lane) => lane.actions)
-    const totalActions = flatActions.length
 
     if (isDesktop) {
-      const colStep = 248
-      const startX = 156
-      const laneHeight = 96
-      const laneGap = 8
-      const bandWidth = Math.max(920, startX + totalActions * colStep)
+      // 3 Side-by-side dashed group boxes flowing left-to-right
+      const nodeWidth = 108
+      const nodeStepX = 166
+      const groupPadX = 24
+      const groupGapX = 28
+      const groupHeight = 178
+      const nodeOffsetY = 50
 
-      const bandNodes: SwimlaneBandNode[] = flowData.lanes.map(
-        (lane, laneIdx) => ({
-          id: `${projectId}-lane-${lane.step}`,
-          type: "swimlaneBand",
-          position: { x: 0, y: laneIdx * (laneHeight + laneGap) },
+      let currentGroupX = 0
+      const groupNodes: StageGroupNode[] = []
+      const actionNodes: ActionFlowNode[] = []
+
+      for (const lane of flowData.lanes) {
+        const count = Math.max(1, lane.actions.length)
+        const groupWidth =
+          groupPadX * 2 + nodeWidth + (count - 1) * nodeStepX
+
+        groupNodes.push({
+          id: `${projectId}-group-${lane.step}`,
+          type: "stageGroup",
+          position: { x: currentGroupX, y: 0 },
           data: {
             step: lane.step,
             stepNumber: lane.stepNumber,
             label: lane.label,
-            width: bandWidth,
-            height: laneHeight,
-            isDesktop: true,
+            width: groupWidth,
+            height: groupHeight,
           },
           zIndex: -1,
           draggable: false,
           selectable: false,
           connectable: false,
-        }),
-      )
+        })
 
-      let colIdx = 0
-      const actionNodes: ActionFlowNode[] = flowData.lanes.flatMap(
-        (lane, laneIdx) =>
-          lane.actions.map((action) => {
-            const x = startX + colIdx * colStep
-            const y = laneIdx * (laneHeight + laneGap) + 19
-            colIdx += 1
-            return {
-              id: `${projectId}-act-${action.id}`,
-              type: "actionNode",
-              position: { x, y },
-              data: {
-                ...action,
-                width: 164,
-                isDesktop: true,
-                isActive: activeActionId === action.id,
-                onSelect: onSelectAction,
-              },
-              zIndex: 10,
-              draggable: false,
-              selectable: false,
-              connectable: false,
-            }
-          }),
-      )
+        lane.actions.forEach((action, idx) => {
+          actionNodes.push({
+            id: `${projectId}-act-${action.id}`,
+            type: "actionNode",
+            position: {
+              x: currentGroupX + groupPadX + idx * nodeStepX,
+              y: nodeOffsetY,
+            },
+            data: {
+              ...action,
+              width: nodeWidth,
+              isDesktop: true,
+              isActive: activeActionId === action.id,
+              onSelect: onSelectAction,
+            },
+            zIndex: 10,
+            draggable: false,
+            selectable: false,
+            connectable: false,
+          })
+        })
+
+        currentGroupX += groupWidth + groupGapX
+      }
 
       const builtEdges: CaseFlowCustomEdge[] = []
       for (let i = 0; i < flatActions.length - 1; i++) {
@@ -378,37 +414,37 @@ function CaseFlowCanvas({
       }
 
       return {
-        nodes: [...bandNodes, ...actionNodes] as AnyCaseFlowNode[],
+        nodes: [...groupNodes, ...actionNodes] as AnyCaseFlowNode[],
         edges: builtEdges,
-        mobileHeight: 310,
+        mobileHeight: 220,
       }
     }
 
     // Mobile Vertical Flow — full container width
-    const bandWidth = Math.max(280, containerWidth || 340)
-    const cardWidth = bandWidth - 32
-    const lanePaddingTop = 50
-    const actionStepY = 92
-    const laneGapY = 28
+    const groupWidth = Math.max(280, containerWidth || 340)
+    const nodeWidth = Math.min(200, groupWidth - 40)
+    const groupPadTop = 44
+    const nodeStepY = 120
+    const groupGapY = 24
 
-    let currentLaneY = 0
-    const bandNodes: SwimlaneBandNode[] = []
+    let currentGroupY = 0
+    const groupNodes: StageGroupNode[] = []
     const actionNodes: ActionFlowNode[] = []
 
     for (const lane of flowData.lanes) {
-      const bandHeight = lanePaddingTop + lane.actions.length * actionStepY - 4
+      const count = Math.max(1, lane.actions.length)
+      const groupHeight = groupPadTop + count * nodeStepY - 10
 
-      bandNodes.push({
-        id: `${projectId}-lane-${lane.step}`,
-        type: "swimlaneBand",
-        position: { x: 0, y: currentLaneY },
+      groupNodes.push({
+        id: `${projectId}-group-${lane.step}`,
+        type: "stageGroup",
+        position: { x: 0, y: currentGroupY },
         data: {
           step: lane.step,
           stepNumber: lane.stepNumber,
           label: lane.label,
-          width: bandWidth,
-          height: bandHeight,
-          isDesktop: false,
+          width: groupWidth,
+          height: groupHeight,
         },
         zIndex: -1,
         draggable: false,
@@ -421,12 +457,12 @@ function CaseFlowCanvas({
           id: `${projectId}-act-${action.id}`,
           type: "actionNode",
           position: {
-            x: 16,
-            y: currentLaneY + lanePaddingTop + idx * actionStepY,
+            x: (groupWidth - nodeWidth) / 2,
+            y: currentGroupY + groupPadTop + idx * nodeStepY,
           },
           data: {
             ...action,
-            width: cardWidth,
+            width: nodeWidth,
             isDesktop: false,
             isActive: activeActionId === action.id,
             onSelect: onSelectAction,
@@ -438,7 +474,7 @@ function CaseFlowCanvas({
         })
       })
 
-      currentLaneY += bandHeight + laneGapY
+      currentGroupY += groupHeight + groupGapY
     }
 
     const builtEdges: CaseFlowCustomEdge[] = []
@@ -460,9 +496,9 @@ function CaseFlowCanvas({
     }
 
     return {
-      nodes: [...bandNodes, ...actionNodes] as AnyCaseFlowNode[],
+      nodes: [...groupNodes, ...actionNodes] as AnyCaseFlowNode[],
       edges: builtEdges,
-      mobileHeight: Math.max(480, currentLaneY - laneGapY + 12),
+      mobileHeight: Math.max(520, currentGroupY - groupGapY + 12),
     }
   }, [
     activeActionId,
@@ -475,14 +511,14 @@ function CaseFlowCanvas({
 
   React.useEffect(() => {
     const frame = requestAnimationFrame(() => {
-      void fitView({ padding: 0.01, duration: 150 })
+      void fitView({ padding: 0.02, duration: 150 })
     })
     return () => cancelAnimationFrame(frame)
   }, [containerWidth, fitView, isDesktop, projectId])
 
   return (
     <div
-      style={{ height: isDesktop ? 310 : mobileHeight }}
+      style={{ height: isDesktop ? 210 : mobileHeight }}
       className="relative w-full"
     >
       <ReactFlow
@@ -497,7 +533,7 @@ function CaseFlowCanvas({
           }
         }}
         fitView
-        fitViewOptions={{ padding: 0.01 }}
+        fitViewOptions={{ padding: 0.02 }}
         nodesDraggable={false}
         nodesConnectable={false}
         elementsSelectable={false}
@@ -636,7 +672,7 @@ export function ProjectCaseFlow({
             />
           </ReactFlowProvider>
         ) : (
-          <div className="h-[520px] w-full md:h-[310px]" />
+          <div className="h-[520px] w-full md:h-[210px]" />
         )}
 
         {tooltip && tooltipStyles && (
@@ -658,7 +694,7 @@ export function ProjectCaseFlow({
                 <span
                   className={cn(
                     "inline-flex items-center gap-1.5 font-mono text-[11px] font-medium",
-                    tooltipStyles.badgeText,
+                    tooltipStyles.groupHeader,
                   )}
                 >
                   <span

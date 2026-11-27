@@ -1,4 +1,4 @@
-import type { WiraEmotion } from "../types/companion"
+import type { WiraEmotion } from "@/features/chatbot/types/companion"
 
 export interface ChatterLine {
   id: string

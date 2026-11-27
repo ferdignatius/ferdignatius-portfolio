@@ -1,6 +1,6 @@
 import { useLocale } from "@/components/providers/locale-provider"
 import { BodyCopy, EditorialLabel, SectionHeading } from "@/components/refined"
-import { PHILOSOPHY_PILLARS } from "../data/about-data"
+import { PHILOSOPHY_PILLARS } from "@/data/about"
 
 export function AboutPhilosophy() {
   const { locale } = useLocale()

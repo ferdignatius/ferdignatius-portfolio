@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { PORTFOLIO_TOUR_STEPS } from "../data/tour-steps"
+import { PORTFOLIO_TOUR_STEPS } from "@/data/chatbot"
 import type { TourStep } from "../types/companion"
 
 export interface UseGuidedTourOptions {

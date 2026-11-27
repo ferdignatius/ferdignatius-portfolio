@@ -21,7 +21,7 @@ import {
   WORKS_UI_COPY,
   type ProjectItem,
   type ProjectLocale,
-} from "../data/projects-data"
+} from "@/data"
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const
 
@@ -46,6 +46,7 @@ export function toGalleryAccordionItem(
         label: laneMeta.label[locale],
         actions: project.caseFlow[laneMeta.step].map((action) => ({
           id: action.id,
+          icon: action.icon,
           step: laneMeta.step,
           stepLabel: laneMeta.stepLabel[locale],
           title: action.title[locale],

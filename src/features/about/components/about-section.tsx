@@ -11,7 +11,7 @@ import {
   SectionHeading,
 } from "@/components/refined"
 import { ImgStack } from "@/components/ui/stack-image"
-import { ABOUT_UI_COPY } from "../data/about-data"
+import { ABOUT_UI_COPY } from "@/data/about"
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const
 

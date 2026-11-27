@@ -7,7 +7,7 @@ import {
   SectionHeading,
 } from "@/components/refined"
 import { Badge } from "@/components/ui/badge"
-import { ABOUT_UI_COPY, ACHIEVEMENTS } from "../data/about-data"
+import { ABOUT_UI_COPY, ACHIEVEMENTS } from "@/data/about"
 
 export function AboutAchievements() {
   const { locale } = useLocale()

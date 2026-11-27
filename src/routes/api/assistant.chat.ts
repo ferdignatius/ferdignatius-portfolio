@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router"
 import {
   PORTFOLIO_SYSTEM_PROMPT,
   generateLocalFallbackReply,
-} from "@/features/chatbot/data/portfolio-knowledge"
+} from "@/data/chatbot"
 import type { BondLevel, WiraEmotion } from "@/features/chatbot/types/companion"
 
 interface ChatPayload {

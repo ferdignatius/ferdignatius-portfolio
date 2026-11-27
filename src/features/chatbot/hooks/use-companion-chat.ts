@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { generateLocalFallbackReply } from "../data/portfolio-knowledge"
+import { generateLocalFallbackReply } from "@/data/chatbot"
 import type {
   BondLevel,
   ChatMessage,

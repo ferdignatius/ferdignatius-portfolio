@@ -2,7 +2,7 @@ import * as React from "react"
 import { useReducedMotion } from "motion/react"
 import { useLocale } from "@/components/providers/locale-provider"
 import { cn } from "@/lib/utils"
-import { ABOUT_TOC_ITEMS } from "../data/about-data"
+import { ABOUT_TOC_ITEMS } from "@/data/about"
 
 export function AboutToc() {
   const { locale } = useLocale()

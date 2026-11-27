@@ -1,4 +1,4 @@
-import type { TourStep } from "../types/companion"
+import type { TourStep } from "@/features/chatbot/types/companion"
 
 export const PORTFOLIO_TOUR_STEPS: ReadonlyArray<TourStep> = [
   {

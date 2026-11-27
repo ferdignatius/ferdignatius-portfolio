@@ -1,4 +1,4 @@
-import type { BondLevel, WiraEmotion } from "../types/companion"
+import type { BondLevel, WiraEmotion } from "@/features/chatbot/types/companion"
 
 export interface KnowledgeContext {
   emotion: WiraEmotion

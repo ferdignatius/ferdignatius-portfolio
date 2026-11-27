@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
 import {
   COLLABORATOR_TESTIMONIALS,
   TESTIMONIALS_UI_COPY,
-} from "../data/testimonials"
+} from "@/data/home"
 
 const EASE_OUT = [0.22, 1, 0.36, 1] as const
 

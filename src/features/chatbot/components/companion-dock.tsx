@@ -18,7 +18,7 @@ import {
   INITIAL_GREETING,
   REACTION_LINES,
   SECTION_EXPLAIN_PROMPTS,
-} from "../data/chatter-lines"
+} from "@/data/chatbot"
 import { useCompanionChat } from "../hooks/use-companion-chat"
 import { useCompanionPrefs } from "../hooks/use-companion-prefs"
 import { useCompanionSoul } from "../hooks/use-companion-soul"
@@ -49,6 +49,7 @@ export function CompanionDock() {
     useCompanionSoul()
 
   const [isOpen, setIsOpen] = React.useState(false)
+  const [isExpanded, setIsExpanded] = React.useState(false)
   const [isPanelReady, setIsPanelReady] = React.useState(false)
   const [isHovered, setIsHovered] = React.useState(false)
   const [isDragging, setIsDragging] = React.useState(false)
@@ -729,27 +730,37 @@ export function CompanionDock() {
       />
 
       <AnimatePresence>
-        {isOpen && isPanelReady && isMobileViewport && (
+        {isOpen && isPanelReady && (isMobileViewport || isExpanded) && (
           <motion.div
             initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.97 }}
             animate={reducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
             exit={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.98 }}
             transition={{ duration: reducedMotion ? 0.05 : 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed inset-x-3 bottom-24 z-[999] flex justify-center"
+            className={
+              isExpanded
+                ? "fixed inset-x-3 top-20 bottom-4 z-[1001] flex justify-end sm:inset-x-auto sm:right-6 sm:w-[min(480px,calc(100vw-32px))]"
+                : "fixed inset-x-3 bottom-24 z-[999] flex justify-center"
+            }
           >
             <CompanionChatPanel
               locale={locale}
               messages={chat.messages}
               isLoading={chat.isLoading}
               prefs={prefs}
+              isExpanded={isExpanded}
+              onToggleExpand={() => setIsExpanded((prev) => !prev)}
               onSendMessage={chat.sendMessage}
               onStartTour={() => {
+                setIsExpanded(false)
                 setIsOpen(false)
                 tour.startTour()
               }}
               onUpdatePrefs={updatePrefs}
               onResetPosition={resetPosition}
-              onClose={() => setIsOpen(false)}
+              onClose={() => {
+                setIsExpanded(false)
+                setIsOpen(false)
+              }}
             />
           </motion.div>
         )}
@@ -778,7 +789,7 @@ export function CompanionDock() {
         >
           {/* Chat Panel anchored cleanly above Wira on desktop (fades in after glide lands) */}
           <AnimatePresence>
-            {isOpen && isPanelReady && !isMobileViewport && (
+            {isOpen && isPanelReady && !isMobileViewport && !isExpanded && (
               <motion.div
                 initial={reducedMotion ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.97 }}
                 animate={reducedMotion ? { opacity: 1 } : { opacity: 1, y: 0, scale: 1 }}
@@ -797,14 +808,20 @@ export function CompanionDock() {
                   messages={chat.messages}
                   isLoading={chat.isLoading}
                   prefs={prefs}
+                  isExpanded={isExpanded}
+                  onToggleExpand={() => setIsExpanded((prev) => !prev)}
                   onSendMessage={chat.sendMessage}
                   onStartTour={() => {
+                    setIsExpanded(false)
                     setIsOpen(false)
                     tour.startTour()
                   }}
                   onUpdatePrefs={updatePrefs}
                   onResetPosition={resetPosition}
-                  onClose={() => setIsOpen(false)}
+                  onClose={() => {
+                    setIsExpanded(false)
+                    setIsOpen(false)
+                  }}
                 />
               </motion.div>
             )}
