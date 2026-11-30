@@ -11,7 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
-import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as ProjectRouteImport } from './routes/project'
 import { Route as ApiAssistantChatRouteImport } from './routes/api/assistant.chat'
 
 const IndexRoute = IndexRouteImport.update({
@@ -24,9 +24,9 @@ const AboutRoute = AboutRouteImport.update({
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProjectsRoute = ProjectsRouteImport.update({
-  id: '/projects',
-  path: '/projects',
+const ProjectRoute = ProjectRouteImport.update({
+  id: '/project',
+  path: '/project',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAssistantChatRoute = ApiAssistantChatRouteImport.update({
@@ -38,34 +38,34 @@ const ApiAssistantChatRoute = ApiAssistantChatRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/projects': typeof ProjectsRoute
+  '/project': typeof ProjectRoute
   '/api/assistant/chat': typeof ApiAssistantChatRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/projects': typeof ProjectsRoute
+  '/project': typeof ProjectRoute
   '/api/assistant/chat': typeof ApiAssistantChatRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
-  '/projects': typeof ProjectsRoute
+  '/project': typeof ProjectRoute
   '/api/assistant/chat': typeof ApiAssistantChatRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/about' | '/projects' | '/api/assistant/chat'
+  fullPaths: '/' | '/about' | '/project' | '/api/assistant/chat'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/about' | '/projects' | '/api/assistant/chat'
-  id: '__root__' | '/' | '/about' | '/projects' | '/api/assistant/chat'
+  to: '/' | '/about' | '/project' | '/api/assistant/chat'
+  id: '__root__' | '/' | '/about' | '/project' | '/api/assistant/chat'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
-  ProjectsRoute: typeof ProjectsRoute
+  ProjectRoute: typeof ProjectRoute
   ApiAssistantChatRoute: typeof ApiAssistantChatRoute
 }
 
@@ -85,11 +85,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/projects': {
-      id: '/projects'
-      path: '/projects'
-      fullPath: '/projects'
-      preLoaderRoute: typeof ProjectsRouteImport
+    '/project': {
+      id: '/project'
+      path: '/project'
+      fullPath: '/project'
+      preLoaderRoute: typeof ProjectRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/assistant/chat': {
@@ -105,7 +105,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
-  ProjectsRoute: ProjectsRoute,
+  ProjectRoute: ProjectRoute,
   ApiAssistantChatRoute: ApiAssistantChatRoute,
 }
 export const routeTree = rootRouteImport

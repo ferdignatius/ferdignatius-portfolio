@@ -7,7 +7,6 @@ import { useLocale } from "@/components/providers/locale-provider"
 import {
   Button,
   EditorialLabel,
-  OrnamentalDivider,
   SectionAtmosphere,
   SectionHeading,
 } from "@/components/refined"
@@ -27,7 +26,7 @@ const EASE_OUT = [0.22, 1, 0.36, 1] as const
 
 export function toGalleryAccordionItem(
   project: ProjectItem,
-  locale: ProjectLocale,
+  locale: ProjectLocale
 ): GalleryAccordionItem {
   return {
     id: project.id,
@@ -82,7 +81,7 @@ export function ProjectsSection() {
       PROJECTS.filter((project) => project.featured)
         .slice(0, 3)
         .map((project) => toGalleryAccordionItem(project, locale)),
-    [locale],
+    [locale]
   )
 
   return (
@@ -105,7 +104,7 @@ export function ProjectsSection() {
         >
           <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <EditorialLabel accent="moss-green">
+              <EditorialLabel accent="terracotta">
                 {WORKS_UI_COPY.homeSection.label[locale]}
               </EditorialLabel>
               <SectionHeading as="h2" className="mt-1">
@@ -119,7 +118,7 @@ export function ProjectsSection() {
               className="w-full justify-center sm:w-auto"
               asChild
             >
-              <Link to="/projects">
+              <Link to="/project">
                 <span>{WORKS_UI_COPY.homeSection.seeMore[locale]}</span>
                 <ArrowRight
                   className="size-4"
@@ -129,8 +128,6 @@ export function ProjectsSection() {
               </Link>
             </Button>
           </div>
-
-          <OrnamentalDivider symbol="diamond" />
 
           <GalleryModalAccordion
             items={featuredItems}

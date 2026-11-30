@@ -18,7 +18,7 @@ import { cn } from "@/lib/utils"
 const NAV_ITEMS: LiquidNavItem[] = [
   { label: "Home", href: "/#landscape", icon: NimbusIcons.home, fx: "glow" },
   { label: "About", href: "/about", icon: NimbusIcons.user, fx: "wave" },
-  { label: "Works", href: "/#projects", icon: NimbusIcons.globe, fx: "spin" },
+  { label: "Works", href: "/project", icon: NimbusIcons.globe, fx: "spin" },
   { label: "Contact", href: "/#contact", icon: NimbusIcons.plane, fx: "plane" },
 ]
 
@@ -36,7 +36,7 @@ export function Navbar() {
   const { locale, toggleLocale } = useLocale()
   const pathname = useRouterState({ select: (s) => s.location.pathname })
   const isAboutRoute = pathname === "/about"
-  const isProjectsRoute = pathname === "/projects"
+  const isProjectsRoute = pathname === "/project"
   const isSubRoute = isAboutRoute || isProjectsRoute
   const [activeSection, setActiveSection] = React.useState("")
   const [isVisible, setIsVisible] = React.useState(isSubRoute)
@@ -90,12 +90,12 @@ export function Navbar() {
       data-tone={tone}
       data-refract={refract ? "on" : "off"}
       className={cn(
-        "nimbus-glass-surface fixed top-3 sm:top-6 left-1/2 -translate-x-1/2 z-40 rounded-full transition-all duration-300",
+        "nimbus-glass-surface fixed top-3 left-1/2 z-40 -translate-x-1/2 rounded-full transition-all duration-300 sm:top-6",
         visible
           ? "translate-y-0 opacity-100"
-          : "-translate-y-full opacity-0 pointer-events-none",
-        "w-[calc(100%-1.5rem)] sm:w-[calc(100%-2rem)] max-w-[1440px]",
-        "mx-auto overflow-hidden",
+          : "pointer-events-none -translate-y-full opacity-0",
+        "w-[calc(100%-1.5rem)] max-w-[1440px] sm:w-[calc(100%-2rem)]",
+        "mx-auto overflow-hidden"
       )}
     >
       <style dangerouslySetInnerHTML={{ __html: NIMBUS_GLASS_CSS }} />
@@ -105,7 +105,7 @@ export function Navbar() {
         {/* Brand Monogram (shown from md up so mobile fits LiquidNavbar + controls cleanly) */}
         <a
           href="/#landscape"
-          className="hidden md:flex items-center gap-2 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-antique-gold rounded-sm shrink-0"
+          className="hidden shrink-0 items-center gap-2 rounded-sm text-foreground outline-none focus-visible:ring-2 focus-visible:ring-antique-gold md:flex"
         >
           <span className="font-display text-2xl font-medium tracking-tight italic">
             ferdignatius
@@ -128,17 +128,21 @@ export function Navbar() {
         />
 
         {/* System Controls */}
-        <div className="flex items-center gap-1 sm:gap-2 shrink-0">
+        <div className="flex shrink-0 items-center gap-1 sm:gap-2">
           {/* Language Switcher */}
           <Button
             variant="ghost"
             size="sm"
-            className="gap-1 px-2 sm:px-2.5 h-8 min-w-[38px] sm:min-w-[40px]"
+            className="h-8 min-w-[38px] gap-1 px-2 sm:min-w-[40px] sm:px-2.5"
             onClick={toggleLocale}
-            aria-label={locale === "id" ? "Switch to English" : "Ganti ke Bahasa Indonesia"}
+            aria-label={
+              locale === "id"
+                ? "Switch to English"
+                : "Ganti ke Bahasa Indonesia"
+            }
             title={locale === "id" ? "English" : "Bahasa Indonesia"}
           >
-            <Languages className="size-3.5 sm:size-4 text-foreground/80" />
+            <Languages className="size-3.5 text-foreground/80 sm:size-4" />
             <span className="font-mono text-[11px] font-semibold">
               {locale === "id" ? "EN" : "ID"}
             </span>
@@ -170,9 +174,9 @@ export function Navbar() {
             }
           >
             {soundEnabled ? (
-              <Volume2 className="size-3.5 sm:size-4 text-terracotta" />
+              <Volume2 className="size-3.5 text-terracotta sm:size-4" />
             ) : (
-              <VolumeX className="size-3.5 sm:size-4 text-muted-foreground" />
+              <VolumeX className="size-3.5 text-muted-foreground sm:size-4" />
             )}
           </Button>
 
@@ -202,16 +206,16 @@ export function Navbar() {
             }
           >
             {theme === "dark" ? (
-              <Sun className="size-3.5 sm:size-4 text-antique-gold" />
+              <Sun className="size-3.5 text-antique-gold sm:size-4" />
             ) : (
-              <Moon className="size-3.5 sm:size-4 text-foreground/80" />
+              <Moon className="size-3.5 text-foreground/80 sm:size-4" />
             )}
           </Button>
 
           {/* Reduced Motion Indicator (Desktop only) */}
           {reducedMotion && (
             <span
-              className="hidden xl:inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-[11px] font-mono text-muted-foreground"
+              className="hidden items-center gap-1 rounded-full bg-muted px-2 py-0.5 font-mono text-[11px] text-muted-foreground xl:inline-flex"
               title="Sistem mendeteksi preferensi reduced motion"
             >
               <Wind className="size-3" /> Reduced Motion
